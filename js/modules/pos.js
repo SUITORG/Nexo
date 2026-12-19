@@ -402,8 +402,8 @@ app.pos = {
                 stockUpdates.push({ id_producto: String(item.id), id_empresa: app.state.companyId, stock: newStock });
             }
         });
-        const keywords = ['Alimentos', 'Comida', 'Restaurante', 'Snack', 'Food', 'PFM', 'PMP', 'HMP'];
-        const bizType = (company?.tipo_negocio || "").toString();
+        const keywords = ['ALIMENTOS', 'COMIDA', 'RESTAURANTE', 'SNACK', 'FOOD', 'PFM', 'PMP', 'HMP'];
+        const bizType = (company?.tipo_negocio || "").toString().toUpperCase();
         const bizId = (app.state.companyId || "").toString().toUpperCase();
         const isFood = keywords.some(k => bizType.includes(k) || bizId.includes(k));
 
@@ -1393,7 +1393,7 @@ app.pos = {
                 const card = document.createElement('div');
                 card.className = 'food-card';
                 const stock = parseInt(p.stock) || 0;
-                const img = p.imagen_url ? app.utils.fixDriveUrl(p.imagen_url) : 'https://lh3.googleusercontent.com/d/1ZJjHncVDFsXiyzoT9pPPt4ojpJfKPAMm';
+                const img = p.imagen_url ? app.utils.fixDriveUrl(p.imagen_url) : app.utils.DEFAULT_IMG;
                 const price = app.utils.getEffectivePrice(p);
 
                 const promo = (p.etiqueta_promo || "").toString().trim();

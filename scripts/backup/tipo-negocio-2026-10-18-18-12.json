@@ -1,0 +1,47 @@
+[
+  {
+    "id": "EVASOL",
+    "antes": "Servicios,no_galeria",
+    "despues": "Servicios Profesionales,SERVICIOS,no_galeria"
+  },
+  {
+    "id": "PFM",
+    "antes": "Alimentos,no_galeria",
+    "despues": "Alimentos y Hospitalidad,ALIMENTOS,no_galeria"
+  },
+  {
+    "id": "ELREGIO",
+    "antes": "Alimentos,no_galeria",
+    "despues": "Alimentos y Hospitalidad,ALIMENTOS,no_galeria"
+  },
+  {
+    "id": "HMP",
+    "antes": "Alimentos,no_galeria",
+    "despues": "Alimentos y Hospitalidad,ALIMENTOS,no_galeria"
+  },
+  {
+    "id": "ROBERTO_V",
+    "antes": "Marca Personal,si_galeria",
+    "despues": "Servicios Profesionales,MARCA PERSONAL,si_galeria"
+  },
+  {
+    "id": "TOPLUXF",
+    "antes": "Seguros,si_galeria",
+    "despues": "Servicios Profesionales,SEGUROS,si_galeria"
+  },
+  {
+    "id": "SIRIS",
+    "antes": "Servicios,no_galeria",
+    "despues": "Servicios Profesionales,SERVICIOS,no_galeria"
+  },
+  {
+    "id": "APE",
+    "antes": "Servicios,no_galeria",
+    "despues": "Servicios Profesionales,SERVICIOS,no_galeria"
+  },
+  {
+    "id": "PRPT",
+    "antes": "Comidas,no_galeria",
+    "despues": "Comidas,ALIMENTOS,no_galeria"
+  }
+]

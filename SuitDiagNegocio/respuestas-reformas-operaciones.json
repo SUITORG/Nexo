@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "fecha_exportacion": "2026-11-18T09:15:00Z",
+    "empresa": "Reformas Integrales Aranda",
+    "rol_encuestado": "Jefe de Obra",
+    "sector": "Construcción y Reformas",
+    "empleados": 14
+  },
+  "areas": {
+    "marketing": {
+      "flujo": null,
+      "herramientas": null,
+      "frecuencia_mes": null,
+      "tiempo_min": null,
+      "dolor": null
+    },
+    "ventas": {
+      "flujo": "Comercial toma medidas y me pide ayuda por WhatsApp para calcular partidas complejas antes de pasarlo a Excel.",
+      "herramientas": "WhatsApp, Excel",
+      "frecuencia_mes": 30,
+      "tiempo_min": 180,
+      "dolor": "Las mediciones llegan incompletas desde la primera visita y hay que volver a la vivienda."
+    },
+    "delivery": {
+      "flujo": "Jefe de Obra coordina cuadrillas por WhatsApp diario. Los operarios mandan fotos de los albaranes por WhatsApp y el viernes entregan los papeles físicos en oficina.",
+      "herramientas": "WhatsApp, Papel",
+      "frecuencia_mes": 10,
+      "tiempo_min": 300,
+      "dolor": "Paso más de una hora al día buscando fotos de albaranes y mensajes perdidos en grupos de WhatsApp."
+    },
+    "administracion": {
+      "flujo": "Entrego los albaranes físicos a Administración los viernes.",
+      "herramientas": "Papel",
+      "frecuencia_mes": null,
+      "tiempo_min": null,
+      "dolor": "Administración me reclama albaranes de hace tres semanas que se mojaron o perdieron en obra."
+    }
+  },
+  "ciberseguridad": {
+    "passwords": "navegador_o_excel",
+    "mfa_2fa": "no",
+    "backups": "no_hay",
+    "protocolo_bajas": "no_existe"
+  }
+}

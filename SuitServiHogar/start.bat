@@ -10,15 +10,15 @@ for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3000 ^| findstr LISTENING') 
     taskkill /F /PID %%a >nul 2>&1
 )
 
-:: Kill any existing process on port 3010
-for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3010 ^| findstr LISTENING') do (
-    echo Terminando proceso PID: %%a en puerto 3010...
+:: Kill any existing process on port 3023
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3023 ^| findstr LISTENING') do (
+    echo Terminando proceso PID: %%a en puerto 3023...
     taskkill /F /PID %%a >nul 2>&1
 )
 
 :: Start Stripe server in background
 echo.
-echo Iniciando Stripe server en http://localhost:3010
+echo Iniciando Stripe server en http://localhost:3023
 echo.
 start /b npx tsx server.js
 

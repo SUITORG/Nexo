@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "note": "60 palabras B1/B2 para la sesión de memoria. El ejemplo y la pista están en inglés; la traducción se muestra al responder.",
+  "cards": [
+    {
+      "id": "01-achieve",
+      "en": "achieve",
+      "es": "lograr",
+      "example": "She worked hard to achieve her goals.",
+      "gap": "She worked hard to _____ her goals.",
+      "level": "B1",
+      "hint": "lograr un objetivo"
+    },
+    {
+      "id": "02-borrow",
+      "en": "borrow",
+      "es": "pedir prestado",
+      "example": "Can I borrow your pen?",
+      "gap": "Can I _____ your pen?",
+      "level": "B1",
+      "hint": "pedir algo y devolverlo"
+    },
+    {
+      "id": "03-afford",
+      "en": "afford",
+      "es": "permitirse",
+      "example": "We cannot afford a new car.",
+      "gap": "We cannot _____ a new car.",
+      "level": "B2",
+      "hint": "tener dinero para algo"
+    },
+    {
+      "id": "04-improve",
+      "en": "improve",
+      "es": "mejorar",
+      "example": "I want to improve my English.",
+      "gap": "I want to _____ my English.",
+      "level": "B1",
+      "hint": "hacer algo mejor"
+    },
+    {
+      "id": "05-complain",
+      "en": "complain",
+      "es": "quejarse",
+      "example": "He likes to complain about the weather.",
+      "gap": "He likes to _____ about the weather.",
+      "level": "B1",
+      "hint": "expresar molestia"
+    },
+    {
+      "id": "06-apologize",
+      "en": "apologize",
+      "es": "disculparse",
+      "example": "You should apologize for the mistake.",
+      "gap": "You should _____ for the mistake.",
+      "level": "B1",
+      "hint": "pedir perdón"
+    },
+    {
+      "id": "07-avoid",
+      "en": "avoid",
+      "es": "evitar",
+      "example": "Try to avoid sugar at night.",
+      "gap": "Try to _____ sugar at night.",
+      "level": "B1",
+      "hint": "no hacer algo"
+    },
+    {
+      "id": "08-decide",
+      "en": "decide",
+      "es": "decidir",
+      "example": "We need to decide today.",
+      "gap": "We need to _____ today.",
+      "level": "B1",
+      "hint": "elegir una opción"
+    },
+    {
+      "id": "09-explain",
+      "en": "explain",
+      "es": "explicar",
+      "example": "Could you explain this rule?",
+      "gap": "Could you _____ this rule?",
+      "level": "B1",
+      "hint": "hacer claro algo"
+    },
+    {
+      "id": "10-promise",
+      "en": "promise",
+      "es": "prometer",
+      "example": "Please promise to call me.",
+      "gap": "Please _____ to call me.",
+      "level": "B1",
+      "hint": "dar tu palabra"
+    },
+    {
+      "id": "11-suggest",
+      "en": "suggest",
+      "es": "sugerir",
+      "example": "I suggest taking the train.",
+      "gap": "I _____ taking the train.",
+      "level": "B2",
+      "hint": "proponer una idea"
+    },
+    {
+      "id": "12-admit",
+      "en": "admit",
+      "es": "admitir",
+      "example": "She will not admit her mistake.",
+      "gap": "She will not _____ her mistake.",
+      "level": "B2",
+      "hint": "reconocer un error"
+    },
+    {
+      "id": "13-refuse",
+      "en": "refuse",
+      "es": "negarse",
+      "example": "He may refuse to answer.",
+      "gap": "He may _____ to answer.",
+      "level": "B2",
+      "hint": "decir que no"
+    },
+    {
+      "id": "14-notice",
+      "en": "notice",
+      "es": "notar",
+      "example": "Did you notice the new sign?",
+      "gap": "Did you _____ the new sign?",
+      "level": "B1",
+      "hint": "darte cuenta de algo"
+    },
+    {
+      "id": "15-realize",
+      "en": "realize",
+      "es": "darse cuenta",
+      "example": "I realize I forgot my keys.",
+      "gap": "I _____ I forgot my keys.",
+      "level": "B1",
+      "hint": "entender de repente"
+    },
+    {
+      "id": "16-remind",
+      "en": "remind",
+      "es": "recordarle algo a alguien",
+      "example": "Please remind me to buy milk.",
+      "gap": "Please _____ me to buy milk.",
+      "level": "B1",
+      "hint": "hacer que alguien recuerde"
+    },
+    {
+      "id": "17-remember",
+      "en": "remember",
+      "es": "recordar",
+      "example": "I remember your name.",
+      "gap": "I _____ your name.",
+      "level": "B1",
+      "hint": "tener en la memoria"
+    },
+    {
+      "id": "18-expect",
+      "en": "expect",
+      "es": "esperar",
+      "example": "We expect good news.",
+      "gap": "We _____ good news.",
+      "level": "B1",
+      "hint": "creer que pasará"
+    },
+    {
+      "id": "19-argue",
+      "en": "argue",
+      "es": "discutir",
+      "example": "They argue about money.",
+      "gap": "They _____ about money.",
+      "level": "B2",
+      "hint": "discutir con alguien"
+    },
+    {
+      "id": "20-discuss",
+      "en": "discuss",
+      "es": "hablar de",
+      "example": "We need to discuss the plan.",
+      "gap": "We need to _____ the plan.",
+      "level": "B2",
+      "hint": "conversar un tema"
+    },
+    {
+      "id": "21-agree",
+      "en": "agree",
+      "es": "estar de acuerdo",
+      "example": "I agree with your idea.",
+      "gap": "I _____ with your idea.",
+      "level": "B1",
+      "hint": "pensar igual"
+    },
+    {
+      "id": "22-allow",
+      "en": "allow",
+      "es": "permitir",
+      "example": "The app can allow you to save files.",
+      "gap": "The app can _____ you to save files.",
+      "level": "B2",
+      "hint": "dar permiso"
+    },
+    {
+      "id": "23-prevent",
+      "en": "prevent",
+      "es": "prevenir",
+      "example": "Wash your hands to prevent illness.",
+      "gap": "Wash your hands to _____ illness.",
+      "level": "B2",
+      "hint": "evitar que pase"
+    },
+    {
+      "id": "24-provide",
+      "en": "provide",
+      "es": "proporcionar",
+      "example": "The hotel can provide free breakfast.",
+      "gap": "The hotel can _____ free breakfast.",
+      "level": "B2",
+      "hint": "dar o suministrar"
+    },
+    {
+      "id": "25-require",
+      "en": "require",
+      "es": "requerir",
+      "example": "This job may require patience.",
+      "gap": "This job may _____ patience.",
+      "level": "B2",
+      "hint": "necesitar"
+    },
+    {
+      "id": "26-include",
+      "en": "include",
+      "es": "incluir",
+      "example": "The price will include breakfast.",
+      "gap": "The price will _____ breakfast.",
+      "level": "B1",
+      "hint": "formar parte del total"
+    },
+    {
+      "id": "27-reduce",
+      "en": "reduce",
+      "es": "reducir",
+      "example": "We need to reduce our expenses.",
+      "gap": "We need to _____ our expenses.",
+      "level": "B1",
+      "hint": "hacer más pequeño"
+    },
+    {
+      "id": "28-increase",
+      "en": "increase",
+      "es": "aumentar",
+      "example": "Sales increase every year.",
+      "gap": "Sales _____ every year.",
+      "level": "B1",
+      "hint": "hacer más grande"
+    },
+    {
+      "id": "29-maintain",
+      "en": "maintain",
+      "es": "mantener",
+      "example": "It is hard to maintain a routine.",
+      "gap": "It is hard to _____ a routine.",
+      "level": "B2",
+      "hint": "conservar"
+    },
+    {
+      "id": "30-attend",
+      "en": "attend",
+      "es": "asistir",
+      "example": "I plan to attend the meeting.",
+      "gap": "I plan to _____ the meeting.",
+      "level": "B1",
+      "hint": "ir a un evento"
+    },
+    {
+      "id": "31-join",
+      "en": "join",
+      "es": "unirse",
+      "example": "She wants to join the team.",
+      "gap": "She wants to _____ the team.",
+      "level": "B1",
+      "hint": "formar parte de un grupo"
+    },
+    {
+      "id": "32-leave",
+      "en": "leave",
+      "es": "salir o dejar",
+      "example": "We leave for work at seven.",
+      "gap": "We _____ for work at seven.",
+      "level": "B1",
+      "hint": "irse o dejar algo"
+    },
+    {
+      "id": "33-arrive",
+      "en": "arrive",
+      "es": "llegar",
+      "example": "They arrive early.",
+      "gap": "They _____ early.",
+      "level": "B1",
+      "hint": "llegar a un lugar"
+    },
+    {
+      "id": "34-reach",
+      "en": "reach",
+      "es": "alcanzar o llegar a",
+      "example": "We can reach the airport by noon.",
+      "gap": "We can _____ the airport by noon.",
+      "level": "B2",
+      "hint": "llegar a un punto"
+    },
+    {
+      "id": "35-return",
+      "en": "return",
+      "es": "regresar",
+      "example": "Please return the book tomorrow.",
+      "gap": "Please _____ the book tomorrow.",
+      "level": "B1",
+      "hint": "volver o devolver"
+    },
+    {
+      "id": "36-lend",
+      "en": "lend",
+      "es": "prestar",
+      "example": "Can you lend me your charger?",
+      "gap": "Can you _____ me your charger?",
+      "level": "B1",
+      "hint": "dar algo temporalmente"
+    },
+    {
+      "id": "37-owe",
+      "en": "owe",
+      "es": "deber",
+      "example": "I owe you ten dollars.",
+      "gap": "I _____ you ten dollars.",
+      "level": "B2",
+      "hint": "tener una deuda"
+    },
+    {
+      "id": "38-spend",
+      "en": "spend",
+      "es": "gastar",
+      "example": "She will spend too much on coffee.",
+      "gap": "She will _____ too much on coffee.",
+      "level": "B1",
+      "hint": "usar dinero"
+    },
+    {
+      "id": "39-save",
+      "en": "save",
+      "es": "ahorrar",
+      "example": "I save money every month.",
+      "gap": "I _____ money every month.",
+      "level": "B1",
+      "hint": "guardar dinero"
+    },
+    {
+      "id": "40-earn",
+      "en": "earn",
+      "es": "ganar",
+      "example": "He can earn a good salary.",
+      "gap": "He can _____ a good salary.",
+      "level": "B1",
+      "hint": "recibir dinero por trabajo"
+    },
+    {
+      "id": "41-cost",
+      "en": "cost",
+      "es": "costar",
+      "example": "How much does it cost?",
+      "gap": "How much does it _____?",
+      "level": "B1",
+      "hint": "tener un precio"
+    },
+    {
+      "id": "42-charge",
+      "en": "charge",
+      "es": "cobrar",
+      "example": "They charge a small fee.",
+      "gap": "They _____ a small fee.",
+      "level": "B2",
+      "hint": "pedir dinero por un servicio"
+    },
+    {
+      "id": "43-pay",
+      "en": "pay",
+      "es": "pagar",
+      "example": "I need to pay the bill.",
+      "gap": "I need to _____ the bill.",
+      "level": "B1",
+      "hint": "dar dinero"
+    },
+    {
+      "id": "44-raise",
+      "en": "raise",
+      "es": "subir o levantar",
+      "example": "They plan to raise the price.",
+      "gap": "They plan to _____ the price.",
+      "level": "B2",
+      "hint": "subir algo"
+    },
+    {
+      "id": "45-lower",
+      "en": "lower",
+      "es": "bajar",
+      "example": "Please lower your voice.",
+      "gap": "Please _____ your voice.",
+      "level": "B2",
+      "hint": "hacer menos alto"
+    },
+    {
+      "id": "46-succeed",
+      "en": "succeed",
+      "es": "tener éxito",
+      "example": "She hopes to succeed in her new job.",
+      "gap": "She hopes to _____ in her new job.",
+      "level": "B1",
+      "hint": "lograr un resultado"
+    },
+    {
+      "id": "47-fail",
+      "en": "fail",
+      "es": "fracasar",
+      "example": "He does not want to fail the test.",
+      "gap": "He does not want to _____ the test.",
+      "level": "B1",
+      "hint": "no lograr algo"
+    },
+    {
+      "id": "48-try",
+      "en": "try",
+      "es": "intentar",
+      "example": "Please try to answer.",
+      "gap": "Please _____ to answer.",
+      "level": "B1",
+      "hint": "hacer un esfuerzo"
+    },
+    {
+      "id": "49-practice",
+      "en": "practice",
+      "es": "practicar",
+      "example": "I practice English every day.",
+      "gap": "I _____ English every day.",
+      "level": "B1",
+      "hint": "hacer para mejorar"
+    },
+    {
+      "id": "50-learn",
+      "en": "learn",
+      "es": "aprender",
+      "example": "Children learn very fast.",
+      "gap": "Children _____ very fast.",
+      "level": "B1",
+      "hint": "adquirir conocimiento"
+    },
+    {
+      "id": "51-teach",
+      "en": "teach",
+      "es": "enseñar",
+      "example": "She can teach English at night.",
+      "gap": "She can _____ English at night.",
+      "level": "B1",
+      "hint": "dar clases"
+    },
+    {
+      "id": "52-study",
+      "en": "study",
+      "es": "estudiar",
+      "example": "I study for an hour daily.",
+      "gap": "I _____ for an hour daily.",
+      "level": "B1",
+      "hint": "aprender un tema"
+    },
+    {
+      "id": "53-understand",
+      "en": "understand",
+      "es": "entender",
+      "example": "I understand this word.",
+      "gap": "I _____ this word.",
+      "level": "B1",
+      "hint": "comprender"
+    },
+    {
+      "id": "54-mean",
+      "en": "mean",
+      "es": "significar",
+      "example": "What does this word mean?",
+      "gap": "What does this word _____?",
+      "level": "B1",
+      "hint": "tener un sentido"
+    },
+    {
+      "id": "55-pronounce",
+      "en": "pronounce",
+      "es": "pronunciar",
+      "example": "How do you pronounce your name?",
+      "gap": "How do you _____ your name?",
+      "level": "B2",
+      "hint": "decir un sonido"
+    },
+    {
+      "id": "56-translate",
+      "en": "translate",
+      "es": "traducir",
+      "example": "Can you translate this sentence?",
+      "gap": "Can you _____ this sentence?",
+      "level": "B1",
+      "hint": "pasar a otro idioma"
+    },
+    {
+      "id": "57-memorize",
+      "en": "memorize",
+      "es": "memorizar",
+      "example": "I memorize five words a day.",
+      "gap": "I _____ five words a day.",
+      "level": "B2",
+      "hint": "guardar en la memoria"
+    },
+    {
+      "id": "58-forget",
+      "en": "forget",
+      "es": "olvidar",
+      "example": "Do not forget your keys.",
+      "gap": "Do not _____ your keys.",
+      "level": "B1",
+      "hint": "no recordar"
+    },
+    {
+      "id": "59-lose",
+      "en": "lose",
+      "es": "perder",
+      "example": "I do not want to lose my wallet.",
+      "gap": "I do not want to _____ my wallet.",
+      "level": "B1",
+      "hint": "dejar de tener algo"
+    },
+    {
+      "id": "60-find",
+      "en": "find",
+      "es": "encontrar",
+      "example": "I need to find my keys.",
+      "gap": "I need to _____ my keys.",
+      "level": "B1",
+      "hint": "descubrir algo"
+    }
+  ]
+}

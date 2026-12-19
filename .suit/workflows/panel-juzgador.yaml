@@ -17,12 +17,13 @@ workflow:
 
   steps:
     - id: receive_proposal
-      description: "Recibir la propuesta del proyecto: nombre, descripción, alcance, stack propuesto, justificación"
-      action: read
+      description: "Recibir la propuesta del proyecto: nombre, descripción, alcance, stack propuesto, justificación. Venga por input del chat o de un archivo: persistirla SIEMPRE como <Alcance>/proposal.md antes de continuar (los agentes y la trazabilidad la necesitan en disco)."
+      action: write
       produces: proposal.md
       validation:
         - "Propuesta contiene nombre y descripción"
         - "Alcance definido"
+        - "proposal.md escrito en disco antes de lanzar agentes"
 
     - id: run_mercado
       description: "Ejecutar agente Mercado: evaluar oportunidad de negocio, competencia, target, timing, diferenciación"

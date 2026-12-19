@@ -89,6 +89,72 @@
             margin-bottom: 20px;
         }
 
+        /* US Movers - filas compactas */
+        .movers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+        .movers-card { padding: 15px 16px; }
+        .movers-card .card-title { margin-bottom: 8px; font-size: 1rem; }
+        .movers-card .muted { font-size: 0.64rem !important; margin-bottom: 6px !important; }
+
+        .movers-card .row-item {
+            display: grid;
+            grid-template-columns: 22px minmax(0, 1fr) 74px 66px;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        }
+        .movers-card .row-item.rankless {
+            grid-template-columns: minmax(0, 1fr) 74px 66px;
+        }
+        .movers-card .row-item:first-child { padding-top: 0; }
+        .movers-card .row-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+        .row-rank { display: flex; justify-content: center; min-width: 0; }
+        .row-rank .rank {
+            width: 18px; height: 18px; min-width: 18px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 0.6rem; font-weight: 800;
+            background: #1e293b; color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .row-rank .rank.gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+        .row-rank .rank.silver { background: rgba(203, 213, 225, 0.14); color: #e2e8f0; border-color: rgba(203, 213, 225, 0.30); }
+        .row-rank .rank.bronze { background: rgba(180, 83, 9, 0.18); color: #f59e0b; border-color: rgba(180, 83, 9, 0.35); }
+
+        .row-symbol { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .row-ticker {
+            font-size: 0.78rem; font-weight: 800; color: #a78bfa;
+            letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .row-name {
+            font-size: 0.62rem; color: #94a3b8; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .row-price {
+            font-size: 0.72rem; color: #e2e8f0; text-align: right;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        .row-change {
+            font-size: 0.72rem; font-weight: 800; text-align: right;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+        }
+        .row-change.up { color: #22c55e; }
+        .row-change.down { color: #ef4444; }
+        .cap-section {
+            font-size: 0.62rem; font-weight: 800; letter-spacing: 0.04em;
+            text-transform: uppercase; margin: 10px 0 2px;
+        }
+        #mktByCap .cap-section:first-child { margin-top: 0; }
+
+        @media (max-width: 900px) {
+            .movers-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 420px) {
+            .movers-card .row-item { grid-template-columns: 20px minmax(0, 1fr) 66px 60px; gap: 6px; }
+            .movers-card .row-item.rankless { grid-template-columns: minmax(0, 1fr) 66px 60px; }
+        }
+
         .card {
             background: rgba(30, 41, 59, 0.9);
             border-radius: 16px;
@@ -151,6 +217,8 @@
         }
 
         .stock-symbol { font-weight: 700; color: #8b5cf6; }
+        .demo-tag { font-size: 0.52rem; font-weight: 800; color: #f59e0b; background: rgba(245,158,11,0.10); border: 1px solid rgba(245,158,11,0.25); border-radius: 4px; padding: 1px 4px; margin-left: 4px; vertical-align: 1px; }
+        .source-note { font-size: 0.6rem; font-weight: 600; color: #64748b; margin-left: auto; white-space: nowrap; }
         .stock-name { color: #94a3b8; font-size: 0.85rem; }
         .stock-price { font-weight: 600; }
         .stock-change { font-weight: 600; }
@@ -409,12 +477,83 @@
         .at-line { color: #cbd5e1; margin: 2px 0; }
         .at-note { color: #94a3b8; margin-top: 6px; }
         .at-disclaimer { color: #64748b; font-size: 0.65rem; margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(100,116,139,0.2); font-style: italic; }
-    </style>
+    
+        @media(max-width:768px){.grid-2{grid-template-columns:1fr}.grid-2>.card{min-width:0}#cryptoHeatmap,#usHeatmap,#fxHeatmap{max-width:100%;overflow-x:auto}}
+        html,body{overflow-x:hidden}
+    
+.risk-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px rgba(15,23,42,.75)}
+.risk-legend{font-size:.66rem;color:#64748b;margin:7px 0 2px;display:flex;gap:10px;flex-wrap:wrap}
+.risk-legend b{color:#94a3b8;font-weight:700}
+.at-risk{padding:6px 8px;margin-bottom:6px;border:1px solid rgba(148,163,184,.22);border-radius:7px;background:rgba(148,163,184,.06);font-size:10px;line-height:1.45;color:#cbd5e1}
+.at-risk div{color:#94a3b8;margin-top:2px}
+
+.risk-qa{padding:7px 8px;margin:0 0 8px;border:1px solid rgba(6,182,212,.24);border-radius:8px;background:rgba(6,182,212,.045)}
+.risk-qa-title{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#67e8f9;margin-bottom:4px}
+.risk-qa-row{padding:4px 0;border-top:1px solid rgba(148,163,184,.12)}
+.risk-qa-row:first-of-type{border-top:0}
+.risk-qa-q{font-size:9px;color:#94a3b8;font-weight:700;line-height:1.3}
+.risk-qa-a{font-size:9.5px;color:#e2e8f0;line-height:1.35;margin-top:1px}
+.risk-qa-a b{font-weight:700}
+.risk-contract{font-size:8.5px;color:#64748b;margin-top:5px;border-top:1px solid rgba(148,163,184,.12);padding-top:4px}
+.risk-qa-note{font-size:8px;color:#64748b;margin-top:3px}
+
+.risk-verification{padding:5px 0 4px;margin:0 0 4px;border-bottom:1px solid rgba(148,163,184,.12)}
+.risk-v-title{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#94a3b8;margin-bottom:3px}
+.risk-v-grid{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:3px 5px}
+.risk-v-item{font-size:8.5px;line-height:1.25;color:#cbd5e1;min-width:0}
+.risk-v-label{display:block;color:#64748b;font-weight:700;font-size:7.5px}
+.risk-v-value{font-weight:800}
+.risk-contradiction{margin-top:5px;padding:4px 5px;border-radius:5px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.28);font-size:8px;line-height:1.3;color:#fbbf24}
+
+.risk-brief{padding:6px 7px;margin:0 0 6px;border:1px solid rgba(148,163,184,.16);border-radius:8px;background:rgba(148,163,184,.035)}
+.risk-brief-title{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#67e8f9;margin-bottom:3px}
+.risk-brief-row{padding:2px 0;border-top:1px solid rgba(148,163,184,.1);font-size:8.5px;line-height:1.3}
+.risk-brief-row:first-of-type{border-top:0}
+.risk-brief-label{color:#94a3b8;font-weight:800}
+.risk-brief-value{color:#e2e8f0}
+.risk-brief-list{margin:1px 0 0 10px;padding:0;color:#fca5a5}
+.risk-brief-list li{margin:0;padding:0}
+.risk-brief-take .risk-brief-value{color:#fbbf24;font-weight:700}
+
+        .pool-dex-tabs { display:flex; gap:5px; flex-wrap:wrap; margin:0 0 10px; }
+        .pool-dex-chip { border:1px solid #26344a; background:#111827; color:#94a3b8; border-radius:999px; padding:5px 9px; font:700 0.68rem/1.2 Inter,system-ui,sans-serif; cursor:pointer; }
+        .pool-dex-chip:hover { color:#e2e8f0; border-color:#475569; }
+        .pool-dex-chip.on { color:#042f2e; background:#2dd4bf; border-color:#2dd4bf; }
+        .pool-dex-chip.bsc { color:#fbbf24; border-color:rgba(245,158,11,.35); background:rgba(245,158,11,.08); }
+        .pool-dex-chip.bsc.on { color:#241006; background:#f59e0b; border-color:#f59e0b; }
+
+        .heatmap-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        .heatmap-scope { font-size:0.62rem; color:#94a3b8; font-weight:700; }
+        .heatmap-tabs { display:flex; gap:5px; flex-wrap:wrap; margin:0 0 7px; }
+        .heatmap-chip { border:1px solid #26344a; background:#111827; color:#94a3b8; border-radius:999px; padding:5px 9px; font:700 0.68rem/1.2 Inter,system-ui,sans-serif; cursor:pointer; }
+        .heatmap-chip:hover { color:#e2e8f0; border-color:#475569; }
+        .heatmap-chip.on { color:#042f2e; background:#2dd4bf; border-color:#2dd4bf; }
+        .heatmap-scope-note { font-size:0.61rem; color:#64748b; line-height:1.4; margin:0 0 9px; }
+
+        .phase-scope-row { display:flex; align-items:center; gap:6px; margin:8px 0 5px; }
+        .phase-scope { font-size:0.56rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; border-radius:5px; padding:2px 5px; }
+        .phase-scope.solana { color:#5eead4; background:rgba(45,212,191,0.1); border:1px solid rgba(45,212,191,0.24); }
+        .phase-scope.bsc { color:#fbbf24; background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.28); }
+        .phase-sub { font-size:0.58rem; color:#64748b; }
+        .phase-divider { border-top:1px solid rgba(148,163,184,0.2); margin:12px 0 8px; }
+
+        .pool-scope-row { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:6px 0 5px; }
+        .pool-scope { font-size:0.56rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; border-radius:5px; padding:2px 5px; }
+        .pool-scope.solana { color:#5eead4; background:rgba(45,212,191,0.1); border:1px solid rgba(45,212,191,0.24); }
+        .pool-scope.bsc { color:#fbbf24; background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.28); }
+        .pool-sub { font-size:0.58rem; color:#64748b; }
+        .pool-divider { border-top:1px solid rgba(148,163,184,0.2); margin:12px 0 8px; }
+        .pool-note { margin-top:8px; font-size:0.6rem; color:#64748b; line-height:1.45; }
+</style>
+    <link rel="stylesheet" href="liquidity-range.css?v=20261125p">
+    <link rel="stylesheet" href="bitcoin-cycle.css?v=20261201o">
 </head>
 <body>
     <!-- Tab Navigation -->
     <nav class="tab-nav">
         <button class="tab-btn active" onclick="switchTab('crypto')">Crypto Markets</button>
+        <button class="tab-btn" onclick="switchTab('range')">Rango de Liquidez</button>
+        <button class="tab-btn" onclick="switchTab('btc')">Ciclo Bitcoin</button>
         <button class="tab-btn" onclick="switchTab('us')">US Markets</button>
         <button class="tab-btn" onclick="switchTab('fx')">FX Markets</button>
         <button class="tab-btn" onclick="switchTab('combined')">Combined View</button>
@@ -429,7 +568,7 @@
             <div class="header">
                 <div>
                     <h1>Crypto Liquidity Dashboard</h1>
-                    <div class="subtitle">Solana Ecosystem + Market Correlation</div>
+                    <div class="subtitle">Solana + BSC ? Market Correlation</div>
                 </div>
                 <div class="update-info">
                     <div class="label">Ultima actualizacion:</div>
@@ -458,16 +597,22 @@
                     <span style="color:#22c55e;">▲ Etapa 2 Avance</span> ·
                     <span style="color:#eab308;">⚠ Etapa 3 Distrib.</span> ·
                     <span style="color:#ef4444;">▼ Etapa 4 Declive</span> ·
-                    <span style="color:#64748b;">gris = Rango</span>
+                    <span style="color:#475569;">gris oscuro = Sin datos</span> · <span style="color:#94a3b8;">gris medio = Rango</span>
                 </div>
                 <div id="rotationStatus" style="font-size: 0.7rem; color: #64748b; margin-bottom: 12px;"></div>
                 <div class="market-indices" id="cryptoPrices"></div>
+            <div class="risk-legend" id="riskLegend"><b>Riesgo de contrato:</b> <span><i class="risk-dot" style="background:#ef4444"></i> cr&iacute;tico</span><span><i class="risk-dot" style="background:#f59e0b"></i> revisar</span><span><i class="risk-dot" style="background:#22c55e"></i> sin alertas graves</span><span><i class="risk-dot" style="background:#94a3b8"></i> nativo / sin datos</span></div>
             </div>
 
             <div class="grid-2">
                 <!-- Heatmap -->
                 <div class="card">
-                    <div class="card-title"> Heatmap Correlacion 30d</div>
+                    <div class="card-title heatmap-head"><span>Heatmap Correlacion 30d</span><span class="heatmap-scope" id="heatmapScope">Solana</span></div>
+                    <div class="heatmap-tabs" id="heatmapTabs" role="tablist" aria-label="Red del heatmap">
+                        <button class="heatmap-chip on" type="button" role="tab" aria-selected="true" data-heat-view="solana" onclick="setHeatView('solana')">Solana</button>
+                        <button class="heatmap-chip" type="button" role="tab" aria-selected="false" data-heat-view="bsc" onclick="setHeatView('bsc')">BSC</button>
+                    </div>
+                    <div class="heatmap-scope-note" id="heatmapScopeNote">Solana · 30 días · BTC/SOL + watchlist. No incluye BSC.</div>
                     <div id="cryptoHeatmap"></div>
                     <!-- Leyenda de colores -->
                     <div style="margin-top: 12px; padding: 10px 12px; background: rgba(30,41,59,0.6); border-radius: 8px; border: 1px solid rgba(100,116,139,0.2);">
@@ -499,9 +644,10 @@
                 <!-- Top Pools -->
                 <div class="card">
                     <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
-                        <span>  Top Pools Raydium/Orca</span>
+                        <span>Top Pools</span>
                         <span id="poolsLiveStatus" style="font-size: 0.7rem; font-weight: 600; color: #64748b;">conectando...</span>
                     </div>
+                    <div class="pool-scope-row"><span class="pool-scope solana">Solana</span><span class="pool-sub">Raydium/Orca</span></div>
                     <div style="overflow-x: auto;">
                         <table class="stocks-table">
                             <thead>
@@ -509,14 +655,28 @@
                                     <th>Pool</th>
                                     <th>DEX</th>
                                     <th>TVL</th>
-                                    <th>APR</th>
+                                    <th id="poolMetricHeader">APR</th>
                                 </tr>
                             </thead>
                             <tbody id="cryptoPools"></tbody>
                         </table>
                     </div>
+                    <div class="pool-divider"></div>
+                    <div class="pool-scope-row">
+                        <span class="pool-scope bsc">BSC</span>
+                        <span class="pool-sub">PancakeSwap V3</span>
+                        <span id="pancakeStatus" class="pool-sub" style="color:#fbbf24;">snapshot · 2026-11-23</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="stocks-table">
+                            <thead><tr><th>Pool</th><th>DEX</th><th>TVL</th><th>24h Vol</th></tr></thead>
+                            <tbody id="pancakePools"></tbody>
+                        </table>
+                    </div>
+                    <div class="pool-note">Otra red: BNB Smart Chain. No se mezcla con Raydium/Orca ni con la calculadora de Solana. Snapshot público de GeckoTerminal del 2026-11-23; no muestra APR de farming.</div>
                 </div>
             </div>
+
 
             <!-- ============ MATRIZ DE FASES POR TEMPORALIDAD ============ -->
             <div class="card" style="margin-top: 20px;">
@@ -526,10 +686,14 @@
                     <span style="color:#22c55e;">● Etapa 2 Avance</span> ·
                     <span style="color:#eab308;">● Etapa 3 Distrib.</span> ·
                     <span style="color:#ef4444;">● Etapa 4 Declive</span> ·
-                    <span style="color:#64748b;">● Rango</span>
-                    — Mensual/Semanal salen del histórico de 30d, Diario/6H del histórico horario. Heurística de posición-en-rango + tendencia, no señal certera.
+                    <span style="color:#475569;">● Sin datos</span> · <span style="color:#94a3b8;">● Rango</span>
+                    <span style="color:#22c55e;">Binance Vision:</span> velas nativas 1M / 1W / 1D / 6H (gratis, sin key, cach&eacute; 30 min). La fase se calcula con posici&oacute;n-en-rango + tendencia; no es se&ntilde;al certera.
                 </div>
+                <div class="phase-scope-row"><span class="phase-scope solana">Solana</span><span class="phase-sub">watchlist · Binance Vision</span></div>
                 <div style="overflow-x: auto;" id="cyclePhaseMatrix"></div>
+                <div class="phase-divider"></div>
+                <div class="phase-scope-row"><span class="phase-scope bsc">BSC</span><span class="phase-sub" id="bscPhaseStatus">cargando · Binance Vision</span></div>
+                <div style="overflow-x: auto;" id="bscPhaseMatrix"></div>
             </div>
 
             <!-- ============ RANGOS DE PRECIO (SOPORTE / MIDPOINT / RESISTENCIA) ============ -->
@@ -646,6 +810,420 @@
         </div>
     </div>
 
+    <!-- RANGO DE LIQUIDEZ TAB -->
+    <div id="tab-range" class="tab-content">
+        <div class="dashboard">
+            <div class="header">
+                <div>
+                    <h1>Rango de Liquidez</h1>
+                    <div class="subtitle">Histórico de 30, 60 o 90 días · precio relativo · cobertura del rango</div>
+                </div>
+                <div class="update-info">
+                    <div class="label">Fuente</div>
+                    <div class="time" id="liqSource">sin cargar</div>
+                    <div class="next" id="liqUpdated">abre la pestaña para consultar</div>
+                </div>
+            </div>
+
+            <div class="liq-demo-banner" id="liqDemoBanner" hidden>
+                <b>Usando datos de demostración</b>
+                <span>Datos sintéticos, no cotizaciones reales. CoinGecko y Binance Vision no respondieron.</span>
+            </div>
+
+            <div class="card liq-toolbar">
+
+                <div class="liq-pair-controls">
+                    <div class="liq-field">
+                        <label for="liqBase">Activo base</label>
+                        <select id="liqBase" onchange="onLiqPairChange('base')"></select>
+                    </div>
+                    <button class="liq-swap" type="button" title="Invertir el par" aria-label="Invertir el par" onclick="invertLiqPair()">⇄</button>
+                    <div class="liq-field">
+                        <label for="liqQuote">Activo cotizado</label>
+                        <select id="liqQuote" onchange="onLiqPairChange('quote')"></select>
+                    </div>
+                </div>
+                <div class="liq-toolbar-actions">
+                    <span class="liq-pair-label" id="liqPairLabel">ETH/USDC</span>
+                    <button class="liq-refresh" type="button" onclick="refreshLiquidityRange()">Actualizar datos</button>
+                </div>
+            </div>
+
+            <div class="liq-grid">
+                <div class="card liq-chart-card">
+                    <div class="liq-card-head">
+                        <div>
+                            <div class="liq-eyebrow">Histórico de precio relativo</div>
+                            <h2 id="liqChartTitle">ETH/USDC · 90 días</h2>
+                        </div>
+                        <span class="liq-status" id="liqChartStatus">sin cargar</span>
+                    </div>
+                    <div class="liq-period-row">
+                        <span class="liq-period-label">Periodo</span>
+                        <div class="liq-periods" role="group" aria-label="Periodo del histórico">
+                            <button class="liq-period" type="button" data-period="30" aria-pressed="false" onclick="setLiqPeriod(30)">30 días</button>
+                            <button class="liq-period" type="button" data-period="60" aria-pressed="false" onclick="setLiqPeriod(60)">60 días</button>
+                            <button class="liq-period active" type="button" data-period="90" aria-pressed="true" onclick="setLiqPeriod(90)">90 días</button>
+                        </div>
+                        <span class="liq-period-note">más días = más contexto; menos días = más detalle reciente</span>
+                    </div>
+                    <div class="liq-chart-scroll" id="liqChartWrap">
+
+                        <div class="liq-empty">
+                            <b>Rango de liquidez</b>
+                            <span>Abre esta pestaña para cargar los 90 días.</span>
+                        </div>
+                    </div>
+                    <div class="liq-chart-hint">
+                        <span>Arrastra los círculos del borde derecho o usa los controles de abajo. La banda verde es tu rango. <i class="liq-hist-help">Barras = días por nivel de precio.</i></span>
+                        <b id="liqCurrentHint">—</b>
+                    </div>
+                    <div class="liq-kpis">
+                        <div class="liq-kpi">
+                            <span>Tiempo dentro del rango</span>
+                            <strong id="liqTimePct">—</strong>
+                            <small id="liqTimeSub">sin datos</small>
+                        </div>
+                        <div class="liq-kpi">
+                            <span>Precio actual</span>
+                            <strong id="liqCurrentPx">—</strong>
+                            <small id="liqCurrentSub">—</small>
+                        </div>
+                        <div class="liq-kpi">
+                            <span>Amplitud del rango</span>
+                            <strong id="liqWidthPct">—</strong>
+                            <small id="liqWidthSub">piso → techo</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card liq-controls">
+                    <div class="liq-card-head">
+                        <div>
+                            <div class="liq-eyebrow">Definir rango</div>
+                            <h2>Piso y techo</h2>
+                        </div>
+                        <button class="liq-linkbtn" type="button" onclick="resetLiqRange()">Restablecer</button>
+                    </div>
+
+                    <div class="liq-side-summary">
+                        <div class="liq-side-item">
+                            <span class="liq-side-label">Precio actual</span>
+                            <strong id="liqSidePrice">—</strong>
+                            <small id="liqSidePriceSub">—</small>
+                        </div>
+                        <div class="liq-side-item">
+                            <span class="liq-side-label">Rango seleccionado</span>
+                            <strong id="liqSideRange">—</strong>
+                            <small id="liqSideRangeSub">—</small>
+                            <small class="liq-side-note" id="liqSideConcentration">—</small>
+                        </div>
+                    </div>
+
+                    <div class="liq-control-block">
+                        <div class="liq-control-top">
+                            <label for="liqLowerInput">Piso del rango</label>
+                            <span class="liq-control-value">compra / límite inferior</span>
+                        </div>
+                        <input class="liq-price-input" id="liqLowerInput" type="number" step="any" inputmode="decimal" placeholder="precio mínimo" oninput="onLiqManualInput('lower')">
+                        <input class="liq-slider" id="liqLowerSlider" type="range" min="0" max="1000" value="200" aria-label="Ajustar piso del rango" oninput="onLiqSlider('lower', this.value)">
+                    </div>
+
+                    <div class="liq-control-block">
+                        <div class="liq-control-top">
+                            <label for="liqUpperInput">Techo del rango</label>
+                            <span class="liq-control-value">venta / límite superior</span>
+                        </div>
+                        <input class="liq-price-input" id="liqUpperInput" type="number" step="any" inputmode="decimal" placeholder="precio máximo" oninput="onLiqManualInput('upper')">
+                        <input class="liq-slider" id="liqUpperSlider" type="range" min="0" max="1000" value="800" aria-label="Ajustar techo del rango" oninput="onLiqSlider('upper', this.value)">
+                    </div>
+
+                    <div class="liq-presets">
+                        <span>Rangos rápidos:</span>
+                        <button class="liq-preset" type="button" onclick="setLiqPreset('p20')">20–80%</button>
+                        <button class="liq-preset" type="button" onclick="setLiqPreset('p10')">10–90%</button>
+                        <button class="liq-preset" type="button" onclick="setLiqPreset('tight')">±7.5%</button>
+                        <button class="liq-preset" type="button" onclick="setLiqPreset('full')">Periodo completo</button>
+                    </div>
+
+                    <div class="liq-error" id="liqRangeError"></div>
+                    <p class="liq-help">El porcentaje se calcula con los cierres diarios del periodo seleccionado. No es una garantía de comportamiento futuro ni una predicción.</p>
+
+                    <div class="liq-side-summary liq-side-bottom">
+                        <div class="liq-side-item liq-side-time">
+                            <span class="liq-side-label">Tiempo dentro del rango</span>
+                            <strong id="liqSideTime">—</strong>
+                            <small id="liqSideTimeSub">—</small>
+                        </div>
+                        <div class="liq-side-item liq-side-profile">
+                            <span class="liq-side-label">Perfil del rango <small class="liq-side-label-note">según cobertura</small></span>
+                            <strong id="liqSideProfile">—</strong>
+                            <div class="liq-profile-scale" id="liqProfileScale" data-level="0" aria-hidden="true">
+                                <span class="liq-profile-meter"><i id="liqProfileFill"></i></span>
+                                <span class="liq-profile-labels"><em>0%</em><em>50%</em><em>75%</em><em>100%</em></span>
+                            </div>
+                            <small id="liqSideProfileText">—</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card liq-strategy-card">
+                <div class="liq-strategy-head">
+                    <div>
+                        <div class="liq-eyebrow">Estrategias según el mercado</div>
+                        <h2>Lectura del escenario</h2>
+                    </div>
+                    <span class="liq-scenario-chip" id="liqScenarioChip">sin datos</span>
+                </div>
+                <div class="liq-trend-line" id="liqTrendLine">
+                    <span>Sin datos suficientes. Abre el módulo para cargar 90 días.</span>
+                </div>
+                <div class="liq-market-row">
+                    <span class="liq-market-label">Momento de mercado</span>
+                    <div class="liq-market-tabs" role="group" aria-label="Seleccionar momento de mercado">
+                        <button class="liq-market-tab" type="button" data-market="auto" aria-pressed="true" onclick="setLiqMarket('auto')">Automático</button>
+                        <button class="liq-market-tab" type="button" data-market="alcista" aria-pressed="false" onclick="setLiqMarket('alcista')">Mercado alcista</button>
+                        <button class="liq-market-tab" type="button" data-market="lateral" aria-pressed="false" onclick="setLiqMarket('lateral')">Mercado lateral</button>
+                        <button class="liq-market-tab" type="button" data-market="bajista" aria-pressed="false" onclick="setLiqMarket('bajista')">Mercado bajista</button>
+                    </div>
+                    <span class="liq-market-note" id="liqMarketNote">Automático: se detecta por el retorno del periodo.</span>
+                </div>
+                <div class="liq-scenario-grid" id="liqScenarioGrid"></div>
+                <div class="liq-rec-card">
+                    <div class="liq-rec-head">
+                        <div>
+                            <div class="liq-eyebrow">Recomendaciones orientativas <span class="liq-rec-star">*</span></div>
+                            <h3>Qué rango suele mirar cada escenario</h3>
+                        </div>
+                        <span class="liq-rec-muted">* Referencia, no una señal de compra o venta</span>
+                    </div>
+                    <table class="liq-rec-table">
+                        <thead>
+                            <tr>
+                                <th>Mercado</th>
+                                <th>Pool orientativo</th>
+                                <th>Estrategia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-liq-rec="alcista">
+                                <td><i class="liq-rec-dot alcista"></i>Alcista <span class="liq-rec-star">*</span></td>
+                                <td>ETH/USDC</td>
+                                <td>Rango amplio hacia arriba</td>
+                            </tr>
+                            <tr data-liq-rec="lateral">
+                                <td><i class="liq-rec-dot lateral"></i>Lateral <span class="liq-rec-star">*</span></td>
+                                <td>BTC/ETH</td>
+                                <td>Rango estrecho</td>
+                            </tr>
+                            <tr data-liq-rec="bajista">
+                                <td><i class="liq-rec-dot bajista"></i>Bajista <span class="liq-rec-star">*</span></td>
+                                <td>USDC/USDT</td>
+                                <td>Mayor exposición a stablecoins</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="liq-rec-criteria">
+                        <span class="liq-rec-star">*</span> Son recomendaciones orientativas; no son una señal de compra o venta.<br>
+                        Criterio de amplitud: <b>&lt; 10%</b> muy estrecho / arriesgado · <b>10-40%</b> equilibrado · <b>&gt; 40%</b> muy amplio / conservador.
+                    </div>
+                </div>
+
+                <div class="liq-advice" id="liqAdvice"></div>
+            </div>
+
+            <div class="liq-disclaimer">
+                Histórico de CoinGecko con respaldo automático en Binance Vision para el periodo elegido. Si ambos fallan, se usa una demo local claramente marcada. Lectura estadística simple; no es asesoría financiera ni una señal de compra o venta.
+            </div>
+        </div>
+    </div>
+
+
+    <!-- BITCOIN CYCLE TAB -->
+    <div id="tab-btc" class="tab-content">
+        <div class="dashboard btc-cycle">
+            <div class="header">
+                <div>
+                    <h1>Ciclo Bitcoin</h1>
+                    <div class="subtitle">Halving · meses · eventos mid-term · oro</div>
+                </div>
+                <div class="update-info">
+                    <div class="label">Fuente</div>
+                    <div class="time" id="btcSource">sin cargar</div>
+                    <div class="next" id="btcUpdated">abre la pestaña para consultar</div>
+                </div>
+            </div>
+
+            <div class="btc-top-note">
+                Lectura histórica, no predicción ni señal de compra. Las zonas se calculan con el precio y su media de 10 meses; los eventos solo marcan contexto.
+            </div>
+
+            <div class="btc-summary-grid">
+                <div class="btc-summary-item">
+                    <span>Precio BTC</span>
+                    <strong id="btcPrice">—</strong>
+                    <small id="btcPriceSub">—</small>
+                </div>
+                <div class="btc-summary-item">
+                    <span>Zona BTC</span>
+                    <strong id="btcZone">—</strong>
+                    <small id="btcZoneSub">—</small>
+                </div>
+                <div class="btc-summary-item">
+                    <span>Halving BTC</span>
+                    <strong id="btcHalvingAge">—</strong>
+                    <small id="btcHalvingSub">—</small>
+                </div>
+                <div class="btc-summary-item">
+                    <span>Próximo evento mid-term</span>
+                    <strong id="btcNextEvent">—</strong>
+                    <small id="btcNextEventSub">—</small>
+                </div>
+            </div>
+
+            <div class="card btc-main-card">
+                <div class="btc-card-head">
+                    <div>
+                        <div class="btc-eyebrow">01 · Halving y zonas</div>
+                        <h2 id="btcChartTitle">Precio, halving y zonas estimadas</h2>
+                    </div>
+                    <div class="btc-legend">
+                        <span><i class="btc-dot cyan"></i><span id="btcLegendAsset">BTC</span></span>
+                        <span><i class="btc-dot green"></i>Zona baja</span>
+                        <span><i class="btc-dot amber"></i>Acumulación</span>
+                        <span><i class="btc-dot red"></i>Zona alta</span>
+                    </div>
+                </div>
+                <div class="btc-asset-row">
+                    <div class="btc-asset-switch" role="group" aria-label="Elegir activo del gráfico">
+                        <span class="btc-asset-label">Activo</span>
+                        <button class="btc-asset-btn on" type="button" data-btc-asset="BTC" aria-pressed="true" onclick="setBtcAsset('BTC')">Bitcoin</button>
+                        <button class="btc-asset-btn" type="button" data-btc-asset="ETH" aria-pressed="false" onclick="setBtcAsset('ETH')">Ethereum</button>
+                        <button class="btc-asset-btn" type="button" data-btc-asset="SOL" aria-pressed="false" onclick="setBtcAsset('SOL')">Solana</button>
+                    </div>
+                    <span class="btc-asset-note" id="btcAssetNote">Halving y zonas solo de Bitcoin.</span>
+                </div>
+                <div class="btc-chart-scroll" id="btcMainChart">
+                    <div class="btc-empty">Cargando ciclo de Bitcoin.</div>
+                </div>
+                <div class="btc-chart-hint">
+                    <span id="btcChartHint">Zonas orientativas: &lt; 0.8× y 0.8–1.2× de la media de 10 meses; zona alta &gt; 2.4×. Líneas azules = años; tenues = meses; ámbar = halving.</span>
+                    <b id="btcChartStamp">—</b>
+                </div>
+                <div class="btc-halving-list" id="btcHalvingList"></div>
+            </div>
+
+            <div class="btc-grid-2 btc-monthly-grid">
+                <div class="card">
+                    <div class="btc-card-head">
+                        <div>
+                            <div class="btc-eyebrow">02 · Mes por mes</div>
+                            <h2 id="btcMonthlyTitle">¿Bitcoin subió o bajó?</h2>
+                        </div>
+                        <span class="btc-small-note">Cierre mensual · verde = sube</span>
+                    </div>
+                    <div class="btc-monthly-asset-row">
+                        <span class="btc-asset-label">Cuadrícula</span>
+                        <div class="btc-asset-switch" role="group" aria-label="Elegir activo de la cuadrícula mensual">
+                            <button class="btc-asset-btn on" type="button" data-btc-asset="BTC" aria-pressed="true" onclick="setBtcAsset('BTC')">Bitcoin</button>
+                            <button class="btc-asset-btn" type="button" data-btc-asset="ETH" aria-pressed="false" onclick="setBtcAsset('ETH')">Ethereum</button>
+                            <button class="btc-asset-btn" type="button" data-btc-asset="SOL" aria-pressed="false" onclick="setBtcAsset('SOL')">Solana</button>
+                        </div>
+                    </div>
+                    <div class="btc-table-scroll" id="btcMonthlyHeatmap">
+                        <div class="btc-empty">Cargando meses.</div>
+                    </div>
+                    <div class="btc-month-summary" id="btcMonthSummary"></div>
+                    <div class="btc-small-note btc-month-note">El mes en curso no se cuenta hasta que termina.</div>
+                </div>
+
+                <div class="card">
+                    <div class="btc-card-head">
+                        <div>
+                            <div class="btc-eyebrow">03 · Mid-term</div>
+                            <h2>Eventos generales</h2>
+                        </div>
+                        <span class="btc-small-note" id="btcEventCount">—</span>
+                    </div>
+                    <div class="btc-event-chips" id="btcEventFilters">
+                        <button class="btc-event-chip on" type="button" data-btc-event="todos" onclick="setBtcEventFilter('todos')">Todos</button>
+                        <button class="btc-event-chip" type="button" data-btc-event="halving" onclick="setBtcEventFilter('halving')">Halving</button>
+                        <button class="btc-event-chip" type="button" data-btc-event="mundial" onclick="setBtcEventFilter('mundial')">Mundiales</button>
+                        <button class="btc-event-chip" type="button" data-btc-event="eleccion" onclick="setBtcEventFilter('eleccion')">Elecciones</button>
+                        <button class="btc-event-chip" type="button" data-btc-event="fed" onclick="setBtcEventFilter('fed')">Fed</button>
+                        <button class="btc-event-chip" type="button" data-btc-event="presidente" onclick="setBtcEventFilter('presidente')">Presidente</button>
+                    </div>
+                    <div class="btc-event-list" id="btcEventList">
+                        <div class="btc-empty">Cargando eventos.</div>
+                    </div>
+                    <div class="btc-small-note btc-month-note">MID-TERM = ventana de 6–18 meses alrededor de Mundiales, elecciones, decisiones de la Fed y mensajes presidenciales. En “Presidente” están investiduras y mensajes anuales; una declaración concreta se añade en <code>data/bitcoin-cycle.json</code>. No implica causalidad.</div>
+                </div>
+            </div>
+
+            <div class="btc-grid-2">
+                <div class="card">
+                    <div class="btc-card-head">
+                        <div>
+                            <div class="btc-eyebrow">04 · Referencia</div>
+                            <h2>Oro normalizado</h2>
+                        </div>
+                        <span class="btc-small-note">Base 100 · forma, no precio</span>
+                    </div>
+                    <div class="btc-chart-scroll btc-small-chart" id="btcGoldChart">
+                        <div class="btc-empty">Cargando oro.</div>
+                    </div>
+                    <div class="btc-small-note">Futuro de oro COMEX (GC=F), cierre mensual. Sirve para comparar la forma de subidas y bajadas; no es una relación causal.</div>
+                </div>
+
+                <div class="card">
+                    <div class="btc-card-head">
+                        <div>
+                            <div class="btc-eyebrow">05 · ETF</div>
+                            <h2>Proxy ETF</h2>
+                        </div>
+                        <span class="btc-small-note">solo precio</span>
+                    </div>
+                    <div id="btcEtfList">
+                        <div class="btc-empty">Cargando ETF.</div>
+                    </div>
+                    <div class="btc-small-note btc-month-note">IBIT, FBTC y GBTC normalizados desde su primer mes. Esto <b>no</b> mide flujos netos ni acumulación real de BTC; para eso hace falta una fuente de flujos autorizada.</div>
+                </div>
+            </div>
+
+            <div class="card btc-output-card">
+                <div class="btc-card-head">
+                    <div>
+                        <div class="btc-eyebrow">06 · Salida combinada</div>
+                        <h2>BTC vs oro: ¿se mueven juntos?</h2>
+                    </div>
+                    <span class="btc-small-note">retornos estandarizados · correlación 12m</span>
+                </div>
+                <div class="btc-output-grid">
+                    <div class="btc-chart-scroll btc-combined-chart" id="btcCombinedChart">
+                        <div class="btc-empty">Cargando lectura combinada.</div>
+                    </div>
+                    <div class="btc-signal-panel">
+                        <div class="btc-semaforo" id="btcSemaforo" data-level="neutral">
+                            <span class="btc-semaforo-dot"></span>
+                            <div>
+                                <b id="btcSignalStatus">Sin datos</b>
+                                <small id="btcSignalText">—</small>
+                            </div>
+                        </div>
+                        <div class="btc-signal-rows" id="btcSignalRows"></div>
+                        <div class="btc-small-note">Semáforo de contexto histórico. No es una recomendación de compra o venta.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btc-disclaimer">
+                BTC: Blockchain.com; ETH/SOL, oro COMEX y ETF: Yahoo Finance, con cierre mensual. Fechas de halving y eventos institucionales guardadas localmente. Los eventos mid-term son referencias de calendario, no causas. No es asesoría financiera.
+            </div>
+        </div>
+    </div>
+
+
     <!-- US MARKETS TAB -->
     <div id="tab-us" class="tab-content">
         <div class="dashboard">
@@ -679,19 +1257,31 @@
             </div>
 
             <!-- Top Gainers del mercado -->
-            <div class="grid-3">
-                <div class="card">
+            <div class="grid-3 movers-grid">
+                <div class="card movers-card">
                     <div class="card-title">🏆 Top 5 del día</div>
                     <div id="mktTopGainers"><div class="muted" style="font-size:0.75rem;padding:8px 0;">Cargando…</div></div>
                 </div>
-                <div class="card">
+                <div class="card movers-card">
                     <div class="card-title">🔻 Top 5 más bajos</div>
                     <div id="mktTopLosers"><div class="muted" style="font-size:0.75rem;padding:8px 0;">Cargando…</div></div>
                 </div>
-                <div class="card">
+                <div class="card movers-card">
                     <div class="card-title"> Gainers por capitalización</div>
                     <div class="muted" style="font-size:0.65rem;margin-bottom:8px;">Small &lt; $2B · Mid $2–10B · Large ≥ $10B — del top del día</div>
                     <div id="mktByCap"><div class="muted" style="font-size:0.75rem;padding:8px 0;">Cargando…</div></div>
+                </div>
+                <div class="card movers-card">
+                    <div class="card-title"> ETFs Top Performers <span id="etfSource" class="source-note"></span></div>
+                    <div id="topETFs"></div>
+                </div>
+                <div class="card movers-card">
+                    <div class="card-title">💻 Tech fijos <span id="techSource" class="source-note"></span></div>
+                    <div id="techFixed"></div>
+                </div>
+                <div class="card movers-card">
+                    <div class="card-title">🏭 Sectores fijos <span id="sectorSource" class="source-note"></span></div>
+                    <div id="sectorFixed"></div>
                 </div>
             </div>
 
@@ -702,36 +1292,6 @@
             </div>
 
             <div class="grid-3">
-                <!-- Top 5 ETFs -->
-                <div class="card">
-                    <div class="card-title"> ETFs Top Performers</div>
-                    <table class="stocks-table">
-                        <thead>
-                            <tr>
-                                <th>ETF</th>
-                                <th>Price</th>
-                                <th>Change</th>
-                            </tr>
-                        </thead>
-                        <tbody id="topETFs"></tbody>
-                    </table>
-                </div>
-
-                <!-- Top 5 Stocks -->
-                <div class="card">
-                    <div class="card-title">  Top Gainers</div>
-                    <table class="stocks-table">
-                        <thead>
-                            <tr>
-                                <th>Stock</th>
-                                <th>Price</th>
-                                <th>Change</th>
-                            </tr>
-                        </thead>
-                        <tbody id="topStocks"></tbody>
-                    </table>
-                </div>
-
                 <!-- Top Commodities -->
                 <div class="card">
                     <div class="card-title">  Commodities</div>
@@ -770,8 +1330,8 @@
                     <span style="color:#22c55e;">● Etapa 2 Avance</span> ·
                     <span style="color:#eab308;">● Etapa 3 Distrib.</span> ·
                     <span style="color:#ef4444;">● Etapa 4 Declive</span> ·
-                    <span style="color:#64748b;">● Rango</span>
-                    — Mensual/Semanal del histórico diario de 30d, Diario/6H del histórico horario (Twelve Data). Heurística de posición-en-rango + tendencia, no señal certera.
+                    <span style="color:#475569;">● Sin datos</span> · <span style="color:#94a3b8;">● Rango</span>
+                    <span style="color:#22c55e;">Twelve Data:</span> 1D y 1H ampliados; mensual/semanal se agregan del diario y 6H del horario. Cach&eacute; 1h. Heur&iacute;stica de posici&oacute;n-en-rango + tendencia, no es se&ntilde;al certera.
                 </div>
                 <div style="overflow-x: auto;" id="usPhaseMatrix"></div>
             </div>
@@ -812,7 +1372,7 @@
                     <span style="color:#22c55e;">▲ Etapa 2 Avance</span> ·
                     <span style="color:#eab308;">⚠ Etapa 3 Distrib.</span> ·
                     <span style="color:#ef4444;">▼ Etapa 4 Declive</span> ·
-                    <span style="color:#64748b;">gris = Rango</span>.
+                    <span style="color:#475569;">gris oscuro = Sin datos</span> · <span style="color:#94a3b8;">gris medio = Rango</span>.
                     FX no tiene volumen — por eso no hay score de confiabilidad acá.
                 </div>
                 <div class="market-indices" id="fxPrices"></div>
@@ -843,8 +1403,8 @@
                         <span style="color:#22c55e;">● Etapa 2 Avance</span> ·
                         <span style="color:#eab308;">● Etapa 3 Distrib.</span> ·
                         <span style="color:#ef4444;">● Etapa 4 Declive</span> ·
-                        <span style="color:#64748b;">● Rango</span>
-                        — sin intradía: las 3 columnas salen del histórico diario del BCE. Heurística, no señal certera.
+                        <span style="color:#475569;">● Sin datos</span> · <span style="color:#94a3b8;">● Rango</span>
+                        - Frankfurter/BCE para mensual, semanal y diario; 6H se carga al abrir FX con tu key Twelve Data (1H agregado). Heur&iacute;stica, no se&ntilde;al certera.
                     </div>
                     <div style="overflow-x: auto;" id="fxPhaseMatrix"></div>
                 </div>
@@ -909,7 +1469,10 @@
     </div>
 
     <div class="footer-spacer"></div>
+    <div style="padding:8px 12px;border-top:1px solid #243044;font-size:11px;color:#64748b;text-align:center">SuitBoard · SuitOS</div>
 
+    <script src="liquidity-range.js?v=20261125p"></script>
+    <script src="bitcoin-cycle.js?v=20261201o"></script>
     <script>
         // ============== DATA ==============
         
@@ -948,6 +1511,7 @@
         let CG_NAMES = loadJSON(NAMES_KEY, { ...DEFAULT_CG_NAMES });
 
         let cryptoData = {};
+        let cryptoRisk = {};
         function syncCryptoDataShape() {
             Object.keys(CG_IDS).forEach(sym => {
                 if (!cryptoData[sym]) cryptoData[sym] = { symbol: sym, name: CG_NAMES[sym] || sym, price: 0, change: 0, vol30d: null, vol24hUsd: 0, marketCap: null };
@@ -959,6 +1523,80 @@
         let cryptoDataLive = false; // true si el último fetch tuvo éxito
         let priceHistorySeries = {}; // symbol -> [precios diarios 30d], para correlación y volatilidad reales
         let priceHistoryHourly = {}; // symbol -> [precios horarios ~48h], para la matriz de fases Diario/6H
+
+        // ===== Fases crypto con velas nativas Binance Vision =====
+        // Gratis y sin API key. Cache local 30 min para no repetir 40 llamadas en cada refresh.
+        const BINANCE_CACHE_KEY = 'suitboard_binance_phases_v1';
+        const BINANCE_TTL_MS = 30 * 60 * 1000;
+        const BINANCE_INTERVALS = { mensual: ['1M', 36], semanal: ['1w', 60], diario: ['1d', 120], h6: ['6h', 120] };
+        const BINANCE_TF_CONFIGS = {
+            mensual: { trendLookback: 3,  confirmLookback: 1, trendThresh: 8,   confirmThresh: 3,   posWindow: 12 },
+            semanal: { trendLookback: 8,  confirmLookback: 1, trendThresh: 3,   confirmThresh: 1,   posWindow: 12 },
+            diario:  { trendLookback: 20, confirmLookback: 5, trendThresh: 3,   confirmThresh: 1,   posWindow: 30 },
+            h6:      { trendLookback: 20, confirmLookback: 5, trendThresh: 1.5, confirmThresh: 0.5, posWindow: 30 }
+        };
+        let binancePhaseSeries = {};
+        let binancePhaseMeta = { ts: 0, ok: 0, total: 0, error: '' };
+
+        function binancePair(sym) {
+            const clean = String(sym || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            return clean.endsWith('USDT') ? clean : clean + 'USDT';
+        }
+
+        function loadBinancePhaseCache() {
+            try {
+                const raw = localStorage.getItem(BINANCE_CACHE_KEY);
+                if (!raw) return;
+                const cached = JSON.parse(raw);
+                if (cached && cached.ts && cached.data) {
+                    binancePhaseSeries = cached.data;
+                    binancePhaseMeta = { ts: cached.ts, ok: cached.ok || 0, total: cached.total || 0, error: '' };
+                }
+            } catch (e) {}
+        }
+
+        function saveBinancePhaseCache() {
+            try {
+                localStorage.setItem(BINANCE_CACHE_KEY, JSON.stringify({
+                    ts: binancePhaseMeta.ts, ok: binancePhaseMeta.ok,
+                    total: binancePhaseMeta.total, data: binancePhaseSeries
+                }));
+            } catch (e) {}
+        }
+
+        async function fetchBinanceKlines(pair, interval, limit) {
+            const r = await fetch('https://data-api.binance.vision/api/v3/klines?symbol=' + encodeURIComponent(pair) + '&interval=' + interval + '&limit=' + limit, { cache: 'no-store' });
+            if (!r.ok) throw new Error('Binance HTTP ' + r.status);
+            const rows = await r.json();
+            if (!Array.isArray(rows)) throw new Error('Binance respuesta inválida');
+            return rows.slice(0, -1).map(row => Number(row[4])).filter(Number.isFinite);
+        }
+
+        async function fetchBinancePhases(force) {
+            loadBinancePhaseCache();
+            if (!force && binancePhaseMeta.ts && Date.now() - binancePhaseMeta.ts < BINANCE_TTL_MS && Object.keys(binancePhaseSeries).length) return;
+            const syms = Object.keys(CG_IDS);
+            const data = {};
+            let ok = 0;
+            for (const sym of syms) {
+                data[sym] = {};
+                try {
+                    const pair = binancePair(sym);
+                    const entries = Object.entries(BINANCE_INTERVALS);
+                    await Promise.all(entries.map(async ([tf, cfg]) => {
+                        try {
+                            data[sym][tf] = await fetchBinanceKlines(pair, cfg[0], cfg[1]);
+                            if (data[sym][tf].length) ok++;
+                        } catch (e) { data[sym][tf] = null; }
+                    }));
+                } catch (e) {}
+            }
+            binancePhaseSeries = data;
+            binancePhaseMeta = { ts: Date.now(), ok, total: syms.length * Object.keys(BINANCE_INTERVALS).length, error: ok ? '' : 'Binance sin datos' };
+            saveBinancePhaseCache();
+        }
+
+
         let poolsLive = false; // true si el último fetch de TVL/APR a Raydium/Orca tuvo éxito
 
         function pearsonCorr(a, b) {
@@ -1106,12 +1744,20 @@
             { symbol: 'XLV', name: 'Health Care', price: '$142.67', change: '+0.89%', up: true }
         ];
 
-        const topStocks = [
-            { symbol: 'NVCR', name: 'NovoCure', price: '$19.99', change: '+28.39%', up: true, volume: '8.9M' },
-            { symbol: 'CLF', name: 'Cleveland-Cliffs', price: '$10.96', change: '+15.98%', up: true, volume: '67.3M' },
-            { symbol: 'MEDP', name: 'Medpace', price: '$605.82', change: '+14.71%', up: true, volume: '1.2M' },
-            { symbol: 'EQPT', name: 'EquipmentShare', price: '$19.40', change: '+11.88%', up: true, volume: '6.6M' },
-            { symbol: 'IMAX', name: 'IMAX Corp', price: '$43.96', change: '+11.86%', up: true, volume: '6.4M' }
+        const fixedTech = [
+            { symbol: 'AAPL', name: 'Apple' },
+            { symbol: 'MSFT', name: 'Microsoft' },
+            { symbol: 'NVDA', name: 'NVIDIA' },
+            { symbol: 'GOOGL', name: 'Alphabet' },
+            { symbol: 'TSLA', name: 'Tesla' }
+        ];
+
+        const fixedSectors = [
+            { symbol: 'UNH', name: 'UnitedHealth', sector: 'Salud' },
+            { symbol: 'LLY', name: 'Eli Lilly', sector: 'Salud' },
+            { symbol: 'JPM', name: 'JPMorgan', sector: 'Finanzas' },
+            { symbol: 'XOM', name: 'Exxon Mobil', sector: 'Energía' },
+            { symbol: 'CAT', name: 'Caterpillar', sector: 'Industria' }
         ];
 
         const commodities = [
@@ -1148,6 +1794,18 @@
             { breaking: false, text: 'Copper slides on weaker China demand outlook', time: '4h', sentiment: 'down' }
         ];
 
+
+        // Vista separada de PancakeSwap V3 (BSC). No modifica Raydium/Orca ni el calculador.
+        // Snapshot de métricas públicas de GeckoTerminal; se muestra como referencia, no como APR de farming.
+        const pancakeSnapshotDate = '2026-11-23';
+        const pancakePoolData = [
+            { name: 'USDT/WBNB', dex: 'PancakeSwap V3', tvl: 8497171.55, vol24h: 337050981.98, fee: '0.01%' },
+            { name: 'BTCB/WBNB', dex: 'PancakeSwap V3', tvl: 4177494.77, vol24h: 23928146.10, fee: '0.01%' },
+            { name: 'ETH/USDT', dex: 'PancakeSwap V3', tvl: 1315741.23, vol24h: 7610039.65, fee: '0.01%' },
+            { name: 'USDC/WBNB', dex: 'PancakeSwap V3', tvl: 720593.03, vol24h: 5054680.26, fee: '0.01%' },
+            { name: 'BTCB/USDT', dex: 'PancakeSwap V3', tvl: 816268.07, vol24h: 3358105.95, fee: '0.01%' }
+        ];
+        let poolView = 'solana';
         const poolData = [
             { name: 'SOL/USDC', dex: 'Orca', tvl: '$26.6M', apr: '42.3%' },
             { name: 'SOL/USDC', dex: 'Raydium', tvl: '$10.1M', apr: '18.5%' },
@@ -1424,6 +2082,7 @@
         }
 
         function cyclePhaseBadgeHTML(phase) {
+            if (phase === 'sin-datos') return `<span style="background:rgba(51,65,85,0.25);color:#94a3b8;padding:2px 8px;border-radius:6px;font-weight:700;font-size:0.68rem;">Sin datos</span>`;
             const p = CYCLE_PHASES[phase];
             if (!p) return `<span style="background:rgba(100,116,139,0.15);color:#64748b;padding:2px 8px;border-radius:6px;font-weight:700;font-size:0.68rem;">— Sin fase clara</span>`;
             return `<span style="background:${p.bg};color:${p.color};padding:2px 8px;border-radius:6px;font-weight:700;font-size:0.68rem;">${p.icon} ${p.short}</span>`;
@@ -1445,7 +2104,7 @@
         const TIMEFRAME_LABELS = { mensual: 'Mensual', semanal: 'Semanal', diario: 'Diario', h6: '6H' };
 
         function phaseFromSeries(series, cfg) {
-            if (!series || series.length < cfg.trendLookback + 1) return null;
+            if (!series || series.length < cfg.trendLookback + 1) return 'sin-datos';
             const price = series[series.length - 1];
             const trendPct = (price - series[series.length - 1 - cfg.trendLookback]) / series[series.length - 1 - cfg.trendLookback] * 100;
             const trend = trendPct > cfg.trendThresh ? 'subida' : trendPct < -cfg.trendThresh ? 'bajada' : 'lateral';
@@ -1466,8 +2125,9 @@
         }
 
         function phaseCellHTML(phase) {
+            if (phase === 'sin-datos') return `<div style="display:flex; flex-direction:column; align-items:center; gap:2px;"><span style="width:10px; height:10px; border-radius:50%; border:2px solid #334155; display:inline-block; box-sizing:border-box;"></span><span style="font-size:0.62rem; color:#475569;">Sin datos</span></div>`;
             const p = CYCLE_PHASES[phase];
-            if (!p) return `<div style="display:flex; flex-direction:column; align-items:center; gap:2px;"><span style="width:10px; height:10px; border-radius:50%; background:#64748b; display:inline-block;"></span><span style="font-size:0.62rem; color:#64748b;">Rango</span></div>`;
+            if (!p) return `<div style="display:flex; flex-direction:column; align-items:center; gap:2px;"><span style="width:10px; height:10px; border-radius:50%; background:#64748b; display:inline-block;"></span><span style="font-size:0.62rem; color:#94a3b8;">Rango</span></div>`;
             return `<div style="display:flex; flex-direction:column; align-items:center; gap:2px;"><span style="width:10px; height:10px; border-radius:50%; background:${p.color}; display:inline-block;"></span><span style="font-size:0.62rem; color:${p.color}; font-weight:700;">${p.short}</span></div>`;
         }
 
@@ -1493,8 +2153,58 @@
             `;
         }
 
+
+        function renderBscPhaseMatrix() {
+            const el = document.getElementById('bscPhaseMatrix');
+            if (!el) return;
+            const status = document.getElementById('bscPhaseStatus');
+            if (bscPhaseLoading) {
+                el.innerHTML = '<div style="color:#64748b;font-size:0.75rem;padding:8px 0;">Cargando fases BSC...</div>';
+                if (status) status.textContent = 'cargando · Binance Vision';
+                return;
+            }
+            if (!Object.keys(bscPhaseSeries).length) {
+                el.innerHTML = '<div style="color:#f59e0b;font-size:0.75rem;padding:8px 0;">Sin datos BSC todavía.</div>';
+                if (status) status.textContent = 'sin datos · Binance Vision';
+                return;
+            }
+            if (status) status.textContent = 'BNB, BTCB, ETH, CAKE, XRP · proxies Binance';
+            renderPhaseMatrix('bscPhaseMatrix', BSC_HEAT_SYMBOLS, TIMEFRAME_ORDER, TIMEFRAME_LABELS, function (sym, tf) {
+                const native = bscPhaseSeries[sym] && bscPhaseSeries[sym][tf];
+                return native && native.length ? phaseFromSeries(native, BINANCE_TF_CONFIGS[tf]) : null;
+            });
+        }
+
+        async function fetchBscPhases(force) {
+            if (bscPhaseLoading) return;
+            if (!force && bscPhaseMeta.ts && Date.now() - bscPhaseMeta.ts < BINANCE_TTL_MS && Object.keys(bscPhaseSeries).length) return;
+            bscPhaseLoading = true;
+            renderBscPhaseMatrix();
+            const data = {};
+            let ok = 0;
+            for (const sym of BSC_HEAT_SYMBOLS) {
+                data[sym] = {};
+                const pair = BSC_HEAT_PAIRS[sym];
+                await Promise.all(Object.entries(BINANCE_INTERVALS).map(async ([tf, cfg]) => {
+                    try {
+                        const series = await fetchBinanceKlines(pair, cfg[0], cfg[1]);
+                        data[sym][tf] = series && series.length ? series : null;
+                        if (data[sym][tf]) ok++;
+                    } catch (e) {
+                        data[sym][tf] = null;
+                    }
+                }));
+            }
+            bscPhaseSeries = data;
+            bscPhaseLoading = false;
+            bscPhaseMeta = { ts: Date.now(), ok: ok };
+            renderBscPhaseMatrix();
+        }
+
         function renderCyclePhaseMatrix() {
             renderPhaseMatrix('cyclePhaseMatrix', Object.keys(CG_IDS), TIMEFRAME_ORDER, TIMEFRAME_LABELS, (sym, tf) => {
+                const native = binancePhaseSeries[sym] && binancePhaseSeries[sym][tf];
+                if (native && native.length) return phaseFromSeries(native, BINANCE_TF_CONFIGS[tf]);
                 const cfg = TIMEFRAME_CONFIGS[tf];
                 return phaseFromSeries(cfg.source === 'daily' ? priceHistorySeries[sym] : priceHistoryHourly[sym], cfg);
             });
@@ -1646,8 +2356,74 @@
             `;
         }
 
+        function riskAnswerColor(state) {
+            if (state === 'ok') return '#22c55e';
+            if (state === 'warn') return '#f59e0b';
+            if (state === 'bad') return '#ef4444';
+            return '#94a3b8';
+        }
+
+        function escapeRiskText(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function riskBriefHTML(risk) {
+            const brief = risk.brief;
+            if (!brief) return '';
+            const answers = risk.answers || {};
+            const figures = [answers.holders && answers.holders.text, answers.liquidity && answers.liquidity.text].filter(Boolean).join(' · ') || 'No comprobable.';
+            const listedRisks = (risk.reasons || []).filter(Boolean).slice(0, 3);
+            const riskItems = listedRisks.length
+                ? listedRisks.map((item) => '<li>' + escapeRiskText(item) + '</li>').join('')
+                : '<li>Sin alertas graves en las fuentes.</li>';
+            const row = (label, value, extraClass) => '<div class="risk-brief-row ' + (extraClass || '') + '"><span class="risk-brief-label">' + label + ':</span> <span class="risk-brief-value">' + escapeRiskText(value || 'No comprobable.') + '</span></div>';
+            return '<div class="risk-brief"><div class="risk-brief-title">Ficha rápida · resumen</div>'
+                + row('Qué es', brief.what)
+                + row('Cómo gana dinero', brief.earns)
+                + row('Para qué sirve su token', brief.token)
+                + row('En cifras', figures)
+                + '<div class="risk-brief-row"><span class="risk-brief-label">Tres riesgos:</span><ul class="risk-brief-list">' + riskItems + '</ul></div>'
+                + row('Si solo recuerdas una cosa', brief.takeaway, 'risk-brief-take')
+                + '</div>';
+        }
+
+        function riskVerificationHTML(risk) {
+            const verification = risk.verification;
+            if (!verification) return '';
+            const item = (label, data) => {
+                const value = data || { state: 'unknown', short: 'No comprobable', text: 'No comprobable.' };
+                const color = riskAnswerColor(value.state);
+                return '<div class="risk-v-item" title="' + escapeRiskText(value.text) + '"><span class="risk-v-label">' + label + '</span><span class="risk-v-value" style="color:' + color + ';">' + escapeRiskText(value.short || 'No comprobable') + '</span></div>';
+            };
+            const contradictions = Array.isArray(verification.contradictions) && verification.contradictions.length
+                ? '<div class="risk-contradiction">⚠ Fuentes no coinciden: ' + escapeRiskText(verification.contradictions.slice(0, 2).join(' · ')) + ' Se aplica la señal más prudente.</div>'
+                : '';
+            return '<div class="risk-verification"><div class="risk-v-title">Reglas de verificación</div><div class="risk-v-grid">' + item('Nombre', verification.name) + item('Dirección', verification.address) + item('Fuentes', verification.sources) + '</div>' + contradictions + '</div>';
+        }
+
+        function riskAnswersHTML(risk) {
+            const answers = risk.answers || {};
+            const questions = [
+                ['canSell', '¿Puedo vender?'],
+                ['contract', '¿Quién manda en el contrato?'],
+                ['holders', '¿Quién tiene los tokens?'],
+                ['liquidity', '¿Hay liquidez real?'],
+                ['behind', '¿Quién está detrás y qué historial tiene?']
+            ];
+            const rows = questions.map(([key, question], index) => {
+                const answer = answers[key] || { state: 'unknown', text: 'No comprobable.' };
+                const color = riskAnswerColor(answer.state);
+                return '<div class="risk-qa-row"><div class="risk-qa-q">' + (index + 1) + '. ' + question + '</div><div class="risk-qa-a"><b style="color:' + color + ';">' + escapeRiskText(answer.text) + '</b></div></div>';
+            }).join('');
+            const mint = String(risk.mint || '');
+            const contract = mint ? '<div class="risk-contract">Contrato en Solana: ' + escapeRiskText(mint.slice(0, 4) + '…' + mint.slice(-4)) + '</div>' : '';
+            return '<div class="risk-qa"><div class="risk-qa-title">Las 5 preguntas · no es garantía</div>' + riskBriefHTML(risk) + riskVerificationHTML(risk) + rows + contract + '</div>';
+        }
+
         function buildCryptoAnalysisHTML(sym) {
-            return buildSeriesAnalysisHTML(computeCryptoAnalysis(sym), {});
+            const risk = riskFor(sym);
+            const riskLine = '<div class="at-risk"><span style="color:' + risk.color + '; font-weight:800;">' + risk.label + '</span><div>' + risk.short + '</div></div>';
+            return riskLine + riskAnswersHTML(risk) + buildSeriesAnalysisHTML(computeCryptoAnalysis(sym), {});
         }
 
         function buildStaticAnalysisHTML(name, changeStr, up) {
@@ -1716,15 +2492,20 @@
         };
         // Umbrales a escala FX (los de crypto ~1%/3% diario/semanal dejarían todo "lateral")
         const FX_TF_CONFIGS = {
-            mensual: { trendLookback: 29, confirmLookback: 7, trendThresh: 3,    confirmThresh: 1,    posWindow: 30 },
-            semanal: { trendLookback: 7,  confirmLookback: 1, trendThresh: 1,    confirmThresh: 0.3,  posWindow: 8  },
-            diario:  { trendLookback: 1,  confirmLookback: 1, trendThresh: 0.15, confirmThresh: 0.05, posWindow: 5  }
+            mensual: { trendLookback: 3,  confirmLookback: 1, trendThresh: 3,    confirmThresh: 1,    posWindow: 12 },
+            semanal: { trendLookback: 8,  confirmLookback: 1, trendThresh: 1,    confirmThresh: 0.3,  posWindow: 12 },
+            diario:  { trendLookback: 20, confirmLookback: 5, trendThresh: 0.4,  confirmThresh: 0.1,  posWindow: 30 },
+            h6:      { trendLookback: 20, confirmLookback: 5, trendThresh: 0.15, confirmThresh: 0.05, posWindow: 30 }
         };
-        const FX_TF_ORDER = ['mensual', 'semanal', 'diario'];
-        const FX_TF_LABELS = { mensual: 'Mensual', semanal: 'Semanal', diario: 'Diario' };
+        const FX_TF_ORDER = ['mensual', 'semanal', 'diario', 'h6'];
+        const FX_TF_LABELS = { mensual: 'Mensual', semanal: 'Semanal', diario: 'Diario', h6: '6H' };
 
         let fxData = {};        // code -> { pair, price, change, vol30d }
         let fxHistorySeries = {}; // code -> [tasas diarias mostradas en convención de mercado, ~30d]
+        let fx6hHistory = {};
+        let fx6hLastFetch = 0;
+        const FX6H_CACHE_KEY = 'suitboard_fx6h_v1';
+        const FX6H_CACHE_TTL = 60 * 60 * 1000;
         let fxLive = false;
         let fxLastDate = null;
 
@@ -1734,6 +2515,59 @@
         }
         const formatNum = v => (v === null || v === undefined) ? '—' : v.toLocaleString('en-US', { maximumFractionDigits: 2 });
         const usFmtFor = sym => sym.includes('/') ? formatUsd : formatNum;
+
+        function loadFx6hCache() {
+            try {
+                const raw = localStorage.getItem(FX6H_CACHE_KEY);
+                if (!raw) return;
+                const c = JSON.parse(raw);
+                if (!c || !c.ts || !c.data) return;
+                fx6hHistory = c.data;
+                fx6hLastFetch = c.ts;
+            } catch (e) {}
+        }
+
+        function saveFx6hCache() {
+            try {
+                localStorage.setItem(FX6H_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: fx6hHistory }));
+            } catch (e) {}
+        }
+
+        function aggregate6hTd(values) {
+            const groups = {};
+            (values || []).forEach(v => {
+                const raw = String(v.datetime || '').replace(' ', 'T') + (String(v.datetime || '').includes('Z') ? '' : 'Z');
+                const t = Date.parse(raw);
+                if (!Number.isFinite(t)) return;
+                const bucket = Math.floor(t / 21600000);
+                groups[bucket] = Number(v.close);
+            });
+            return Object.keys(groups).sort((a,b)=>a-b).map(k=>groups[k]).filter(Number.isFinite);
+        }
+
+        async function fetchFx6h() {
+            if (!tdKey) return;
+            loadFx6hCache();
+            if (fx6hLastFetch && Date.now() - fx6hLastFetch < FX6H_CACHE_TTL && Object.keys(fx6hHistory).length) { renderFxPhaseMatrix(); return; }
+            const out = {};
+            await Promise.all(Object.keys(FX_PAIRS).map(async code => {
+                try {
+                    const pair = FX_PAIRS[code].pair;
+                    const url = 'https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(pair) + '&interval=1h&outputsize=600&apikey=' + encodeURIComponent(tdKey);
+                    const r = await fetch(url);
+                    if (!r.ok) throw new Error('HTTP ' + r.status);
+                    const j = await r.json();
+                    if (j.status === 'error' || !Array.isArray(j.values)) throw new Error(j.message || 'sin valores');
+                    out[code] = aggregate6hTd(j.values);
+                } catch (e) {}
+            }));
+            if (Object.keys(out).length) {
+                fx6hHistory = out;
+                fx6hLastFetch = Date.now();
+                saveFx6hCache();
+                renderFxPhaseMatrix();
+            }
+        }
 
         async function fetchFxLive() {
             const statusEl = document.getElementById('fxLiveStatus');
@@ -1819,7 +2653,13 @@
 
         function renderFxPhaseMatrix() {
             renderPhaseMatrix('fxPhaseMatrix', Object.keys(FX_PAIRS).filter(c => fxHistorySeries[c]), FX_TF_ORDER, FX_TF_LABELS,
-                (sym, tf) => phaseFromSeries(fxHistorySeries[sym], FX_TF_CONFIGS[tf]));
+                (sym, tf) => {
+                    if (tf === 'h6') {
+                        const h6 = fx6hHistory[sym];
+                        return h6 && h6.length ? phaseFromSeries(h6, FX_TF_CONFIGS.h6) : 'sin-datos';
+                    }
+                    return phaseFromSeries(fxHistorySeries[sym], FX_TF_CONFIGS[tf]);
+                });
         }
 
         const FX_RANGE_BLOCKS = [
@@ -1906,12 +2746,60 @@
         // 'ondemand' = solo al abrir la pestaña US (gasta menos presupuesto de la key).
         const US_MODE_KEY = 'suitboard_us_mode';
         let usMode = (() => { try { return localStorage.getItem(US_MODE_KEY) || 'auto'; } catch (e) { return 'auto'; } })();
-        let usHistory = {};   // sym -> [cierres diarios ~30d]
-        let usHourly = {};    // sym -> [cierres horarios ~50 barras]
+        let usHistory = {};   // sym -> [cierres diarios ~5 años]
+        let usHourly = {};    // sym -> [cierres horarios ~600 barras]
+        let usMonthly = {};
+        let usWeekly = {};
+        let usH6 = {};
+        const US_NATIVE_TF_CONFIGS = {
+            mensual: { trendLookback: 3,  confirmLookback: 1, trendThresh: 4,   confirmThresh: 1.5, posWindow: 12 },
+            semanal: { trendLookback: 8,  confirmLookback: 1, trendThresh: 1.5, confirmThresh: 0.5, posWindow: 12 },
+            diario:  { trendLookback: 20, confirmLookback: 5, trendThresh: 1,   confirmThresh: 0.2, posWindow: 30 },
+            h6:      { trendLookback: 20, confirmLookback: 5, trendThresh: 0.4, confirmThresh: 0.15, posWindow: 30 }
+        };
+        const US_CACHE_KEY = 'suitboard_us_phases_v1';
         let usLastFetch = 0;  // timestamp del último ciclo completo (throttle 1h)
         let usFetchedCount = 0;
 
         const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+        function aggregateCloses(series, size) {
+            const out = [];
+            for (let i = 0; i < (series || []).length; i += size) {
+                const v = series[Math.min(i + size - 1, series.length - 1)];
+                if (Number.isFinite(v)) out.push(v);
+            }
+            return out;
+        }
+
+        function rebuildUsNativeSeries() {
+            usMonthly = {}; usWeekly = {}; usH6 = {};
+            Object.keys(usHistory).forEach(sym => {
+                usMonthly[sym] = aggregateCloses(usHistory[sym], 21);
+                usWeekly[sym] = aggregateCloses(usHistory[sym], 5);
+            });
+            Object.keys(usHourly).forEach(sym => {
+                usH6[sym] = aggregateCloses(usHourly[sym], 6);
+            });
+        }
+
+        function loadUsPhaseCache() {
+            try {
+                const raw = localStorage.getItem(US_CACHE_KEY);
+                if (!raw) return;
+                const c = JSON.parse(raw);
+                if (!c || !c.ts || !c.daily || !c.hourly) return;
+                usHistory = c.daily; usHourly = c.hourly;
+                usLastFetch = c.ts;
+                rebuildUsNativeSeries();
+            } catch (e) {}
+        }
+
+        function saveUsPhaseCache() {
+            try {
+                localStorage.setItem(US_CACHE_KEY, JSON.stringify({ ts: Date.now(), daily: usHistory, hourly: usHourly }));
+            } catch (e) {}
+        }
 
         function setUsStatus(text, color) {
             const el = document.getElementById('usLiveStatus');
@@ -1975,8 +2863,8 @@
         }
 
         async function runTdJob(sym, kind) {
-            const interval = kind === 'day' ? '1day' : '60min';
-            const outputsize = kind === 'day' ? 32 : 50;
+            const interval = kind === 'day' ? '1day' : '1h';
+            const outputsize = kind === 'day' ? 1500 : 600;
             const cfg = US_CROSS.find(c => c.sym === sym);
             const candidates = cfg ? cfg.alts : [sym];
             for (const s of candidates) {
@@ -2010,6 +2898,8 @@
                 renderUSLive();
                 if (i + 6 < jobs.length) await sleep(61000); // plan gratis: 8 créditos/min
             }
+            rebuildUsNativeSeries();
+            saveUsPhaseCache();
             usFetchedCount = usCrossTokens().length;
             renderUSLive();
             if (usFetchedCount > 0) {
@@ -2032,6 +2922,8 @@
 
         function renderUsPhaseMatrix() {
             renderPhaseMatrix('usPhaseMatrix', usCrossTokens(), US_TF_ORDER, TIMEFRAME_LABELS, (sym, tf) => {
+                const native = tf === 'mensual' ? usMonthly[sym] : tf === 'semanal' ? usWeekly[sym] : tf === 'diario' ? usHistory[sym] : usH6[sym];
+                if (native && native.length) return phaseFromSeries(native, US_NATIVE_TF_CONFIGS[tf]);
                 const cfg = US_TF_CONFIGS[tf];
                 return phaseFromSeries(cfg.source === 'hourly' ? usHourly[sym] : usHistory[sym], cfg);
             }, 'ACTIVO');
@@ -2076,14 +2968,33 @@
         function showUsAnalysis(evt, sym) { showAnalysis(evt, () => buildUsAnalysisHTML(sym)); }
 
         function renderUSLive() {
+            loadUsPhaseCache();
             renderUSIndices();
             renderFixedIndices();
             renderTopETFs();
+                renderFixedLists();
             renderCommodities();
             renderUsHeatmap();
             renderUsPhaseMatrix();
             renderUsRanges();
             renderCrossCorrelation();
+        }
+
+        function riskFor(sym) {
+            return cryptoRisk[sym] || { level: 'amber', color: '#f59e0b', label: '\u00c1mbar \u00b7 no comprobable', short: 'Sin an\u00e1lisis de contrato; no se puede verificar.' };
+        }
+
+        async function loadCryptoRisk() {
+            try {
+                const res = await fetch('data/crypto-risk.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const payload = await res.json();
+                cryptoRisk = payload && payload.tokens ? payload.tokens : {};
+                renderCryptoPrices();
+            } catch (e) {
+                cryptoRisk = {};
+                renderCryptoPrices();
+            }
         }
 
         // ============== RENDER FUNCTIONS ==============
@@ -2095,9 +3006,11 @@
                 const badge = reliabilityBadge(score);
                 const phase = classifyCyclePhase(computeCryptoAnalysis(t.symbol));
                 const phaseColor = CYCLE_PHASES[phase]?.color || '#334155';
+                const risk = riskFor(t.symbol);
+                const riskDot = '<span class="risk-dot" style="background:' + risk.color + '" title="' + risk.label + ': ' + risk.short + '" aria-label="' + risk.label + '"></span>';
                 return `
                 <div class="index-card" style="border-left: 4px solid ${phaseColor};" onmouseenter="showCryptoAnalysis(event,'${t.symbol}')" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
-                    <div class="name">${t.symbol}</div>
+                    <div class="name">${t.symbol}${riskDot}</div>
                     <div class="value">$${t.price.toLocaleString('en-US', { maximumFractionDigits: 6 })}</div>
                     <div class="change ${t.change >= 0 ? 'up' : 'down'}">${t.change >= 0 ? '+' : ''}${t.change}%</div>
                     <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 6px;">Vol 30d: ${t.vol30d !== null ? (t.vol30d * 100).toFixed(0) + '%' : '—'}</div>
@@ -2131,7 +3044,87 @@
             container.innerHTML = html;
         }
 
+        // BSC es otra red: matriz propia, sin mezclar con la watchlist de Solana.
+        const BSC_HEAT_PAIRS = { BNB: 'BNBUSDT', BTCB: 'BTCUSDT', ETH: 'ETHUSDT', CAKE: 'CAKEUSDT', XRP: 'XRPUSDT' };
+        const BSC_HEAT_SYMBOLS = Object.keys(BSC_HEAT_PAIRS);
+        let heatView = 'solana';
+        let bscHeatSeries = {};
+        let bscHeatLoading = false;
+        let bscHeatMeta = { ts: 0, ok: 0, error: '' };
+        let bscPhaseSeries = {};
+        let bscPhaseLoading = false;
+        let bscPhaseMeta = { ts: 0, ok: 0 };
+
+        function updateHeatmapScope() {
+            const status = document.getElementById('heatmapScope');
+            const note = document.getElementById('heatmapScopeNote');
+            const isBsc = heatView === 'bsc';
+            if (status) {
+                status.textContent = isBsc ? (bscHeatLoading ? 'BSC · cargando' : 'BSC · Binance') : 'Solana';
+                status.style.color = isBsc ? '#fbbf24' : '#2dd4bf';
+            }
+            if (note) {
+                note.textContent = isBsc
+                    ? 'BSC · 30 días · BNB, BTCB, ETH, CAKE y XRP. BTCB/ETH son proxies de Binance; no mezclar con Solana.'
+                    : 'Solana · 30 días · BTC/SOL + watchlist. No incluye BSC.';
+            }
+            document.querySelectorAll('[data-heat-view]').forEach((button) => {
+                const active = button.getAttribute('data-heat-view') === heatView;
+                button.classList.toggle('on', active);
+                button.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+        }
+
+        async function fetchBscHeat(force) {
+            if (bscHeatLoading) return;
+            if (!force && bscHeatMeta.ts && Date.now() - bscHeatMeta.ts < 30 * 60 * 1000 && Object.keys(bscHeatSeries).length) return;
+            bscHeatLoading = true;
+            updateHeatmapScope();
+            bscHeatSeries = {};
+            await Promise.all(Object.entries(BSC_HEAT_PAIRS).map(async ([sym, pair]) => {
+                try {
+                    const series = await fetchBinanceKlines(pair, '1d', 31);
+                    if (series && series.length >= 3) bscHeatSeries[sym] = series;
+                } catch (e) {
+                    console.error('BSC heatmap fetch fail', sym, e);
+                }
+            }));
+            bscHeatLoading = false;
+            bscHeatMeta = {
+                ts: Date.now(),
+                ok: Object.keys(bscHeatSeries).length,
+                error: Object.keys(bscHeatSeries).length ? '' : 'Binance sin datos BSC'
+            };
+            renderCryptoHeatmap();
+        }
+
+        function setHeatView(view) {
+            heatView = view === 'bsc' ? 'bsc' : 'solana';
+            renderCryptoHeatmap();
+            if (heatView === 'bsc' && (!bscHeatMeta.ts || Date.now() - bscHeatMeta.ts >= 30 * 60 * 1000 || !Object.keys(bscHeatSeries).length)) {
+                fetchBscHeat();
+            }
+        }
+
         function renderCryptoHeatmap() {
+            const container = document.getElementById('cryptoHeatmap');
+            if (!container) return;
+            updateHeatmapScope();
+            if (heatView === 'bsc') {
+                if (bscHeatLoading) {
+                    container.innerHTML = '<div style="color:#94a3b8;font-size:0.75rem;padding:12px 0;">Cargando correlaciones BSC desde Binance...</div>';
+                    return;
+                }
+                if (!Object.keys(bscHeatSeries).length) {
+                    container.innerHTML = '<div style="color:#f59e0b;font-size:0.75rem;padding:12px 0;">Sin datos BSC todavía. Toca BSC de nuevo para reintentar.</div>';
+                    return;
+                }
+                renderHeatmapGrid('cryptoHeatmap', BSC_HEAT_SYMBOLS, (a, b) => {
+                    if (a === b) return 1.00;
+                    return pearsonCorr(bscHeatSeries[a], bscHeatSeries[b]);
+                });
+                return;
+            }
             renderHeatmapGrid('cryptoHeatmap', Object.keys(CG_IDS), (a, b) => {
                 if (a === b) return 1.00;
                 if (a === 'BTC') return corrVsBTC[b] ?? null;
@@ -2140,16 +3133,67 @@
             });
         }
 
+        function setPoolView(view) {
+            poolView = view === 'pancake' ? 'pancake' : 'solana';
+            renderCryptoPools();
+            renderPancakePools();
+        }
+
+        function updatePoolStatus() {
+            const statusEl = document.getElementById('poolsLiveStatus');
+            if (!statusEl) return;
+            if (poolView === 'pancake') {
+                statusEl.textContent = 'snapshot · PancakeSwap BSC';
+                statusEl.style.color = '#fbbf24';
+            } else if (poolsLive) {
+                statusEl.textContent = 'en vivo · Raydium/Orca';
+                statusEl.style.color = '#22c55e';
+            } else {
+                statusEl.textContent = 'sin conexión · mostrando último dato';
+                statusEl.style.color = '#ef4444';
+            }
+        }
+
+        function buildPancakePoolAnalysisHTML(idx) {
+            const p = pancakePoolData[idx];
+            if (!p) return '';
+            return `
+                <div class="at-title">${p.name} - ${p.dex}</div>
+                <div class="at-section">Métricas de la pool (BSC)</div>
+                <div class="at-row"><span>TVL: <b>${formatCompactUsd(p.tvl)}</b></span><span>Vol 24h: <b>${formatCompactUsd(p.vol24h)}</b></span></div>
+                <div class="at-line"><b>Red:</b> BNB Smart Chain (BSC)</div>
+                <div class="at-line"><b>Fee tier:</b> ${p.fee}</div>
+                <div class="at-note">Vista separada. No es comparable 1:1 con Raydium/Orca porque son redes distintas y esta tabla no muestra APR de farming.</div>
+                <div class="at-disclaimer">Snapshot público de GeckoTerminal del ${pancakeSnapshotDate}. Los datos pueden cambiar; no es una recomendación de inversión.</div>
+            `;
+        }
+
+        function showPancakePoolAnalysis(evt, idx) {
+            showAnalysis(evt, () => buildPancakePoolAnalysisHTML(idx));
+        }
+
         function renderCryptoPools() {
             const tbody = document.getElementById('cryptoPools');
+            if (!tbody) return;
             tbody.innerHTML = poolData.map((p, i) => `
                 <tr onmouseenter="showPoolAnalysis(event,${i})" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
                     <td><span class="stock-symbol">${p.name}</span></td>
                     <td style="color: #8b5cf6; font-size: 0.85rem;">${p.dex}</td>
                     <td style="color: #22c55e;">${p.tvl}</td>
                     <td style="color: #06b6d4; font-weight: 600;">${p.apr}</td>
-                </tr>
-            `).join('');
+                </tr>`).join('');
+        }
+
+        function renderPancakePools() {
+            const tbody = document.getElementById('pancakePools');
+            if (!tbody) return;
+            tbody.innerHTML = pancakePoolData.map((p, i) => `
+                <tr onmouseenter="showPancakePoolAnalysis(event,${i})" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
+                    <td><span class="stock-symbol">${p.name}</span></td>
+                    <td style="color: #8b5cf6; font-size: 0.85rem;">${p.dex}</td>
+                    <td style="color: #22c55e;">${formatCompactUsd(p.tvl)}</td>
+                    <td style="color: #06b6d4; font-weight: 600;">${formatCompactUsd(p.vol24h)}</td>
+                </tr>`).join('');
         }
 
         // ============== ÍNDICES FIJOS + MOVERS DEL MERCADO (vía sidecar SuitMarket :3020) ==============
@@ -2201,8 +3245,12 @@
         function mktRow(q, rank) {
             const up = (q.changePct || 0) >= 0;
             const badge = rank ? `<span class="rank ${rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : ''}">${rank}</span>` : '';
-            return `<div class="row-item" style="cursor:default">
-                <div class="row-symbol"><div class="sym">${badge}${escm(q.symbol)}</div><div class="name">${escm(q.name || '')}${q.marketCap ? ' · ' + fmtCap(q.marketCap) : ''}</div></div>
+            return `<div class="row-item ${rank ? 'has-rank' : 'rankless'}" style="cursor:default">
+                ${rank ? `<div class="row-rank">${badge}</div>` : ''}
+                <div class="row-symbol">
+                    <div class="row-ticker">${escm(q.symbol)}</div>
+                    <div class="row-name">${escm(q.name || '')}${q.marketCap ? ' · ' + fmtCap(q.marketCap) : ''}</div>
+                </div>
                 <div class="row-price">${formatUsd(q.price)}</div>
                 <div class="row-change ${up ? 'up' : 'down'}">${up ? '+' : ''}${(q.changePct || 0).toFixed(2)}%</div>
             </div>`;
@@ -2218,14 +3266,17 @@
                 if (!Array.isArray(g25) || !g25.length || g25.error) throw new Error('vacio');
                 // índices fijos en vivo por el mismo sidecar
                 try {
-                    const fq = await fetch(SIDE + '/api/market/quotes?symbols=' + encodeURIComponent('^GSPC,^DJI,^IXIC,^RUT')).then(r => r.json());
+                    const quoteSymbols = '^GSPC,^DJI,^IXIC,^RUT,' + [...topETFs, ...fixedTech, ...fixedSectors].map(e => e.symbol).join(',');
+                    const fq = await fetch(SIDE + '/api/market/quotes?symbols=' + encodeURIComponent(quoteSymbols)).then(r => r.json());
                     const MAP = { '^DJI': 'DJI', '^IXIC': 'IXIC', '^GSPC': 'SPX', '^RUT': 'RUT' };
                     usFixedLive = {};
-                    (fq || []).forEach(x => { const k = MAP[x.symbol]; if (k && x.regularMarketPrice != null) usFixedLive[k] = { price: x.regularMarketPrice, changePct: x.regularMarketChangePercent || 0 }; });
+                    (fq || []).forEach(x => { const k = MAP[x.symbol] || x.symbol; if (x.regularMarketPrice != null) usFixedLive[k] = { price: x.regularMarketPrice, changePct: x.regularMarketChangePercent || 0 }; });
                 } catch (e) { /* fijos siguen con su última fuente */ }
                 if (st) { st.textContent = 'en vivo · Yahoo (SuitMarket :3020)'; st.style.color = '#22c55e'; }
                 renderMktMovers(g25, Array.isArray(losers) ? losers : [], Array.isArray(smallRaw) ? smallRaw : []);
                 renderFixedIndices();
+                renderTopETFs();
+                renderFixedLists();
             } catch (e) {
                 if (!isRetry) { // un reintento corto cubre el screener frío de Yahoo
                     if (st) { st.textContent = 'reintentando…'; st.style.color = '#f97316'; }
@@ -2254,7 +3305,7 @@
             }
             const mid = g.filter(x => capOf(x) >= 2e9 && capOf(x) < 1e10).slice(0, 3);
             const large = g.filter(x => capOf(x) >= 1e10).slice(0, 3);
-            const sec = (t, arr, color) => `<div style="font-size:0.68rem;font-weight:700;color:${color};margin:8px 0 2px;">${t}</div>` + (arr.length ? arr.map(q => mktRow(q, 0)).join('') : '<div class="muted" style="font-size:0.7rem;">— hoy sin nombres en el top</div>');
+            const sec = (t, arr, color) => `<div class="cap-section" style="color:${color}">${t}</div>` + (arr.length ? arr.map(q => mktRow(q, 0)).join('') : '<div class="muted" style="font-size:0.7rem;">— hoy sin nombres en el top</div>');
             document.getElementById('mktByCap').dataset.listo = '1';
             document.getElementById('mktByCap').innerHTML =
                 sec(' Small cap (&lt;$2B)', small, '#10b981') +
@@ -2282,41 +3333,68 @@
             }).join('');
         }
 
-        function renderTopETFs() {
-            const tbody = document.getElementById('topETFs');
-            tbody.innerHTML = topETFs.map(etf => {
-                const q = usQuote(etf.symbol);
-                const price = q ? formatUsd(q.price) : etf.price;
-                const up = q ? q.change >= 0 : etf.up;
-                const change = q ? (q.change >= 0 ? '+' : '') + q.change.toFixed(2) + '%' : etf.change;
-                const hover = q
-                    ? `showUsAnalysis(event,'${etf.symbol}')`
-                    : `showStaticAnalysis(event,'${etf.name} (${etf.symbol})','${etf.change}',${etf.up})`;
-                return `
-                <tr onmouseenter="${hover}" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
-                    <td>
-                        <span class="stock-symbol">${etf.symbol}</span>
-                        <div class="stock-name">${etf.name}</div>
-                    </td>
-                    <td class="stock-price">${price}</td>
-                    <td class="stock-change ${up ? 'up' : 'down'}">${change}</td>
-                </tr>
-            `;
+        function renderFixedQuotes(boxId, sourceId, list) {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            const liveCount = list.filter(item => usFixedLive[item.symbol]).length;
+            const sourceEl = document.getElementById(sourceId);
+            if (sourceEl) {
+                sourceEl.textContent = liveCount ? (liveCount === list.length ? 'Yahoo · en vivo' : 'Yahoo · parcial') : 'demo';
+                sourceEl.style.color = liveCount ? '#22c55e' : '#f59e0b';
+            }
+            box.innerHTML = list.map(item => {
+                const q = usFixedLive[item.symbol];
+                const price = q ? formatUsd(q.price) : '—';
+                const cls = q ? (q.changePct >= 0 ? 'up' : 'down') : '';
+                const change = q ? (q.changePct >= 0 ? '+' : '') + q.changePct.toFixed(2) + '%' : '—';
+                const demo = q ? '' : '<span class="demo-tag">demo</span>';
+                return `<div class="row-item rankless">
+                    <div class="row-symbol">
+                        <div class="row-ticker">${escm(item.symbol)}${demo}</div>
+                        <div class="row-name">${escm(item.name)}${item.sector ? ' · ' + escm(item.sector) : ''}</div>
+                    </div>
+                    <div class="row-price">${price}</div>
+                    <div class="row-change ${cls}">${change}</div>
+                </div>`;
             }).join('');
         }
 
-        function renderTopStocks() {
-            const tbody = document.getElementById('topStocks');
-            tbody.innerHTML = topStocks.map(stock => `
-                <tr onmouseenter="showStaticAnalysis(event,'${stock.name} (${stock.symbol})','${stock.change}',${stock.up})" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
-                    <td>
-                        <span class="stock-symbol">${stock.symbol}</span>
-                        <div class="stock-name">${stock.name}</div>
-                    </td>
-                    <td class="stock-price">${stock.price}</td>
-                    <td class="stock-change ${stock.up ? 'up' : 'down'}">${stock.change}</td>
-                </tr>
-            `).join('');
+        function renderFixedLists() {
+            renderFixedQuotes('techFixed', 'techSource', fixedTech);
+            renderFixedQuotes('sectorFixed', 'sectorSource', fixedSectors);
+        }
+
+        function renderTopETFs() {
+            const box = document.getElementById('topETFs');
+            if (!box) return;
+            const liveCount = topETFs.filter(e => usFixedLive[e.symbol] || usQuote(e.symbol)).length;
+            const sourceEl = document.getElementById('etfSource');
+            if (sourceEl) {
+                sourceEl.textContent = liveCount ? (liveCount === topETFs.length ? 'Yahoo · en vivo' : 'Yahoo/Twelve Data · parcial') : 'demo';
+                sourceEl.style.color = liveCount ? '#22c55e' : '#f59e0b';
+            }
+            box.innerHTML = topETFs.map(etf => {
+                const yahoo = usFixedLive[etf.symbol];
+                const td = usQuote(etf.symbol);
+                const live = yahoo
+                    ? { price: yahoo.price, change: yahoo.changePct }
+                    : (td ? { price: td.price, change: td.change } : null);
+                const price = live ? formatUsd(live.price) : etf.price;
+                const up = live ? live.change >= 0 : etf.up;
+                const change = live ? (live.change >= 0 ? '+' : '') + live.change.toFixed(2) + '%' : etf.change;
+                const demo = live ? '' : '<span class="demo-tag">demo</span>';
+                const hover = td
+                    ? `showUsAnalysis(event,'${etf.symbol}')`
+                    : `showStaticAnalysis(event,'${etf.name} (${etf.symbol})','${change}',${up})`;
+                return `<div class="row-item rankless" onmouseenter="${hover}" onmousemove="positionAnalysis(event)" onmouseleave="hideAnalysis()">
+                    <div class="row-symbol">
+                        <div class="row-ticker">${etf.symbol}${demo}</div>
+                        <div class="row-name">${etf.name}</div>
+                    </div>
+                    <div class="row-price">${price}</div>
+                    <div class="row-change ${up ? 'up' : 'down'}">${change}</div>
+                </div>`;
+            }).join('');
         }
 
         function renderCommodities() {
@@ -2469,6 +3547,9 @@
             document.getElementById(`tab-${tab}`).classList.add('active');
             // Modo 'ondemand': cargar US al abrir su pestaña (en 'auto' el guard 1h lo hace no-op)
             if (tab === 'us') maybeFetchUS();
+            if (tab === 'fx') fetchFx6h().catch(() => {});
+            if (tab === 'range' && typeof loadLiquidityRange === 'function') loadLiquidityRange();
+            if (tab === 'btc' && typeof loadBitcoinCycle === 'function') loadBitcoinCycle();
         }
 
         // ============== MARKET CLOCK ==============
@@ -2782,6 +3863,8 @@
         // ============== INITIALIZATION ==============
         async function refreshCryptoAndRender() {
             await fetchCryptoLive();
+            await fetchBinancePhases().catch(() => {});
+            await fetchBscPhases().catch(() => {});
             await maybeRotateWatchlist();
             await fetchPoolsLive();
             await fetchFxLive();   // 1 llamada chiquita, piggyback del ciclo de 5 min
@@ -2789,12 +3872,16 @@
             // renderiza cuando llegue y no frena el resto del dashboard
             fetchMarketMovers();
             // US: en modo 'auto' se refresca en background (guard 1h); en 'ondemand' solo al abrir la pestaña
+            loadUsPhaseCache();
+            if (Object.keys(usHistory).length) renderUSLive();
             if (usMode === 'auto') maybeFetchUS();
             renderCryptoPrices();
             renderCryptoHeatmap();
             renderRotationStatus();
             renderCryptoPools();
+            renderPancakePools();
             renderCyclePhaseMatrix();
+            renderBscPhaseMatrix();
             renderPriceRanges();
             renderPairSelector();
             autoFillPrices();
@@ -2805,18 +3892,23 @@
         }
 
         async function init() {
+            loadCryptoRisk();
+            loadBinancePhaseCache();
+            loadUsPhaseCache();
             // Render inicial con placeholders mientras llega el fetch real
             renderCryptoPrices();
             renderCryptoHeatmap();
             renderRotationStatus();
             renderCryptoPools();
+            renderPancakePools();
             renderCyclePhaseMatrix();
+            renderBscPhaseMatrix();
             renderPriceRanges();
             renderPairSelector();
             renderUSIndices();
             renderFixedIndices();
             renderTopETFs();
-            renderTopStocks();
+                renderFixedLists();
             renderCommodities();
             renderSectors();
             renderCombined();

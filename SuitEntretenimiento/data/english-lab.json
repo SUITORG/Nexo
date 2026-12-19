@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "updated": "2026-11-20",
+  "note": "Dictado, pares minimos y chunks de uso diario. Audio con la voz del navegador (en-US).",
+  "dictation": [
+    { "id": "d01", "en": "The trash can is in the garage.", "es": "El bote de basura está en la cochera." },
+    { "id": "d02", "en": "Could you hand me the screwdriver?", "es": "¿Me pasas el desarmador?" },
+    { "id": "d03", "en": "I need to change the oil this weekend.", "es": "Tengo que cambiar el aceite este fin de semana." },
+    { "id": "d04", "en": "The keys are on the kitchen counter.", "es": "Las llaves están en la barra de la cocina." },
+    { "id": "d05", "en": "We keep the boxes in the storage room.", "es": "Guardamos las cajas en el trastero." },
+    { "id": "d06", "en": "Please turn off the lights downstairs.", "es": "Apaga las luces de abajo, por favor." },
+    { "id": "d07", "en": "The faucet in the bathroom is leaking.", "es": "El grifo del baño está goteando." },
+    { "id": "d08", "en": "I have to take the car to the shop.", "es": "Tengo que llevar el carro al taller." },
+    { "id": "d09", "en": "There is a spare tire in the trunk.", "es": "Hay una llanta de refacción en la cajuela." },
+    { "id": "d10", "en": "Can you grab a broom from the closet?", "es": "¿Puedes agarrar una escoba del clóset?" },
+    { "id": "d11", "en": "The mail is on the front porch.", "es": "El correo está en el porche de enfrente." },
+    { "id": "d12", "en": "Don't forget to lock the back door.", "es": "No olvides cerrar con llave la puerta de atrás." }
+  ],
+  "pairs": [
+    { "id": "p01", "a": "ship", "b": "sheep", "hint": "ship = barco / sheep = oveja" },
+    { "id": "p02", "a": "cut", "b": "cat", "hint": "cut = cortar / cat = gato" },
+    { "id": "p03", "a": "thin", "b": "tin", "hint": "thin = delgado / tin = lata" },
+    { "id": "p04", "a": "live", "b": "leave", "hint": "live = vivir / leave = irse" },
+    { "id": "p05", "a": "full", "b": "fool", "hint": "full = lleno / fool = tonto" },
+    { "id": "p06", "a": "bad", "b": "bed", "hint": "bad = malo / bed = cama" },
+    { "id": "p07", "a": "walk", "b": "work", "hint": "walk = caminar / work = trabajar" },
+    { "id": "p08", "a": "cheap", "b": "chip", "hint": "cheap = barato / chip = ficha" },
+    { "id": "p09", "a": "pool", "b": "pull", "hint": "pool = alberca / pull = jalar" },
+    { "id": "p10", "a": "men", "b": "man", "hint": "men = hombres / man = hombre" },
+    { "id": "p11", "a": "seat", "b": "sit", "hint": "seat = asiento / sit = sentarse" },
+    { "id": "p12", "a": "hot", "b": "hat", "hint": "hot = caliente / hat = sombrero" }
+  ],
+  "chunks": [
+    { "id": "c01", "cat": "pedir", "es": "¿Me pasas el martillo?", "en": "Could you pass me the hammer?", "tip": "Para objetos usa 'pass me' o 'hand me'. 'Give me' suena a orden." },
+    { "id": "c02", "cat": "pedir", "es": "¿Me prestas un desarmador?", "en": "Can I borrow a screwdriver?", "tip": "'Borrow' es pedir prestado. 'Lend' es prestar tú: 'Can you lend me...'" },
+    { "id": "c03", "cat": "pedir", "es": "Necesito que me ayudes con esto.", "en": "I need you to help me with this.", "tip": "No digas 'I need that you help me': en inglés se usa 'need you to'." },
+    { "id": "c04", "cat": "pedir", "es": "¿Puedes traer más bolsas?", "en": "Could you bring some more bags?", "tip": "'Some more' = un poco más. No 'more bags some'." },
+    { "id": "c05", "cat": "pedir", "es": "Me falta una llave inglesa.", "en": "I'm missing an adjustable wrench.", "tip": "Si es una herramienta que necesitas: 'I need an adjustable wrench'." },
+    { "id": "c06", "cat": "pedir", "es": "¿Tienes un encendedor?", "en": "Do you have a lighter?", "tip": "Pregunta directa y natural. Nada de 'have you a lighter'." },
+    { "id": "c07", "cat": "pedir", "es": "Pásame la cinta adhesiva, por favor.", "en": "Hand me the tape, please.", "tip": "'Hand me' es lo más natural en casa; 'pass me' también sirve." },
+    { "id": "c08", "cat": "pedir", "es": "¿Me alcanzas el plato?", "en": "Could you hand me the plate?", "tip": "No traduzcas 'alcanzar' como 'reach me': usa 'hand me'." },
+    { "id": "c09", "cat": "pedir", "es": "Tráeme un vaso de agua.", "en": "Get me a glass of water.", "tip": "'Get me' es informal y muy común en casa." },
+    { "id": "c10", "cat": "pedir", "es": "¿Me puedes dar una mano?", "en": "Can you give me a hand?", "tip": "Es 'give me a hand', no 'lend me a hand' (aunque se oye, lo normal es give)." },
+
+    { "id": "c11", "cat": "preguntar", "es": "¿Dónde está el trastero?", "en": "Where's the storage room?", "tip": "Contracción natural: 'Where's', no 'Where is' palabra por palabra." },
+    { "id": "c12", "cat": "preguntar", "es": "¿A qué hora cierran?", "en": "What time do they close?", "tip": "Se usa 'do they' aunque en español no haya sujeto." },
+    { "id": "c13", "cat": "preguntar", "es": "¿Cuánto cuesta esto?", "en": "How much is this?", "tip": "No 'how much costs this'." },
+    { "id": "c14", "cat": "preguntar", "es": "¿Cómo se dice 'desarmador' en inglés?", "en": "How do you say 'desarmador' in English?", "tip": "Estructura fija: 'How do you say ___ in English?'" },
+    { "id": "c15", "cat": "preguntar", "es": "¿Puedes repetirlo más despacio?", "en": "Could you say that again more slowly?", "tip": "Más natural que 'repeat it'; usa 'say that again'." },
+    { "id": "c16", "cat": "preguntar", "es": "¿Qué significa esta palabra?", "en": "What does this word mean?", "tip": "Con 'does': 'What does it mean?' No 'what means it'." },
+    { "id": "c17", "cat": "preguntar", "es": "¿Está incluido?", "en": "Is that included?", "tip": "También: 'Does that include everything?'" },
+    { "id": "c18", "cat": "preguntar", "es": "¿Me puedes explicar cómo funciona?", "en": "Can you explain how it works?", "tip": "'Explain' no lleva 'me': no se dice 'explain me'." },
+
+    { "id": "c19", "cat": "casa", "es": "Está en el clóset del pasillo.", "en": "It's in the hallway closet.", "tip": "El orden es 'hallway closet', no 'closet of the hallway'." },
+    { "id": "c20", "cat": "casa", "es": "Hay que sacar la basura.", "en": "We need to take out the trash.", "tip": "'Take out the trash' es el phrasal correcto." },
+    { "id": "c21", "cat": "casa", "es": "Se tapó el fregadero.", "en": "The sink is clogged.", "tip": "'Clogged' = tapado. Para el baño: 'The toilet is clogged'." },
+    { "id": "c22", "cat": "casa", "es": "Voy a tender la ropa.", "en": "I'm going to hang the laundry.", "tip": "En EEUU se dice 'hang the laundry' o 'hang the clothes'." },
+    { "id": "c23", "cat": "casa", "es": "El calentador no funciona.", "en": "The water heater isn't working.", "tip": "En EEUU el calentador de agua es 'water heater', no 'boiler'." },
+
+    { "id": "c24", "cat": "carro", "es": "Se me ponchó una llanta.", "en": "I got a flat tire.", "tip": "Frase hecha: 'I got a flat'. No 'the tire got flat'." },
+    { "id": "c25", "cat": "carro", "es": "Hay que revisar el aceite.", "en": "We need to check the oil.", "tip": "Para el carro: 'check the oil', no 'review the oil'." },
+    { "id": "c26", "cat": "carro", "es": "El carro no arranca.", "en": "The car won't start.", "tip": "'Won't start' = no arranca. 'Don't start' suena a que no lo hagas tú." },
+    { "id": "c27", "cat": "carro", "es": "¿Dónde está la llanta de refacción?", "en": "Where's the spare tire?", "tip": "'Spare tire'. En México 'refacción'; en EEUU 'spare'." },
+    { "id": "c28", "cat": "carro", "es": "Llévalo al taller.", "en": "Take it to the shop.", "tip": "'Shop' o 'auto shop'. 'Workshop' suena a fábrica." },
+    { "id": "c29", "cat": "carro", "es": "Se está sobrecalentando.", "en": "It's overheating.", "tip": "Una sola palabra: over + heating." },
+    { "id": "c30", "cat": "carro", "es": "Se me acabó la gasolina.", "en": "I ran out of gas.", "tip": "Frase hecha: 'run out of'. No 'my gasoline finished'." }
+  ]
+}

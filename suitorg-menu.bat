@@ -13,13 +13,13 @@ echo ============================================================
 echo   [1] Abrir openclaude     - Asistente IA de Claude
 echo   [2] Abrir opencode       - Asistente IA de desarrollo
 echo   [3] Tools SuitOrg        - Backup / Commit + push
-echo   [4] Sistemas             - Dicc SuitOrg Campanas Board
+echo   [4] Sistemas             - Dicc SuitOrg Campañ Board
 echo   [5] MoneyPrinterTurbo    - Video corto IA: tema -^> GCSM
 echo   [6] Pinokio              - Lanzador de apps IA
 echo   [7] Salir                - Cerrar el menu
 echo   [D] Ver documentos       - Brief / Listado / Docs IA
 echo   [T] Terminales           - CMD, PS, WSL, Git W
-echo   [A] Agentes IA          - openclaude, opencode, hermes, openclaw, pi
+echo   [A] Agentes IA           - openclaude opencode hermes openclaw pi
 echo   [F] Freebuff             - Agente de codificacion gratis
 echo   [L] Tools IA Local       - OmniRoute, MiroFish, Ask HF, ComfyUI
 echo   [S] SaaS Factory         - saas-factory / saas-factory-oc (admin)
@@ -48,10 +48,12 @@ echo ============================================================
 echo   [1] Nueva sesion
 echo   [2] Ultima sesion (continue)
 echo   [3] Ver sesiones (elegir)
+echo   [4] Auto (sin confirmaciones) - claude --dangerously-skip-permissions
 echo   [0] Volver
 echo ============================================================
-choice /c 1230 /n /m "Selecciona: "
-if errorlevel 4 goto :menu
+choice /c 12340 /n /m "Selecciona: "
+if errorlevel 5 goto :menu
+if errorlevel 4 claude --dangerously-skip-permissions & goto :menu
 if errorlevel 3 claude -r & goto :menu
 if errorlevel 2 claude -c & goto :menu
 if errorlevel 1 claude & goto :menu
@@ -66,10 +68,12 @@ echo   [1] Nueva sesion
 echo   [2] Ultima sesion (continue)
 echo   [3] Ver sesiones (listar)
 echo   [4] Consulta (limpio, sin MCPs)
+echo   [5] Auto (sin confirmaciones) - opencode --auto
 echo   [0] Volver
 echo ============================================================
-choice /c 12340 /n /m "Selecciona: "
-if errorlevel 5 goto :menu
+choice /c 123450 /n /m "Selecciona: "
+if errorlevel 6 goto :menu
+if errorlevel 5 opencode --auto & goto :menu
 if errorlevel 4 goto :opencode_consulta
 if errorlevel 3 goto :opencode_sesiones
 if errorlevel 2 opencode -c & goto :menu
@@ -187,10 +191,14 @@ echo   [2] docs/OLLAMA_INTEGRACION.md
 echo   [3] SuitAI/README.md
 echo   [4] docs/ (carpeta completa)
 echo   [5] Listado Skills/MCP/Agentes
+echo   [6] Mapa Guia Total (MAPA.md)
+echo   [7] Mapa visual (MAPA_VISUAL.html)
 echo   [0] Volver
 echo ============================================================
-choice /c 123450 /n /m "Selecciona: "
-if errorlevel 6 goto :menu
+choice /c 12345670 /n /m "Selecciona: "
+if errorlevel 8 goto :menu
+if errorlevel 7 goto :ver_mapa_visual
+if errorlevel 6 goto :ver_mapa
 if errorlevel 5 goto :ver_listado_capacidades
 if errorlevel 4 goto :open_docs_folder
 if errorlevel 3 goto :read_suitai_readme
@@ -218,6 +226,24 @@ echo.
 pause
 goto :menu
 
+:ver_mapa
+cls
+echo ============================================================
+echo   MAPA GUIA TOTAL (solo lectura - navega con Enter, Salir con Q)
+echo ============================================================
+more "%~dp0GuiaTotal\MAPA.md"
+echo.
+pause
+goto :menu
+
+:ver_mapa_visual
+cls
+echo ============================================================
+echo   Abriendo mapa visual (MAPA_VISUAL.html) en el navegador...
+echo ============================================================
+start "" "%~dp0GuiaTotal\MAPA_VISUAL.html"
+goto :menu
+
 :tools_suitorg
 cls
 echo ============================================================
@@ -238,7 +264,7 @@ if errorlevel 1 goto :backup
 goto :menu
 
 :backup
-call suitorg-backup.bat
+call respaldo.bat
 goto :menu
 
 :commit
@@ -357,17 +383,44 @@ echo ============================================================
 echo   [1] Diccionario         - Diccionario (MiBDdic)
 echo   [2] Iniciar SuitOrg     - Levantar servidor (3001 + submodulos)
 echo   [3] Campanas AI         - CMS campanas publicitarias IA (:8000)
-echo   [4] SuitBoard           - Dashboard Crypto + US Market
+echo   [4] SuitBoardMarket     - Dashboard Crypto + US Market
 echo   [5] SuitDashboard       - Skills, MCPs, Agentes, Scripts y Plugins
+echo   [6] SuitServiHogar      - Servicios para el hogar (Reynosa)
+echo   [7] MASTER              - Panel con todas las apps (:8137)
 echo   [0] Volver
 echo ============================================================
-choice /c 123450 /n /m "Selecciona: "
-if errorlevel 6 goto :menu
+choice /c 12345670 /n /m "Selecciona: "
+if errorlevel 8 goto :menu
+if errorlevel 7 goto :master
+if errorlevel 6 goto :servihogar
 if errorlevel 5 goto :suitdashboard
 if errorlevel 4 goto :suitboard
 if errorlevel 3 goto :campanas
 if errorlevel 2 goto :suitorg
 if errorlevel 1 goto :diccionario
+goto :menu
+
+:servihogar
+cls
+echo ============================================================
+echo   SuitServiHogar - Selecciona opcion
+echo ============================================================
+echo   [1] Iniciar            - Servidor normal (Vite :3000 + Stripe :3010)
+echo   [2] Modo prueba (QA)    - 3 ventanas cliente/tecnico/admin, con mocks
+echo   [0] Volver
+echo ============================================================
+choice /c 120 /n /m "Selecciona: "
+if errorlevel 3 goto :sistemas
+if errorlevel 2 goto :servihogar_qa
+if errorlevel 1 goto :servihogar_start
+goto :sistemas
+
+:servihogar_start
+call "%~dp0SuitServiHogar\start.bat"
+goto :menu
+
+:servihogar_qa
+call "%~dp0SuitServiHogar\qa.bat"
 goto :menu
 
 :diccionario
@@ -376,6 +429,10 @@ goto :menu
 
 :suitboard
 call "%~dp0SuitBoard\abrir.bat"
+goto :menu
+
+:master
+call "%~dp0MASTER.bat"
 goto :menu
 
 :suitdashboard

@@ -4,7 +4,7 @@
 
 ### Stack Propuesto
 - Frontend: React 19 + Vite + TypeScript + Tailwind v4 (etiquetado como "vanilla, no frameworks" en la propuesta — **inconsistente**)
-- Backend: Express.js (puerto 3010) + GAS (Google Apps Script) + Supabase Functions
+- Backend: Express.js (puerto 3023) + GAS (Google Apps Script) + Supabase Functions
 - DB: Supabase (PostgreSQL 15+) con RLS + Realtime + Storage
 - Auth: Google OAuth via Supabase
 - Pagos: Stripe Connect (Express accounts)
@@ -26,11 +26,11 @@
 ### Integración con SuitOrg
 - **Compatibilidad con arquitectura actual:** **Baja**. Arquitectura híbrida propia (React + Supabase RLS + Express + GAS) vs. arquitectura SuitOrg (vanilla JS SPA hash-routing + GAS CRUD Sheets + Node.js proxy Supabase + dual backend).
 - **Archivos afectados para integración:**
-  - `server.js` (puerto 3010) → montar en `server.js` principal (puerto 3001) o registrar en `projects.yaml`
+  - `server.js` (puerto 3023) → montar en `server.js` principal (puerto 3001) o registrar en `projects.yaml`
   - Auth flow → adaptar a RBAC SuitOrg (DIOS/ADMIN/STAFF/DELIVERY)
   - DB → migrar de RLS Supabase a `id_empresa` filtering + GAS Sheets MASTER tables
   - Frontend → reescribir de React+TSX a vanilla JS + hash routing (`#servihogar`)
-- **Conflicto con módulos existentes:** Puerto 3010 no registrado en `.suit/registry/projects.yaml` (puertos 3001-3013 ocupados). Stripe webhook en Express requiere orden antes de `express.json()` (regla conocida AGENTS.md línea 13).
+- **Conflicto con módulos existentes:** Puerto 3023 no registrado en `.suit/registry/projects.yaml` (puertos 3001-3013 ocupados). Stripe webhook en Express requiere orden antes de `express.json()` (regla conocida AGENTS.md línea 13).
 - **Nota:** Integración nativa requeriría reescritura casi total del frontend y adaptación del backend al patrón dual GAS/Node de SuitOrg.
 
 ---
@@ -40,7 +40,7 @@
 - **Deuda técnica potencial:**
   1. **Stack divergence**: React vs. vanilla JS SuitOrg — dos paradigmas conviviendo.
   2. **RLS vs. id_empresa**: Doble aislamiento (RLS + id_empresa) = complejidad y riesgo de inconsistencia.
-  3. **Puerto 3010**: No registrado en registry; conflicto si se añade otro módulo en 3010.
+  3. **Puerto 3023**: No registrado en registry; conflicto si se añade otro módulo en 3023.
   4. **GAS usage**: Propuesta dice GAS para CRUD Sheets pero arquitectura real usa Supabase directo + Express; GAS parece residual.
   5. **Hardcoded rate 18.0** en `src/lib/constants.ts` — debería venir de `Config_SEO` o Fixer.io dinámico.
 - **Nota:** Código actual limpio y probado, pero *fuera* de convenciones SuitOrg. Migrar costará más que mantener aparte.
@@ -60,7 +60,7 @@
 - [ ] Soft delete (`activo = FALSE`) — **SÍ** (mencionado en convenciones)
 - [ ] IDs secuenciales (no UUIDs) — **PENDIENTE** (no verificado en schema.sql; Supabase usa UUID por defecto)
 - [ ] GAS backend para CRUD en Sheets, Node.js para Supabase — **PARCIAL** (GAS mencionado pero arquitectura real es Supabase+Express)
-- [ ] Puerto único no registrado en `projects.yaml` — **NO** (3010 no está en registry)
+- [ ] Puerto único no registrado en `projects.yaml` — **NO** (3023 no está en registry)
 - [ ] `API_AUTH_TOKEN` en todos los POST a GAS — **NO VERIFICABLE** (GAS usage unclear)
 
 **Cumplimiento: 1.5/6 reglas**
@@ -80,7 +80,7 @@
 ### Riesgos técnicos
 1. **Stack divergence crítico**: React 19 vs. vanilla JS SuitOrg — dos bases de código, dos paradigmas, doble mantenimiento.
 2. **RLS vs. id_empresa**: Aislamiento dual confuso; riesgo de queries sin `id_empresa` si se migra a patrón SuitOrg.
-3. **Puerto 3010 sin registrar**: Conflicto potencial en `projects.yaml`; no hay gate de frontend documentado.
+3. **Puerto 3023 sin registrar**: Conflicto potencial en `projects.yaml`; no hay gate de frontend documentado.
 4. **GAS role ambiguo**: Propuesta dice GAS para CRUD Sheets, pero implementación usa Supabase directo. ¿Dual-write? ¿Sync? No definido.
 5. **IDs secuenciales**: Supabase/PostgreSQL usa UUID; requeriría lógica custom para `SERV-XXX`, `TEC-XXX`, `ORD-XXX`.
 6. **Stripe webhook ordering**: `server.js` Express debe registrar webhook ANTES de `express.json()` (regla AGENTS.md).
@@ -91,4 +91,4 @@
 
 ### Recomendación
 - **CONDICIONAL**
-- **Condición**: Reescritura del frontend a vanilla JS SPA (hash routing `#servihogar`), migración de RLS a `id_empresa` filtering + GAS MASTER tables, registro en `.suit/registry/projects.yaml` con puerto 3010 (o 3014 si se reserva), gate `usa_servihogar` en `Config_Empresas`, y ADR documentando la decisión. Alternativa: operar como submódulo independiente (micro-frontend) montado en `#servihogar` vía iframe/ES module, manteniendo React internamente pero aislado del core SuitOrg — requiere ADR de excepción arquitectónica.
+- **Condición**: Reescritura del frontend a vanilla JS SPA (hash routing `#servihogar`), migración de RLS a `id_empresa` filtering + GAS MASTER tables, registro en `.suit/registry/projects.yaml` con puerto 3023 (o 3014 si se reserva), gate `usa_servihogar` en `Config_Empresas`, y ADR documentando la decisión. Alternativa: operar como submódulo independiente (micro-frontend) montado en `#servihogar` vía iframe/ES module, manteniendo React internamente pero aislado del core SuitOrg — requiere ADR de excepción arquitectónica.

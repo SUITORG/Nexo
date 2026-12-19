@@ -268,6 +268,7 @@
     ├── ⚡ viabilidad-operativa + ⚡ calidad-minima + ⚡ durabilidad + ⚡ micro-app-saas   [4 gates de pre-diseño, solo si es diseño nuevo → veredictos → requisitos al CONTRATO]
     ├── ⚡ ciclo (F0) → ✍️ CONTRATO.md   [si falta; usa Analista_Proy.md como insumo]
     ├── ⚡ ciclo (F1→F7) — serial: code → validación → commit por fase
+    ├── ⚡ suit-calidad → sello de seguridad/calidad (verificación rápida si está vigente)
     ├── 🔄 node scripts/generate-index.js → 🔄 INDEX_FUNCIONES.md  [si cambian funciones]
     └── ∥ paralelo (independientes, si faltan):
         ├── ✍️ <Proyecto>/docs/CHECKLIST-LANZAMIENTO.md
@@ -305,6 +306,7 @@
 
 ```text
 └── ⚡ ciclo (F1-F7)
+    ├── ⚡ suit-calidad → sello (verificación rápida si está vigente)
     ├── 🔄 CONTRATO.md / VALIDACION.md / CORRECCIONES.md
     ├── 📋 ⚡ pantalla-limpia  [si hay pantallas nuevas o "no se entiende/amontonado" →
     │        auditoría solo lectura (inventario → fichas → QUITAR/MOVER/RENOMBRAR → Pareto A/M/R)
@@ -652,7 +654,7 @@ SamurAIGPT/Generative-Media-Skills                → plan en .suit/memory/pendi
 
 | Skill | Llama a | Alimenta a | Paralelo interno |
 |---|---|---|---|
-| `guia-total` | `descubrimiento`, `analista-proy`, `sintesis-proyecto`, `panel-juzgador`, `micro-app-saas`, `ciclo`, `brief-engine`, `auditoria`, `empresa-registro` | registro, MAPA, manuales, identidad, origen | ver nodos `∥` |
+| `guia-total` | `descubrimiento`, `analista-proy`, `sintesis-proyecto`, `panel-juzgador`, `micro-app-saas`, `ciclo`, `suit-calidad`, `brief-engine`, `auditoria`, `empresa-registro` | registro, MAPA, manuales, identidad, origen | ver nodos `∥` |
 | `empresa-registro` | `guia-total identidad`, `clusters-seo` → `paginas-seo` (cadena), GAS (`ensureCteFolders`/`updateRow`/`syncToSupabase`), `landing-page-copywriter` | tarjeta, `Config_Empresas` (GS), Drive `cte<id>`, espejo Supabase | identidad y copy secuenciales |
 | `clusters-seo` | GAS (`appendRows`/`subirImagenCte`), `syncToSupabase` | ≤9 filas en `Config_SEO` + `imagenurl-*.jpg` en Drive → **alimenta a `paginas-seo`** | fotos ∥ por clúster |
 | `paginas-seo` | GAS (`appendRows`), `syncToSupabase` | filas en `Config_Paginas` (3 JSON) — encadenada a clusters-seo | redacción serial por página |
@@ -660,7 +662,7 @@ SamurAIGPT/Generative-Media-Skills                → plan en .suit/memory/pendi
 | `analista-proy` | `sintesis-proyecto` (al cerrar) | `sintesis-proyecto`, `panel-juzgador`, `CONTRATO` (F0), tarjeta | 4 pilares ∥ |
 | `sintesis-proyecto` | — | `<Proyecto>/docs/SINTESIS_PROYECTO.md` (diseño del prototipo) | — (lectura) |
 | `panel-juzgador` | — | tarjeta (veredicto) | 4 agentes ∥ → juez serial |
-| `ciclo` | — | `CONTRATO`, `VALIDACION`, `CORRECCIONES` | fases seriales F0→F7 |
+| `ciclo` | `suit-calidad` | `CONTRATO`, `VALIDACION`, `CORRECCIONES` | fases seriales F0→F7 |
 | `brief-engine` | catálogos Supabase | Brief en `logo_url` | sub-agentes A-D ∥ |
 | `copywriter-meta` | — (usa brief existente si lo hay) | 5 copys Meta-compliant (gancho/cuerpo/CTA) + auditoría de copy/hooks → pauta FB/IG | 5 variaciones en paralelo |
 | `auditoria` | `/suit-memory` (ADRs) | `<Proyecto>/docs/00-16` + tarjeta | reuso Fase 0.5 antes de inspeccionar |

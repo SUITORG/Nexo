@@ -10,7 +10,7 @@ function load() {
     const def = {
       grupo: '', grupoId: '', carpeta: './media', caption: '',
       historias: true, automatico: false,
-      calendario: { dias: [], fechas: [] },
+      calendario: { dias: [], fechas: [], intervalos: [] },
       historial: []
     };
     fs.writeFileSync(CONFIG_PATH, JSON.stringify(def, null, 2));

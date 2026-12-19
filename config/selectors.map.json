@@ -1,0 +1,511 @@
+{
+  "_description": "UI selectors map for Google Flow",
+  "_lastUpdated": "2026-11-05T01:44:48.062Z",
+  "main": {
+    "url": "https://flow.google.com/",
+    "title": "Google Flow: estudio creativo de IA para vídeos, imágenes y herramientas personalizadas",
+    "discoveredAt": "2026-11-05T01:44:48.062Z",
+    "selectors": {
+      "buttons": [
+        {
+          "text": "help",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ayuda del producto",
+          "dataTestId": null
+        },
+        {
+          "text": "more_vert",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Más opciones",
+          "dataTestId": null
+        },
+        {
+          "text": "Información de la cuenta",
+          "visible": true,
+          "tag": "DIV",
+          "ariaLabel": "Información de la cuenta",
+          "dataTestId": null
+        },
+        {
+          "text": "Cuenta de Google: Roberto Padrón  \n(rbtpdrn@gmail.com)",
+          "visible": true,
+          "tag": "A",
+          "ariaLabel": "Cuenta de Google: Roberto Padrón  \n(rbtpdrn@gmail.com)",
+          "dataTestId": null
+        },
+        {
+          "text": "upgrade Upgrade",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": null,
+          "dataTestId": null
+        },
+        {
+          "text": "Ir al banner",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ir al banner",
+          "dataTestId": null
+        },
+        {
+          "text": "Ir al banner",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ir al banner",
+          "dataTestId": null
+        },
+        {
+          "text": "Ir al banner",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ir al banner",
+          "dataTestId": null
+        },
+        {
+          "text": "Ir al banner",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ir al banner",
+          "dataTestId": null
+        },
+        {
+          "text": "Ir al banner",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ir al banner",
+          "dataTestId": null
+        },
+        {
+          "text": "close",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Cerrar banner",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "edit",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Editar título del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "delete",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Eliminar proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "addNuevo proyecto",
+          "visible": false,
+          "tag": "BUTTON",
+          "ariaLabel": null,
+          "dataTestId": null
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "ariaLabel": "",
+          "name": "g-recaptcha-response",
+          "type": "TEXTAREA",
+          "visible": false
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "visible": false
+        },
+        {
+          "text": "Google Flow",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Flow Music",
+          "href": "https://www.flowmusic.app/?utm_source=flow",
+          "visible": true
+        },
+        {
+          "text": "tvFlow TV",
+          "href": "https://labs.google/flow/tv",
+          "visible": true
+        }
+      ],
+      "headings": [
+        {
+          "level": "H1",
+          "text": "Google Flow"
+        },
+        {
+          "level": "H2",
+          "text": "Google AI subscribers now receive 50 additional Flow credits daily"
+        }
+      ],
+      "modelTexts": [],
+      "ratioTexts": [
+        "nov 04 - 17:42",
+        "nov 04 - 17:21",
+        "oct 30, 11:25 a. m.",
+        "oct 29, 11:03 p. m.",
+        "oct 25 - 06:15",
+        "oct 18 - 20:43",
+        "oct 18 - 17:03",
+        "oct 10 - 21:02",
+        "oct 08 - 10:00",
+        "Apr 24, 03:45 PM",
+        "Apr 24, 03:40 PM",
+        "Apr 24, 03:32 PM"
+      ]
+    }
+  },
+  "imageGeneration": {
+    "selectors": {}
+  },
+  "videoGeneration": {
+    "selectors": {}
+  },
+  "characters": {
+    "url": null,
+    "selectors": {}
+  },
+  "scenes": {
+    "url": null,
+    "selectors": {}
+  },
+  "toolsGallery": {
+    "url": null,
+    "selectors": {}
+  },
+  "gridArchitect": {
+    "url": null,
+    "selectors": {}
+  },
+  "video-generation": {
+    "url": "https://flow.google.com/project/28d2b617-3bb1-4286-814d-fe2f86927871",
+    "title": "Google Flow - oct 18 - 20:43",
+    "discoveredAt": "2026-10-19T03:48:17.556Z",
+    "selectors": {
+      "buttons": [
+        {
+          "text": "home",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Inicio",
+          "dataTestId": null
+        },
+        {
+          "text": "more_vert",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Más opciones del proyecto",
+          "dataTestId": null
+        },
+        {
+          "text": "add",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Menú para añadir contenido multimedia",
+          "dataTestId": null
+        },
+        {
+          "text": "help",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Ayuda del producto",
+          "dataTestId": null
+        },
+        {
+          "text": "more_vert",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Más opciones",
+          "dataTestId": null
+        },
+        {
+          "text": "Información de la cuenta",
+          "visible": true,
+          "tag": "DIV",
+          "ariaLabel": "Información de la cuenta",
+          "dataTestId": null
+        },
+        {
+          "text": "Cuenta de Google: Roberto Padrón  \n(rbtpdrn@gmail.com)",
+          "visible": true,
+          "tag": "A",
+          "ariaLabel": "Cuenta de Google: Roberto Padrón  \n(rbtpdrn@gmail.com)",
+          "dataTestId": null
+        },
+        {
+          "text": "search",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Buscar",
+          "dataTestId": null
+        },
+        {
+          "text": "filter_list",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Opciones de filtrado y ordenación",
+          "dataTestId": null
+        },
+        {
+          "text": "dashboard Todo el contenido multimedia",
+          "visible": false,
+          "tag": "BUTTON",
+          "ariaLabel": null,
+          "dataTestId": null
+        },
+        {
+          "text": "accessibility_new Caracteres",
+          "visible": false,
+          "tag": "BUTTON",
+          "ariaLabel": null,
+          "dataTestId": null
+        },
+        {
+          "text": "left_panel_closeOcultar",
+          "visible": false,
+          "tag": "BUTTON",
+          "ariaLabel": null,
+          "dataTestId": null
+        },
+        {
+          "text": "add",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Añadir ingredientes a ventana para peticiones",
+          "dataTestId": null
+        },
+        {
+          "text": "🍌 Nano Banana 2.1 crop_16_9 x1",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Activador de ajustes",
+          "dataTestId": null
+        },
+        {
+          "text": "arrow_forward",
+          "visible": true,
+          "tag": "BUTTON",
+          "ariaLabel": "Iniciar generación",
+          "dataTestId": null
+        }
+      ],
+      "inputs": [
+        {
+          "placeholder": "",
+          "ariaLabel": "Texto editable",
+          "name": "",
+          "type": "text",
+          "visible": true
+        },
+        {
+          "placeholder": "",
+          "ariaLabel": "Buscar",
+          "name": "",
+          "type": "text",
+          "visible": true
+        },
+        {
+          "placeholder": "",
+          "ariaLabel": "¿Qué quieres crear?",
+          "name": "",
+          "type": "DIV",
+          "visible": true
+        },
+        {
+          "placeholder": "",
+          "ariaLabel": "",
+          "name": "g-recaptcha-response",
+          "type": "TEXTAREA",
+          "visible": false
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to main content",
+          "href": "#main-content",
+          "visible": false
+        },
+        {
+          "text": "apps_spark_2Herramientas",
+          "href": "/project/28d2b617-3bb1-4286-814d-fe2f86927871/tools",
+          "visible": false
+        },
+        {
+          "text": "deletePapelera",
+          "href": "/project/28d2b617-3bb1-4286-814d-fe2f86927871/trash",
+          "visible": false
+        }
+      ],
+      "headings": [],
+      "modelTexts": [
+        "🍌 Nano Banana 2.1"
+      ],
+      "ratioTexts": [
+        "oct 18 - 20:43"
+      ]
+    }
+  }
+}

@@ -8,7 +8,7 @@
 Micro-frontend **aislado** (ADR-029) que no se integra al SPA principal de SuitOrg: app React con su propio backend Express y su propia base Supabase.
 
 ```text
-React 19 + Vite (3000) → Express (3010) → Supabase PostgreSQL → [Stripe Connect, Gemini, Fixer.io]
+React 19 + Vite (3000) → Express (3023) → Supabase PostgreSQL → [Stripe Connect, Gemini, Fixer.io]
 ```
 
 | Capa | Tecnología | Evidencia | Estado |
@@ -34,7 +34,7 @@ React 19 + Vite (3000) → Express (3010) → Supabase PostgreSQL → [Stripe Co
 
 ## Límites entre módulos
 
-- `src/` (frontend) ↔ `server/` (backend Express): HTTP por puerto 3010.
+- `src/` (frontend) ↔ `server/` (backend Express): HTTP por puerto 3023.
 - Backend ↔ Supabase: SDK con migraciones versionadas en `supabase/migrations/`.
 - SuitServiHogar ↔ SuitOrg raíz: **sin dependencias cruzadas** (regla de ADR-029); el contrato padre `../../CONTRATO.md` solo aporta clasificación.
 

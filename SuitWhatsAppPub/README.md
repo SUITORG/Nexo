@@ -29,9 +29,11 @@ node index.js publicar-ya          # publica ya (ignora calendario)
 ## Panel web (http://localhost:3019)
 - **Conexión:** estado + QR cuando haga falta
 - **Configuración:** grupo, carpeta de media, caption, Historias on/off, automático on/off
-- **Calendario:** días (ej: `lunes 18:00, jueves 09:00`) y fechas exactas (ej: `2026-12-24 09:00`)
+- **Calendario y recurrencia:** días de la semana (se repite cada semana, ej: `lunes 18:00, jueves 09:00`), recurrentes (ej: `cada 4h desde 08:00`, `cada 30m`) y fechas exactas (una sola vez, ej: `2026-12-24 09:00`)
 - **Publicar ahora:** envía el archivo más antiguo pendiente al grupo + Historias
 - **Historial:** fecha, archivo, grupo, resultado
+
+> Las publicaciones se disparan dentro del minuto indicado (el programa debe estar abierto) y según la hora de tu PC.
 
 ## CLI
 ```bash

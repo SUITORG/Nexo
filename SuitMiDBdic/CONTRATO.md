@@ -50,3 +50,5 @@ Diccionario inglés↔español interactivo para aprender: IPA, gramática, vocab
 - 2026-10-18: chip «have: had / would have» (Contracciones) + índice de estructuras (tenses, cond, have) en SEARCH_INDEX.
 - 2026-10-18: tarjeta «so / such en otros usos» en Palabras que se confunden + indexado de such/so en SEARCH_INDEX.
 - 2026-11-05: secciones nuevas `relative` (Oraciones de relativo) y `verbpatterns` (Verb patterns) en la Part III; estilo pastel global (`section.topic`) + clases reutilizables `.ig-card` (infográficos). Total: 53 secciones.
+- 2026-12-16: tarjeta `use / used to / be used to / get used to` ampliada (9 filas con iconos/ganchos/regla) + modelo icono+gancho aplicado a toda la sección `confuse` (16 pares, 4 grupos restantes con reglas); `SEARCH_INDEX` indexa toda la sección. Skill `suitmidbdic-contenido` creada en `.agents/skills/`.
+- 2026-12-17: nueva píldora `vepvp` («Verbos VEP / VP») en Part III junto a `multiuse`; solo tabla de consulta de 20 verbos con icono, IPA, pronunciación aproximada, dos significados, categoría VEP/VP/VEP+VP, nivel, frecuencia y gancho (`D.vepvp`), indexada en `SEARCH_INDEX`. Sin análisis individual ni práctica.

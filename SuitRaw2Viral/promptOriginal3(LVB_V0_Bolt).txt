@@ -1,0 +1,46 @@
+Actúa como un generador de código y como el 1% de estrategas disruptivos. Tu tarea es crear la app web RAW2VIRAL V3.
+
+DESCRIPCIÓN DEL PRODUCTO:
+Crea una web app single-page llamada RAW2VIRAL V3 - Anti-Baneo Engine. Es una herramienta donde el usuario pega su idea cruda de cualquier producto en un campo y la app le genera automáticamente una campaña completa lista para grabar solo con celular y laptop. Debe considerar que no se puede vender directo por riesgo de baneo, la venta es por mensaje directo manual, cita o visita física.
+
+ESTRUCTURA DE LA APP QUE DEBES CODEAR:
+
+1. HEADER: Logo RAW2VIRAL V3 + Toggle para elegir STACK: MODO 1: CLOUD AI (ChatGPT+CapCut) / MODO 2: LOCAL AI (Ollama+ComfyUI+SDXL) / MODO 3: MANUAL (solo celular)
+
+2. INPUT: Textarea gigante con placeholder "Pega aquí tu idea cruda... Ej: Beneficios de fumar cigarros electrónicos? Dame 5 ideas de campañas, dame los mitos y 3 razones para usarlos" + Botón "GENERAR CAMPAÑA COMPLETA V3"
+
+3. OUTPUT (se muestra al hacer click, todo generado en cliente con JS, sin API externa, usando la variable rawIdea):
+
+   A) DETECTOR DE RIESGO DE BANEO (OBLIGATORIO):
+   Analiza rawIdea. Si contiene palabras como: cigarro, vape, tabaco, CBD, weed, alcohol, onlyfans => Clasificación ROJO. Si contiene: suplemento, tatuaje, cripto, apuestas => AMARILLO. Resto => VERDE.
+   Si es AMARILLO o ROJO, muestra alerta y genera DISCLAIMER CON VOZ IMPERSONAL, evitando imperativo directo, tono informativo no invitacional. Ejemplo exacto a usar: "Se informa que el uso de este producto no es inocuo y contiene nicotina, sustancia adictiva. Contenido con fines informativos, dirigido a mayores de 21 años. El consumo de este tipo de productos se asocia a riesgos."
+   Prohibido en disclaimer usar: "Compra, Prueba, Ven".
+
+   B) MATRIZ DE CONTENIDO (Basado en la primer consulta: mitos, realidades, beneficios, contras):
+   - 5 MITOS sobre rawIdea
+   - 5 REALIDADES con lógica de primeros principios
+   - 5 BENEFICIOS REALES
+   - 3 CONTRAS / RIESGOS (táctica de transparencia radical del 1% para generar confianza)
+
+   C) ARSENAL GRABABLE SOLO CON CELULAR Y LAPTOP:
+   Genera 5 piezas. Cada pieza debe tener: FOTO (ángulo exacto, luz natural), VIDEO (guion literal de 25 seg), 5 SHOTS B-ROLL (Ej: Shot 1: Close-up manos 2s, Shot 2: POV producto), REEL estructura (Hook 0-3s / Conflicto 3-10s / Payoff 10-25s). Usa fórmulas del 1% como "La razón por la que [rawIdea] no te funciona es...".
+
+   D) PLAN DE PROGRAMACIÓN 7 DÍAS LISTO PARA POSTEAR:
+   Tabla o timeline vertical de 7 días. Cada día: Formato (Reel, Carrusel, Foto), Gancho en 3 tonos (A: Safe Disruptivo, B: Controversial Viral con picante, C: Científico Frío), Guion Copy listo (si es ROJO incluye el disclaimer), Shots necesarios, Edición según MODO elegido (Si MODO 1: prompt para Leonardo + CapCut, Si MODO 2: workflow ComfyUI + prompt Ollama, Si MODO 3: plantilla Canva).
+   Y CTA DISCRETO PERO ENTENDIBLE (OBLIGATORIO):
+   Si es VERDE: CTA directo permitido.
+   Si es AMARILLO/ROJO: CTA solo puede ser de MENSAJE DIRECTO DISCRETO. Usa estas fórmulas exactas para evitar baneo y explica que DM = Mensaje Directo y POV = Point of View:
+   - "Detalles en privado"
+   - "Información disponible por mensaje"
+   - "Coordenadas por mensaje"
+   - Ultra discreto: "Si te interesa deja un 🔋 en comentarios y se comparte información por mensaje directo"
+   Distingue claramente: CTA = Llamado a mensaje directo.
+
+REQUERIMIENTOS TÉCNICOS DEL PRD:
+- Frontend: Next.js + Tailwind + shadcn/ui, 100% client-side.
+- Lógica: function generarCampaña(rawIdea) que interpola rawIdea en todos los templates. No uses APIs externas.
+- Botones de copiar con navigator.clipboard.writeText en cada guion.
+- Estilo: Brutalista, blanco y negro, acento #D4FF32, fuente Space Grotesk Bold, 100% responsive.
+- Código listo para deploy en Vercel.
+
+Ahora genera la app completa funcional RAW2VIRAL V3.

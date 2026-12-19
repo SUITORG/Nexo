@@ -1,0 +1,24 @@
+{
+  "name": "suitwhatsappgp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publicador automático para WhatsApp personal: publica fotos/videos en un grupo y en Historias, con calendario, panel local y carpeta de enviados.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "publicar-ya": "node index.js publicar-ya"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "express": "^4.18.2",
+    "pino": "^9.0.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.35.5"
+  },
+  "license": "UNLICENSED"
+}

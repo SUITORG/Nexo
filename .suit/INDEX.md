@@ -98,6 +98,12 @@
 | `suit-contract-renew` | `SuitContractRenew/` | sqlite-local (Python stdlib) | 3017 |
 | `suit-pawbook` | `SuitPawBook/` | sqlite-local + Supabase (leads) | 3018 |
 | `suit-whatsapp-pub` | `SuitWhatsAppPub/` | none (config.json local) | 3019 |
+| `suit-aislador` | `SuitAislador/` | localStorage | n/a (est?tico) |
+| `suit-p-viaje` | `SuitOrgPViaje/` | none (localStorage) | n/a (estático) |
+| `suitaddcredipatro` | `SuitAddCrediPatro/` | none (localStorage) | n/a (estático) |
+| `suitmisctas` | `SuitMisCtas/` | none (localStorage) | n/a (estático, iframe MASTER :8137) |
+| `suit-diag-negocio` | `SuitDiagNegocio/` | SUPABASE (`dn_*`) | 3022 |
+| `suit-fotos-class` | `../SuitFotosClass/` | sistema de archivos + sesion | 3030 |
 
 ## Memory
 | Directory | Purpose |

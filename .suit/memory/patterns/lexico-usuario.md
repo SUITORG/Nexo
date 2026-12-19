@@ -44,6 +44,7 @@ aquí en la misma sesión (solo append — no reescribir entradas existentes).
 | los manuales | `GuiaTotal/manuales/<id>/` (no `docs/` — renombrado MANUAL_PRUEBAS) |
 | el visual / mapa visual | `GuiaTotal/MAPA_VISUAL.html` (burbujas + drawer de pasos) |
 | la máscara (sitio) | `mascara.html` en server :3001 |
+| proyecto / proyectos (a secas o en frase general) | soft-trigger de skill `guia-total` (routing priority 3): leerla y aplicar lo que sea necesario según la etapa; si el pedido es claramente feature/bugfix/deploy, esa intención gana por prioridad |
 
 ## Cómo pide (patrones de petición — leer antes de responder)
 

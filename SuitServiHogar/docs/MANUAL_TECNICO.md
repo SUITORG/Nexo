@@ -6,7 +6,7 @@
 > **Versión:** 1.0  
 > **Fecha:** 2026-09-15 (migrado a estándar Guía Total 2026-09-26)  
 > **Stack:** Node.js 20 + Express + Supabase (PostgreSQL) + Stripe Connect  
-> **Puerto:** 3010 (Express) + 3000 (Vite Frontend)
+> **Puerto:** 3023 (Express) + 3000 (Vite Frontend)
 
 ---
 
@@ -15,7 +15,7 @@
 ```
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │   Frontend      │────▶│  Express API     │────▶│   Supabase      │
-│   (Vite 3000)   │     │  (Puerto 3010)   │     │   (PostgreSQL)  │
+│   (Vite 3000)   │     │  (Puerto 3023)   │     │   (PostgreSQL)  │
 └─────────────────┘     └────────┬─────────┘     └─────────────────┘
                                  │
                     ┌────────────┴────────────┐
@@ -31,8 +31,8 @@
 | Servicio | Puerto | Comando |
 |---|---|---|
 | Frontend (Vite) | 3000 | `npm run dev` |
-| Backend Express | 3010 | `node server.js` |
-| Stripe Webhook (local) | — | `stripe listen --forward-to localhost:3010/api/webhook` |
+| Backend Express | 3023 | `node server.js` |
+| Stripe Webhook (local) | — | `stripe listen --forward-to localhost:3023/api/webhook` |
 
 ---
 
@@ -51,7 +51,7 @@ STRIPE_WEBHOOK_SECRET=whsec_...  # Configurar en Stripe Dashboard
 
 # App
 EXCHANGE_RATE_MXN_USD=18.0
-PORT=3010
+PORT=3023
 ```
 
 ### Claves de prueba Stripe
@@ -64,7 +64,7 @@ PORT=3010
 
 ## 3. ENDPOINTS API (server.js)
 
-### Base URL: `http://localhost:3010/api`
+### Base URL: `http://localhost:3023/api`
 
 | Método | Endpoint | Descripción | Auth |
 |---|---|---|---|
@@ -80,7 +80,7 @@ PORT=3010
 **Crea cuenta Stripe Connect Express para técnico**
 
 ```bash
-curl -X POST http://localhost:3010/api/create-connect-account \
+curl -X POST http://localhost:3023/api/create-connect-account \
   -H "Authorization: Bearer <JWT_TOKEN>" \
   -H "Content-Type: application/json"
 ```
@@ -107,7 +107,7 @@ curl -X POST http://localhost:3010/api/create-connect-account \
 **Crea PaymentIntent con split 15% platform / 85% técnico (o 10% si volume discount)**
 
 ```bash
-curl -X POST http://localhost:3010/api/create-payment-intent \
+curl -X POST http://localhost:3023/api/create-payment-intent \
   -H "Authorization: Bearer <JWT_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -163,7 +163,7 @@ const paymentIntent = await stripe.paymentIntents.create({
 ### 3.3 POST /api/validate-coupon
 
 ```bash
-curl -X POST http://localhost:3010/api/validate-coupon \
+curl -X POST http://localhost:3023/api/validate-coupon \
   -H "Authorization: Bearer <JWT_TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{"code": "REF-TECH-ABC123", "amountMxn": 100000}'
@@ -220,7 +220,7 @@ const event = stripe.webhooks.constructEvent(req.body, sig, STRIPE_WEBHOOK_SECRE
 **Re-cotización in-situ — el técnico propone un monto adicional durante `in_progress`**
 
 ```bash
-curl -X POST http://localhost:3010/api/bookings/ORD-XXX/request-adjustment \
+curl -X POST http://localhost:3023/api/bookings/ORD-XXX/request-adjustment \
   -H "Authorization: Bearer <supabase_jwt>" -H "Content-Type: application/json" \
   -d '{"extra_amount_mxn": 300, "reason": "Refacción extra"}'
 ```
@@ -343,7 +343,7 @@ $$ LANGUAGE sql SECURITY DEFINER STABLE;
 sequenceDiagram
     participant Tech as Técnico
     participant FE as Frontend
-    participant BE as Backend (3010)
+    participant BE as Backend (3023)
     participant Stripe as Stripe Connect
     participant DB as Supabase
 
@@ -364,7 +364,7 @@ sequenceDiagram
 sequenceDiagram
     participant Client as Cliente
     participant FE as Frontend
-    participant BE as Backend (3010)
+    participant BE as Backend (3023)
     participant Stripe as Stripe
     participant Tech as Técnico
 
@@ -388,8 +388,8 @@ sequenceDiagram
 ```bash
 # Inicia todo (3 terminales)
 npm run dev                    # Terminal 1: Frontend 3000
-node server.js                 # Terminal 2: Backend 3010
-stripe listen --forward-to localhost:3010/api/webhook  # Terminal 3: Webhooks
+node server.js                 # Terminal 2: Backend 3023
+stripe listen --forward-to localhost:3023/api/webhook  # Terminal 3: Webhooks
 
 # Solo backend
 node server.js
@@ -405,7 +405,7 @@ npx tsc --noEmit
 stripe login
 
 # Webhooks local
-stripe listen --forward-to localhost:3010/api/webhook
+stripe listen --forward-to localhost:3023/api/webhook
 
 # Ver eventos
 stripe events list
@@ -463,14 +463,14 @@ git add dist && git commit -m "deploy" && git push origin main
 ### Variables producción
 ```bash
 NODE_ENV=production
-PORT=3010
+PORT=3023
 STRIPE_WEBHOOK_SECRET=whsec_prod_...
 # URLs producción en Stripe Dashboard > Webhooks
 ```
 
 ### Health Check
 ```bash
-curl http://localhost:3010/health  # Debería responder 200 OK
+curl http://localhost:3023/health  # Debería responder 200 OK
 ```
 
 ---

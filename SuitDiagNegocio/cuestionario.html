@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuestionario de Diagnóstico Inicial Empresarial</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --secondary: #334155;
+    --accent: #0f766e;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+  .container { max-width: 820px; margin: 0 auto; }
+  header { background: var(--primary); color: #fff; padding: 2rem; border-radius: 8px 8px 0 0; }
+  header h1 { margin: 0 0 0.5rem 0; font-size: 1.5rem; }
+  header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 1.75rem; margin-bottom: 1.5rem; border-radius: 0 0 8px 8px; }
+  .section { background: var(--card); border: 1px solid var(--border); padding: 1.75rem; margin-bottom: 1.5rem; border-radius: 8px; }
+  h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--secondary); }
+  .hint { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  .alert { background: #fef3c7; border-left: 4px solid #d97706; padding: 1rem; font-size: 0.88rem; color: #92400e; margin-bottom: 1.5rem; border-radius: 4px; }
+  .actions { text-align: right; margin-top: 2rem; }
+  button {
+    background: var(--accent); color: #fff; border: none; padding: 0.85rem 1.75rem;
+    font-size: 1rem; font-weight: 600; border-radius: 6px; cursor: pointer;
+  }
+  button:hover { background: #115e59; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Diagnóstico Inicial de Procesos y Seguridad</h1>
+    <p>Evaluación operativa para orden, criterio y plan de acción. Responde con datos reales; si desconoces un dato exacto, déjalo en blanco.</p>
+  </header>
+
+  <form id="diagForm" class="card">
+    <div class="alert">
+      <strong>Nota de privacidad:</strong> Nombra a las personas únicamente por su <strong>rol o puesto</strong> (ej. "Coordinador de Obra", "Administrativo"). No incluyas nombres propios de clientes, teléfonos personales ni contraseñas.
+    </div>
+
+    <h2>1. Identificación y Contexto General</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Nombre de la Empresa (o Alias)</label>
+        <input type="text" name="empresa" required placeholder="Ej. Reformas Aranda S.L.">
+      </div>
+      <div class="field">
+        <label>Rol de quien responde</label>
+        <input type="text" name="rol_encuestado" required placeholder="Ej. Dirección General / Operaciones">
+      </div>
+      <div class="field">
+        <label>Sector de actividad</label>
+        <input type="text" name="sector" required placeholder="Ej. Construcción y Reformas">
+      </div>
+      <div class="field">
+        <label>Número total de empleados</label>
+        <input type="number" name="empleados" placeholder="Ej. 14">
+      </div>
+    </div>
+
+    <h2>2. Área: Marketing y Captación</h2>
+    <div class="field">
+      <label>Flujo actual de captación (paso a paso y roles involucrados)</label>
+      <span class="hint">Describe desde que entra un contacto hasta que pasa a ventas.</span>
+      <textarea name="mkt_flujo" placeholder="Ej. El cliente rellena formulario web o llama. Recepción lo apunta en una libreta..."></textarea>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>Herramientas utilizadas</label>
+        <input type="text" name="mkt_herramientas" placeholder="Ej. Web WordPress, WhatsApp Business, Excel">
+      </div>
+      <div class="field">
+        <label>Leads recibidos al mes (aprox.)</label>
+        <input type="number" name="mkt_frecuencia_mes" placeholder="Ej. 40">
+      </div>
+      <div class="field">
+        <label>Tiempo dedicado por lead en clasificación (minutos)</label>
+        <input type="number" name="mkt_tiempo_min" placeholder="Ej. 15">
+      </div>
+      <div class="field">
+        <label>Principal cuello de botella en Marketing</label>
+        <input type="text" name="mkt_dolor" placeholder="Ej. Se pierden mensajes de WhatsApp sin responder">
+      </div>
+    </div>
+
+    <h2>3. Área: Ventas y Presupuestos</h2>
+    <div class="field">
+      <label>Flujo actual de venta y cotización (paso a paso y roles)</label>
+      <textarea name="vta_flujo" placeholder="Ej. Técnico visita la obra, toma notas en papel, las pasa a Oficina Técnica..."></textarea>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>Herramientas utilizadas</label>
+        <input type="text" name="vta_herramientas" placeholder="Ej. Excel, Word, Correo electrónico">
+      </div>
+      <div class="field">
+        <label>Presupuestos elaborados al mes</label>
+        <input type="number" name="vta_frecuencia_mes" placeholder="Ej. 25">
+      </div>
+      <div class="field">
+        <label>Tiempo medio por presupuesto (minutos)</label>
+        <input type="number" name="vta_tiempo_min" placeholder="Ej. 90">
+      </div>
+      <div class="field">
+        <label>Principal cuello de botella en Ventas</label>
+        <input type="text" name="vta_dolor" placeholder="Ej. Transcribir mediciones de papel a Excel lleva mucho tiempo">
+      </div>
+    </div>
+
+    <h2>4. Área: Delivery / Ejecución del Servicio</h2>
+    <div class="field">
+      <label>Flujo actual de entrega/ejecución (paso a paso y roles)</label>
+      <textarea name="del_flujo" placeholder="Ej. Jefe de Obra asigna cuadrillas por WhatsApp, compras pide materiales por teléfono..."></textarea>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>Herramientas utilizadas</label>
+        <input type="text" name="del_herramientas" placeholder="Ej. Grupos de WhatsApp, Google Drive, Partes en papel">
+      </div>
+      <div class="field">
+        <label>Proyectos / servicios activos al mes</label>
+        <input type="number" name="del_frecuencia_mes" placeholder="Ej. 12">
+      </div>
+      <div class="field">
+        <label>Tiempo semanal en coordinación y reportes (minutos)</label>
+        <input type="number" name="del_tiempo_min" placeholder="Ej. 240">
+      </div>
+      <div class="field">
+        <label>Principal cuello de botella en Delivery</label>
+        <input type="text" name="del_dolor" placeholder="Ej. Retrasos por falta de material o cambios no comunicados">
+      </div>
+    </div>
+
+    <h2>5. Área: Administración y Facturación</h2>
+    <div class="field">
+      <label>Flujo actual administrativo y cobros (paso a paso y roles)</label>
+      <textarea name="adm_flujo" placeholder="Ej. Administración recoge albaranes físicos cada viernes y los pica en el programa contable..."></textarea>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>Herramientas utilizadas</label>
+        <input type="text" name="adm_herramientas" placeholder="Ej. Sage / Holded, Excel de bancos, Carpeta física">
+      </div>
+      <div class="field">
+        <label>Facturas / albaranes procesados al mes</label>
+        <input type="number" name="adm_frecuencia_mes" placeholder="Ej. 120">
+      </div>
+      <div class="field">
+        <label>Tiempo medio por documento/conciliación (minutos)</label>
+        <input type="number" name="adm_tiempo_min" placeholder="Ej. 10">
+      </div>
+      <div class="field">
+        <label>Principal cuello de botella en Administración</label>
+        <input type="text" name="adm_dolor" placeholder="Ej. Albaranes perdidos en las furgonetas">
+      </div>
+    </div>
+
+    <h2>6. Ciberseguridad y Control de Accesos</h2>
+    <div class="grid">
+      <div class="field">
+        <label>¿Cómo se gestionan las contraseñas?</label>
+        <select name="seg_passwords">
+          <option value="">-- Seleccionar --</option>
+          <option value="gestor_corporativo">Gestor de contraseñas corporativo</option>
+          <option value="navegador_o_excel">Guardadas en navegador o archivo Excel/papel</option>
+          <option value="compartidas_sin_control">Contraseñas compartidas entre varios empleados</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>¿Tienen doble factor de autenticación (2FA) activo?</label>
+        <select name="seg_2fa">
+          <option value="">-- Seleccionar --</option>
+          <option value="si_todos">Sí, en todas las cuentas críticas</option>
+          <option value="parcial">Solo en bancos / algunas cuentas</option>
+          <option value="no">No se utiliza</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Copias de seguridad (Backups)</label>
+        <select name="seg_backups">
+          <option value="">-- Seleccionar --</option>
+          <option value="automaticas_nube">Automáticas en la nube con historial</option>
+          <option value="manual_disco">Manuales en disco duro externo</option>
+          <option value="no_hay">No se realizan / Desconocido</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Control de permisos al salir un empleado</label>
+        <select name="seg_bajas">
+          <option value="">-- Seleccionar --</option>
+          <option value="protocolo_inmediato">Protocolo inmediato de revocación</option>
+          <option value="informal">Se cambian claves cuando alguien se acuerda</option>
+          <option value="no_existe">No existe protocolo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Descargar Respuestas (.JSON)</button>
+    </div>
+  </form>
+</div>
+
+<script>
+document.getElementById('diagForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const raw = Object.fromEntries(formData.entries());
+  
+  const payload = {
+    meta: {
+      fecha_exportacion: new Date().toISOString(),
+      empresa: raw.empresa.trim(),
+      rol_encuestado: raw.rol_encuestado.trim(),
+      sector: raw.sector.trim(),
+      empleados: raw.empleados ? Number(raw.empleados) : null
+    },
+    areas: {
+      marketing: {
+        flujo: raw.mkt_flujo.trim() || null,
+        herramientas: raw.mkt_herramientas.trim() || null,
+        frecuencia_mes: raw.mkt_frecuencia_mes ? Number(raw.mkt_frecuencia_mes) : null,
+        tiempo_min: raw.mkt_tiempo_min ? Number(raw.mkt_tiempo_min) : null,
+        dolor: raw.mkt_dolor.trim() || null
+      },
+      ventas: {
+        flujo: raw.vta_flujo.trim() || null,
+        herramientas: raw.vta_herramientas.trim() || null,
+        frecuencia_mes: raw.vta_frecuencia_mes ? Number(raw.vta_frecuencia_mes) : null,
+        tiempo_min: raw.vta_tiempo_min ? Number(raw.vta_tiempo_min) : null,
+        dolor: raw.vta_dolor.trim() || null
+      },
+      delivery: {
+        flujo: raw.del_flujo.trim() || null,
+        herramientas: raw.del_herramientas.trim() || null,
+        frecuencia_mes: raw.del_frecuencia_mes ? Number(raw.del_frecuencia_mes) : null,
+        tiempo_min: raw.del_tiempo_min ? Number(raw.del_tiempo_min) : null,
+        dolor: raw.del_dolor.trim() || null
+      },
+      administracion: {
+        flujo: raw.adm_flujo.trim() || null,
+        herramientas: raw.adm_herramientas.trim() || null,
+        frecuencia_mes: raw.adm_frecuencia_mes ? Number(raw.adm_frecuencia_mes) : null,
+        tiempo_min: raw.adm_tiempo_min ? Number(raw.adm_tiempo_min) : null,
+        dolor: raw.adm_dolor.trim() || null
+      }
+    },
+    ciberseguridad: {
+      passwords: raw.seg_passwords || null,
+      mfa_2fa: raw.seg_2fa || null,
+      backups: raw.seg_backups || null,
+      protocolo_bajas: raw.seg_bajas || null
+    }
+  };
+
+  const slug = raw.empresa.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'cliente';
+  const rolSlug = raw.rol_encuestado.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'rol';
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `respuestas-${slug}-${rolSlug}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 - Probabilidad: Media
 - Impacto: Alto
 - Mitigación: Tests unitarios (Vitest) y E2E (Playwright) passing; CI/CD con lint, typecheck, unit, e2e; arquitectura vanilla JS sin frameworks reduce superficie de fallos; migraciones SQL 9/9 aplicadas y versionadas.
-- Nota: Stack complejo (React 19 + Vite + TS + Tailwind + Supabase + Stripe Connect + Express + GAS) aumenta superficie de fallos. Stripe Connect Express accounts requieren onboarding correcto. Webhooks de Stripe en Express (puerto 3010) deben ser idempotentes. RLS en 15+ tablas: configuración incorrecta = fuga de datos cross-tenant. Supabase Realtime para chat: escalabilidad no probada en carga real.
+- Nota: Stack complejo (React 19 + Vite + TS + Tailwind + Supabase + Stripe Connect + Express + GAS) aumenta superficie de fallos. Stripe Connect Express accounts requieren onboarding correcto. Webhooks de Stripe en Express (puerto 3023) deben ser idempotentes. RLS en 15+ tablas: configuración incorrecta = fuga de datos cross-tenant. Supabase Realtime para chat: escalabilidad no probada en carga real.
 
 ### Riesgo de Negocio
 - Probabilidad: Media

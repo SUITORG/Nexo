@@ -1,3 +1,4 @@
+OPCION 1
 # Investigación: app Android de "roast" para parejas y grupos (mercado hispanohablante)
 
 Nombre de trabajo usado en este documento: **Tírame** (hay que comprobar la marca antes de usarlo). Enfoque acordado: humor tipo roast, es decir, burla ingeniosa y consentida entre personas que se quieren. No trata de gestionar relaciones tóxicas reales.
@@ -313,3 +314,185 @@ Modelo de datos básico: `users`, `couples/groups`, `rooms`, `rounds`, `roasts` 
 - Las estimaciones de tamaño del mercado de apps de pareja difieren hasta 10 veces según la consultora, así que no son fiables como cifra absoluta.
 - La ley española de menores en entornos digitales seguía en tramitación en las fuentes consultadas.
 - Casi toda la investigación académica sobre humor y burla es anglosajona. Conviene validar los hallazgos con pruebas propias en grupos hispanohablantes.
+
+
+
+OPCION 2
+
+Entiendo el producto como un juego social móvil para público hispanohablante, provisionalmente “Tírame”: *roasts* ingeniosos entre parejas o amigos, sin vulgaridad extrema ni ataques personales, con rondas rápidas, votos, progresión y un resultado lúdico de compatibilidad. El hallazgo clave es que existe espacio entre los juegos de fiesta caóticos y los cuestionarios románticos, pero el éxito depende de diseñar la competencia como **humor compartido y consentido**, no como anonimato ni humillación. La evidencia vincula la risa compartida con mayor cercanía y apoyo en parejas; por el contrario, el humor agresivo se asocia con peor valoración romántica y más insatisfacción. [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC4779443/)
+
+## 1. Fundamentos expertos
+
+### Principio central: “nos reímos juntos”, no “nos reímos de ti”
+
+La app debe premiar el ingenio, la creatividad y el conocimiento mutuo, no la crueldad. El humor afiliativo —bromear para unir al grupo— suele favorecer cercanía, mientras que el humor agresivo, incluso si se presenta como broma, se vincula a peores dinámicas relacionales. En estudios sobre parejas, la risa simultánea se asocia positivamente con calidad percibida de la relación, cercanía y apoyo social. [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC4779443/)
+
+Eso cambia la mecánica de producto:
+
+| Diseño conveniente | Diseño a evitar |
+|---|---|
+| Retos sobre hábitos inocuos, manías, situaciones ficticias y autorroast | Insultos sobre físico, origen, salud mental, trauma, estatus económico o sexualidad |
+| Votar por “más ingenioso” o “me hizo reír” | Votar por “más hiriente” o “quién perdió” |
+| Consentimiento antes de una sesión y controles de temas | Anonimato, mensajes sorpresa o exposición pública no solicitada |
+| Resultado de afinidad como juego, no diagnóstico | Afirmar que determina la pareja “correcta” o compatibilidad psicológica real |
+| Pausas, reportes y reparación social | Rachas o recompensas por intensificar el ataque |
+
+### Ciclo de juego recomendado
+
+El ciclo debe ser más parecido a un buen juego de fiesta que a una red social:
+
+1. **Crear sala:** pareja o grupo de 3 a 8 personas; código corto, QR o enlace privado.
+2. **Acordar límites:** cada jugador activa o desactiva categorías antes de empezar.
+3. **Prompt breve:** “Completa: La habilidad secreta de Alex para llegar tarde es…”.
+4. **Respuesta con reloj:** 20–35 segundos para mantener la energía.
+5. **Revelación y voto:** cada participante recibe dos o varias respuestas y vota cuál es la más creativa, sin poder votarse a sí mismo.
+6. **Puntos y reacción:** puntos por votos, bonus por variedad y por hacer reír; una reacción privada de “me pasé” permite reparar antes de que el contenido quede registrado.
+7. **Miniresultado:** al cierre de una sesión, mostrar arquetipos lúdicos, por ejemplo “Dúo de la réplica rápida” o “Escuadrón de caos creativo”.
+
+El referente estructural es Quiplash: dos participantes responden al mismo enunciado, el resto vota y la puntuación se divide según el porcentaje de votos. Su éxito se apoya en reglas extremadamente simples, turnos veloces y participación mediante móviles. [godisageek](https://godisageek.com/reviews/quiplash-review/)
+
+### Guardrails obligatorios
+
+No construyas la propuesta sobre una comunidad anónima de insultos. El precedente de NGL muestra el riesgo legal, reputacional y humano: la FTC acusó a la app de marketing injusto hacia menores, mensajes falsos para impulsar suscripciones y cargos recurrentes sin consentimiento adecuado; el acuerdo incluyó 4.5 millones de dólares para reembolsos y prohibición de comercializar mensajería anónima a menores de 18 años. [ftc](https://www.ftc.gov/news-events/news/press-releases/2024/07/ftc-order-will-ban-ngl-labs-its-founders-offering-anonymous-messaging-apps-kids-under-18-halt)
+
+Para “Tírame”, el estándar mínimo debería ser:
+
+- Salas privadas con identidad visible para todos los participantes.
+- Edad mínima 18+ en el lanzamiento, especialmente si existen categorías de pareja, insinuaciones o humor adulto.
+- No feed público de insultos entre desconocidos en el MVP.
+- Filtros antes de publicar: amenazas, discriminación, autolesión, acoso sexual, datos personales, violencia y ataques a rasgos protegidos.
+- Categorías prohibidas seleccionables por usuario: cuerpo, familia, ex parejas, dinero, religión, política, trabajo, salud, etc.
+- Botón “Esto cruzó mi límite” y flujo breve: retirar tarjeta, no puntuarla, avisar al autor sin humillarlo, sugerir un reto neutral.
+- Reporte, bloqueo y expulsión del anfitrión.
+- Moderación de prompts de IA y contenido generado por usuarios.
+- Compatibilidad presentada como “resultado de la partida”, nunca como evaluación clínica o predicción real de una relación.
+
+## 2. Apps y patrones probados
+
+El mercado actual está fragmentado: las apps para parejas suelen utilizar preguntas, conexión y curiosidad; las de fiesta se basan en retos simples y contenido rápido; los juegos tipo Quiplash validan el formato de respuesta creativa + voto social.
+
+| Referente | Señal de mercado | Qué funciona | Qué no copiar |
+|---|---|---|---|
+| Couple Game: Relationship Quiz | 3.7/5 y más de 17 mil reseñas en Google Play | Preguntas que desbloquean conversaciones y permiten aprender del otro | Contenido limitado, problemas reportados de pago, errores y soporte deficiente  [play.google](https://play.google.com/store/apps/details?id=com.jmm.couplegame&hl=en_US) |
+| Duo Quiz | 4.8/5 y más de 1.3 mil reseñas | Variedad de modos: “Nunca he…”, “Qué prefieres”, “Quién es más probable” y conversación profunda | Paywall demasiado temprano, anuncios invasivos y chat defectuoso según usuarios  [play.google](https://play.google.com/store/apps/details?id=com.heycosmin.couplequestions&hl=en_US) |
+| Lovify | 4.7/5 y cerca de 22 mil reseñas | Gran biblioteca temática; entretenimiento de pareja accesible | Usuarios reportan cobros y premium que no se refleja correctamente  [play.google](https://play.google.com/store/apps/details?id=com.mindsets.lovify&hl=en_US) |
+| Psych! | 3.8/5 y más de 62 mil reseñas | Juego grupal de respuestas engañosas y humor, apto para remoto o presencial | Los anuncios interrumpen el juego, una queja visible en reseñas  [play.google](https://play.google.com/store/apps/details?id=com.wb.goog.ellen.psych&hl=en_US) |
+| Picolo | Juego de fiesta sencillo basado en cartas/reto | Entrada inmediata: tocar pantalla y jugar; más de 1,200 retos en una versión listada | Contenido repetitivo, posible contenido incómodo, dependencia de un solo teléfono y quejas de suscripción  [play.google](https://play.google.com/store/apps/details?id=com.Wheel.PartyPicolo&hl=en-US) |
+| Quiplash | Referente de party game de creatividad + votos | Prompt común, respuesta individual, votación y puntuación clara; accesible desde móviles | No está diseñado específicamente para intimidad de pareja ni seguridad emocional  [godisageek](https://godisageek.com/reviews/quiplash-review/) |
+
+### Patrones que sí deberías adoptar
+
+- **Onboarding en menos de 60 segundos:** nombre, foto opcional, crear/unirse a sala y elegir tono.
+- **Una sola acción principal por pantalla:** responder, votar o ver resultado; nunca varias decisiones complejas a la vez.
+- **Ritmo alto:** temporizador, revelación teatral, microanimaciones y resultados inmediatamente comprensibles.
+- **Contenido modular:** paquetes gratuitos como “Manías”, “Oficina”, “Amigos de años”, “Citas”, “Pareja chill”; paquetes premium específicos, no el juego básico bloqueado.
+- **Juego presencial y remoto:** QR/room code para una televisión o móvil anfitrión; cada persona responde y vota desde su teléfono.
+- **Compartibles seguros:** tarjeta visual al terminar con el arquetipo del grupo y una frase aprobada por todos, no capturas automáticas de insultos privados.
+- **Rejugabilidad:** prompts variables, packs estacionales, retos contextuales y recompensa por categorías nuevas, no solo por jugar infinitamente.
+
+## 3. Necesidades reales de usuarios
+
+Las reseñas revelan una paradoja útil: a los usuarios les gusta que las apps les den temas de conversación y diversión compartida, pero abandonan cuando el producto interrumpe el momento social con anuncios, bloqueos de pago, errores de sincronización o cobros confusos.
+
+### Lo que valoran
+
+- Juegos que crean nuevas conversaciones en pareja. Una reseña de Couple Game indica que el contenido gratuito generó disfrute y temas nuevos de conversación con la pareja. [play.google](https://play.google.com/store/apps/details?id=com.jmm.couplegame&hl=en_US)
+- Variedad de formatos. Duo Quiz combina preguntas ligeras, intimidad, “Never have I ever”, “Would you rather” y conversación profunda; eso evita que el juego se sienta repetitivo. [play.google](https://play.google.com/store/apps/details?id=com.heycosmin.couplequestions&hl=en_US)
+- Accesibilidad para todo tipo de jugador. Quiplash es valorado por ser fácil de aprender, rápido y divertido incluso para quienes no juegan videojuegos convencionales. [godisageek](https://godisageek.com/reviews/quiplash-review/)
+- Dinámica grupal inmediata. Picolo reduce la fricción con una experiencia de cartas y retos sin reglas complejas. [mwm](https://mwm.ai/apps/picolo-party-game/1001473964)
+
+### Frustraciones que tu app debe resolver
+
+| Problema observado | Decisión de producto |
+|---|---|
+| Anuncios que “matan el juego” en Psych! | No mostrar anuncios dentro de una partida ni entre respuesta y votación. Si hay anuncios, solo antes de crear una nueva sesión y con frecuencia limitada.  [play.google](https://play.google.com/store/apps/details?id=com.wb.goog.ellen.psych&hl=en_US) |
+| Paywall casi inmediato y pocas opciones gratis | Ofrece un modo completo gratuito: al menos 3 packs, sesiones privadas y votos sin límite. El premium debe ampliar, no arreglar, la experiencia.  [play.google](https://play.google.com/store/apps/details?id=com.heycosmin.couplequestions&hl=en_US) |
+| Cobros poco claros, suscripciones semanales y cancelación difícil | Precio visible antes de pagar, renovación explícita, restaurar compra, historial y cancelación simple. Evita una suscripción semanal agresiva.  [justuseapp](https://justuseapp.com/en/app/1001473964/picolo-party-game/reviews) |
+| Premium cobrado pero no activado | Validación robusta de compras, restauración manual, soporte dentro de la app y confirmación inmediata del entitlement.  [play.google](https://play.google.com/store/apps/details?id=com.jmm.couplegame&hl=en_US) |
+| Comunicación rota dentro de la app | Para el MVP no intentes crear chat completo. Usa sala, reacciones, votos y compartir; integra el enlace con WhatsApp/Telegram/Instagram en lugar de construir mensajería compleja.  [play.google](https://play.google.com/store/apps/details?id=com.heycosmin.couplequestions&hl=en_US) |
+| Retos ofensivos, culturalmente insensibles o incómodos | Packs claramente etiquetados, filtros de contenido, tono configurable y revisión humana/editorial de prompts.  [justuseapp](https://justuseapp.com/en/app/1001473964/picolo-party-game/reviews) |
+| Preguntas repetidas | Sistema de deduplicación, historial por sala y rotación por nivel, tema y tipo de jugador.  [chrome-stats](https://chrome-stats.com/d/com.picolo.android/reviews) |
+
+### Segmentos con mejor ajuste
+
+- **Parejas de 20 a 40 años:** buscan una actividad corta de cita en casa, conversación y risa sin parecer terapia.
+- **Grupos de amigos de 18+ en reuniones:** quieren la dinámica rápida de un party game pero con humor que refleje su historia compartida.
+- **Parejas a distancia:** necesitan una experiencia sincronizada que produzca momentos compartidos, no simplemente un chat. La investigación reciente sobre juego compartido en relaciones a distancia trata estos espacios digitales como posibles “puntos de anclaje” recurrentes de la relación. [dl.acm](https://dl.acm.org/doi/10.1145/3715336.3735773)
+- **Creadores y comunidades privadas:** pueden usar packs con lenguaje o chistes internos, siempre con moderación y control del anfitrión.
+
+## 4. Tendencias y oportunidad
+
+La oportunidad no es lanzar “otra app de insultos”; es crear una categoría de **roast social consentido** en español: una mezcla de party game, ritual de pareja y creador de momentos compartibles. Las alternativas actuales cubren por separado preguntas románticas, retos de fiesta o respuestas cómicas, pero no combinan de forma sólida el contexto relacional, la votación grupal, límites personales y progreso cooperativo. [godisageek](https://godisageek.com/reviews/quiplash-review/)
+
+### Posicionamiento recomendado
+
+> “El juego de roasts inteligentes para reírte con tu pareja o tu grupo, nunca a costa de alguien.”
+
+Evita utilizar “comunidad tóxica” como promesa pública central: puede atraer el tipo de usuario equivocado, dificultar moderación y bajar confianza en tiendas. Puedes conservar el tono irreverente en la marca, pero expresar el beneficio como “roasts con cariño”, “salseo con reglas”, “piques con ingenio” o “humor sin pasarse”.
+
+### Diferenciadores defendibles
+
+- **Consentimiento como mecánica:** cada jugador configura sus zonas prohibidas y el juego adapta prompts.
+- **Puntuación de ingenio, no de crueldad:** los votos se etiquetan como “me hizo reír”, “demasiado bueno” o “muy nuestro”.
+- **Compatibilidad por estilo de humor:** medir coincidencia de votos, temas favoritos, tolerancia y ritmo, sin afirmar compatibilidad sentimental real.
+- **Modo reparación:** si alguien marca “me pasé”, el sistema propone una tarjeta de “reparación cómica”: autorroast, cumplido absurdo, pregunta positiva o cambio de turno.
+- **Packs culturalmente localizados:** español neutro primero; luego México, Colombia, España, Argentina y Caribe, revisados por hablantes locales.
+- **Creator packs:** a futuro, packs creados por creadores, pero siempre bajo plantillas, revisión y límites; no publicaciones abiertas sin moderación.
+
+### Modelo de negocio sano
+
+Un modelo de pase de fiesta o compra única por paquete sería más coherente que una suscripción semanal. Las reseñas de Picolo muestran repetidamente rechazo hacia cargos recurrentes confusos; la acción de la FTC contra NGL demuestra el costo de diseños de conversión engañosos. [ftc](https://www.ftc.gov/news-events/news/press-releases/2026/01/ftc-announces-refund-claims-process-ngl-users-affected-deceptive-tactics-unauthorized-charges)
+
+Propuesta:
+
+- Gratis: creación de sala, modo local/remoto, 3 packs, filtros de límites, sesiones básicas y compartir resultados.
+- Pago único por pack: “Citas”, “Roomies”, “Oficina sin RR. HH.”, “Amigos de toda la vida”, “Noche de juego”.
+- Pase de fiesta opcional: desbloqueo por 24 horas para una reunión, con precio y vencimiento inequívocos.
+- Suscripción mensual solo si aporta valor continuo real: packs nuevos mensuales, modo creador, analítica de grupo y personalización; jamás como requisito para jugar la partida principal.
+
+## MVP recomendado
+
+Construye primero un MVP de **salas privadas para 2–8 adultos**, no una red social abierta. El objetivo no es maximizar tiempo de pantalla aislado, sino lograr que un grupo complete una sesión de 10–15 minutos, se ría, quiera iniciar otra y comparta un resultado seguro.
+
+### Funciones versión 1
+
+- Registro ligero: invitado, Google o teléfono; perfil con alias y avatar.
+- Crear/unirse a sala mediante código de seis caracteres, QR o enlace.
+- Dos modos: **Pareja** y **Grupo**.
+- Selector de intensidad: suave, picante y caos controlado.
+- Selector de límites personales y categorías no permitidas.
+- Biblioteca editorial inicial de 300–500 prompts españoles, etiquetados por tono, contexto, nivel y riesgo.
+- Rondas de responder, revelar, votar y puntuar.
+- Reacciones: “obra maestra”, “muy nuestro”, “meh” y “me pasé”.
+- Sistema de niveles: Novato del pique → Réplica rápida → Leyenda del roast.
+- Resultado de sesión: arquetipo divertido y estadística simple, por ejemplo “88% de sincronía cómica”.
+- Reportar, expulsar y abandonar sala.
+- Compartir tarjeta final sin mostrar respuestas privadas por defecto.
+- Compra única de packs con restauración de compras y soporte visible.
+
+### Métricas de validación
+
+No midas solo descargas. Valida si el juego es socialmente seguro y divertido:
+
+- Porcentaje de salas que terminan una partida.
+- Duración media de sesión.
+- Rondas completadas por sala.
+- Porcentaje de jugadores que inician una segunda partida en la misma sesión.
+- Invitaciones enviadas y tasa de entrada a sala.
+- Tasa de “me pasé”, reportes y abandonos por ronda.
+- Retención a 1 y 7 días, separada entre modo Pareja y Grupo.
+- Conversión por pack, reembolsos y tickets de soporte.
+- NPS posterior a la sesión con pregunta específica: “¿Te sentiste incluido y cómodo durante el juego?”
+
+La regla de decisión es sencilla: si crece la puntuación pero también crecen abandonos, “me pasé” o reportes, no estás construyendo adicción sana; estás introduciendo fricción social. Ajusta el contenido, los límites o la mecánica antes de escalar adquisición.
+
+## Plan de investigación antes de desarrollar
+
+1. Realiza 12–20 entrevistas semiestructuradas: 6 parejas, 8 grupos de amigos y 4 anfitriones frecuentes de reuniones, todos hispanohablantes y mayores de edad.
+2. Prueba un prototipo de Figma o web con 30–50 prompts, sin programar multiplayer todavía.
+3. Ejecuta sesiones observadas de 10 minutos y registra silencios, confusión, risas compartidas, rondas omitidas y frases que incomodan.
+4. Pide valoración anónima post-juego de 1 a 5 sobre diversión, seguridad, claridad, ganas de repetir y disposición a invitar a otros.
+5. Lanza Android beta cerrada con 100–300 usuarios mediante Google Play, inicialmente solo con salas privadas.
+6. No habilites comunidad pública ni contenido creado por usuarios hasta que la moderación, los reportes, la apelación y el control de límites funcionen de forma verificable.
+
+La hipótesis más prometedora es: “Las parejas y grupos hispanohablantes repetirán una experiencia breve de roasts inteligentes cuando puedan controlar los límites, votar el ingenio y salir con una historia compartible; no cuando se les ofrezca una vía para insultar anónimamente”. Esa hipótesis es comprobable en un MVP pequeño y encaja con la evidencia sobre risa compartida, los patrones de Quiplash y las carencias que exponen las reseñas de apps de pareja y fiesta. [pmc.ncbi.nlm.nih](https://pmc.ncbi.nlm.nih.gov/articles/PMC4779443/)

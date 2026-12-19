@@ -33,7 +33,7 @@ Cliente → Explorar → Escrow → Pago (mock) → Técnico → En ruta → Com
 qa.bat
 ```
 
-- Mata instancias previas en 3000/3010, levanta backend (3010) y frontend (3000)
+- Mata instancias previas en 3000/3023, levanta backend (3023) y frontend (3000)
   cada uno en su propia ventana con banner y hora de arranque (`*****`).
 - Abre 3 ventanas del navegador, una por rol, con el rol por URL param
   (gana sobre localStorage): `?devMode=true&devMockStripe=true&devMockExchangeRate=true&devAutoLogin=client|technician|admin`.
@@ -327,7 +327,7 @@ export function useDevAuth() {
 
 Ejecutar manualmente si no usas `devSeedData`:
 ```bash
-curl -X POST http://localhost:3010/api/dev/seed
+curl -X POST http://localhost:3023/api/dev/seed
 ```
 
 **Crea:**
@@ -355,7 +355,7 @@ VITE_DEV_MODE=true VITE_DEV_AUTO_LOGIN=client npm run dev
 VITE_DEV_MODE=true node server.js
 
 # Ejecutar seed manual
-curl -X POST http://localhost:3010/api/dev/seed
+curl -X POST http://localhost:3023/api/dev/seed
 
 # Confirmar pago mock (desde frontend dev tools)
 fetch('/api/dev/confirm-payment', {
@@ -419,7 +419,7 @@ del cliente es única, por eso no son 2 tests en paralelo):
    intacto en $850, chip "❌ Ajuste rechazado" en técnico.
 
 ```bash
-# Levanta vite:3000 + backend:3010 automáticamente (playwright.config webServer)
+# Levanta vite:3000 + backend:3023 automáticamente (playwright.config webServer)
 npm run test:e2e            # smoke (4) + flujo-dev (1) + login-telefono (2) + ajuste-insitu (1)
 npm run test:e2e -- tests/e2e/flujo-dev.spec.ts   # solo el flujo completo
 npm run test:e2e -- tests/e2e/login-telefono.spec.ts   # solo login teléfono
@@ -440,7 +440,7 @@ Notas:
 |---|---|
 | `devMode` no activa | Verifica `localStorage.getItem('devMode') === 'true'` en consola |
 | Auto-login no funciona | Revisa `localStorage.getItem('devAutoLogin')` y recarga |
-| Seed no carga | Ejecuta `curl -X POST http://localhost:3010/api/dev/seed` manualmente |
+| Seed no carga | Ejecuta `curl -X POST http://localhost:3023/api/dev/seed` manualmente |
 | Stripe mock falla | Verifica `VITE_DEV_MOCK_STRIPE=true` en backend |
 | Tipo de cambio no mock | `VITE_DEV_MOCK_EXCHANGE_RATE=true` |
 | Datos persisten entre tests | `localStorage.clear()` + `supabase.from('sh_orders').delete()` |

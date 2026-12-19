@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum · Varios</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;--line:#243044;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#d6a85f;--accent2:#f0c987;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:radial-gradient(900px 500px at 8% -10%,rgba(214,168,95,.10),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(99,102,241,.10),transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:22px 18px 44px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.crumb{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.04em;line-height:1;font-weight:800}
+h1 span{color:var(--accent2)}
+.lead{max-width:650px;color:var(--text2);font-size:13px;line-height:1.6;margin-top:9px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stat{border:1px solid var(--line);background:rgba(17,24,39,.72);border-radius:9px;padding:8px 11px;min-width:92px}
+.stat b{display:block;font-size:17px;color:var(--accent2);line-height:1.1}
+.stat small{display:block;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+.search{flex:1;min-width:180px;position:relative}
+.search input{width:100%;padding:10px 13px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--text);outline:none;font-size:13px}
+.search input:focus{border-color:var(--accent)}
+select{padding:10px 11px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--text);outline:none;font-size:12px}
+.hint{font-size:11px;color:var(--text3);margin-left:auto}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:13px}
+.album-card{display:flex;flex-direction:column;text-align:left;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:11px;overflow:hidden;min-width:0}
+.album-cover{height:155px;background:linear-gradient(135deg,#2e241a,#6e5437);position:relative;overflow:hidden}
+.album-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.album-cover.folder-cover{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(214,168,95,.28),transparent 38%),linear-gradient(135deg,#2b1c12,#101a28)}
+.folder-mark{font-size:40px;line-height:1;filter:saturate(.75)}
+.album-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,14,23,.42));pointer-events:none}
+.album-card .info{padding:10px 11px 12px;min-width:0}
+.album-card h2{font-size:13px;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.album-card p{font-size:11px;color:var(--text3);margin-top:3px}
+.album-card .new{color:var(--accent2)}
+.empty{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;padding:28px;color:var(--text2);text-align:center;font-size:13px}
+.more-wrap{text-align:center;margin:18px 0 0}
+.more{background:transparent;border:1px solid var(--line);color:var(--text2);padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700}
+.more:hover{border-color:var(--accent);color:var(--accent2)}
+.note{font-size:11px;color:var(--text3);margin-top:20px;line-height:1.55}
+@media(max-width:640px){
+  body{padding:16px 10px 32px}.top{display:block}.stats{justify-content:flex-start;margin-top:12px}.stat{padding:7px 9px;min-width:84px}
+  .hint{display:none}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.album-cover{height:125px}.album-card h2{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="crumb">MASTER / Varios / Álbum</div>
+      <h1>Álbum<span>.</span></h1>
+      <p class="lead">Tu proyecto de fotos, en modo lectura. Aquí solo ves las carpetas; no se abren, editan ni ordenan fotos desde esta vista.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="albumTotal">—</b><small>Carpetas</small></div>
+      <div class="stat"><b id="photoTotal">—</b><small>Fotos</small></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search"><input id="search" type="search" placeholder="Buscar carpeta…" autocomplete="off" aria-label="Buscar carpeta"></div>
+    <select id="sort" aria-label="Ordenar carpetas">
+      <option value="count">Más fotos primero</option>
+      <option value="name">A–Z</option>
+    </select>
+    <span class="hint" id="albumHint">Solo lectura</span>
+  </div>
+  <div class="album-grid" id="albumGrid"><div class="empty">Leyendo las carpetas…</div></div>
+  <div class="more-wrap" id="moreWrap" hidden><button class="more" id="moreBtn" type="button">Ver más carpetas</button></div>
+  <p class="note">Solo se muestran carpetas. El contenido de <b>fotosO</b> no se modifica. Los videos no se incluyen en esta vista.</p>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = { data: null, albums: [], visible: 24, sort: 'count', query: '' };
+const FOLDER_MARK = '&#128193;';
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function asset(rel){ return 'content/' + String(rel || '').split('/').map(encodeURIComponent).join('/'); }
+function thumb(rel){ return 'thumbs/' + String(rel || '').replace(/\.[^/.]+$/, '.jpg').split('/').map(encodeURIComponent).join('/'); }
+function baseName(path){ return String(path || '').split('/').pop() || ''; }
+function pretty(name){
+  return String(name || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/(\d)([A-Z])/g, '$1 $2').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function fmt(n){ return Number(n || 0).toLocaleString('es-MX'); }
+window.albumImgFallback = function(img){ if(img && img.dataset.full && img.src.indexOf(img.dataset.full) < 0){ img.onerror=null; img.src=img.dataset.full; } };
+
+async function discoverFolders(){
+  try{
+    const res = await fetch('content/', {cache:'no-store'});
+    if(!res.ok) return null;
+    const text = await res.text();
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    const names = [];
+    doc.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      if(!href.endsWith('/')) return;
+      let name;
+      try{ name = decodeURIComponent(href.slice(0, -1)); }catch(e){ return; }
+      if(!name || name === '..' || name.startsWith('.') || name === '_duplicados' || name.startsWith('vid-')) return;
+      names.push(name);
+    });
+    return [...new Set(names)];
+  }catch(e){
+    return null;
+  }
+}
+
+function renderAlbums(){
+  const grid = $('albumGrid');
+  const q = state.query.trim().toLowerCase();
+  let list = state.albums.slice();
+  if(q) list = list.filter(a => a.name.toLowerCase().includes(q) || pretty(a.name).toLowerCase().includes(q));
+  list.sort(state.sort === 'name'
+    ? (a,b) => pretty(a.name).localeCompare(pretty(b.name), 'es')
+    : (a,b) => (b.count || 0) - (a.count || 0) || a.name.localeCompare(b.name, 'es'));
+  const totalMatches = list.length;
+  const shown = list.slice(0, state.visible);
+  $('albumHint').textContent = q ? (totalMatches + ' resultado' + (totalMatches === 1 ? '' : 's')) : 'Solo lectura';
+  if(!shown.length){
+    grid.innerHTML = '<div class="empty">No hay carpetas que coincidan con “' + esc(state.query) + '”.</div>';
+    $('moreWrap').hidden = true;
+    return;
+  }
+  grid.innerHTML = shown.map(a => {
+    let cover;
+    if(a.cover){
+      cover = '<div class="album-cover"><img src="' + esc(thumb(a.cover)) + '" data-full="' + esc(asset(a.cover)) + '" alt="" loading="lazy" decoding="async" onerror="albumImgFallback(this)"></div>';
+    } else {
+      cover = '<div class="album-cover folder-cover" aria-hidden="true"><span class="folder-mark">' + FOLDER_MARK + '</span></div>';
+    }
+    const meta = a.isNew ? '<p class="new">Carpeta nueva ? ' + fmt(a.count) + ' fotos</p>' : '<p>' + fmt(a.count) + ' fotos</p>';
+    return '<article class="album-card">' + cover + '<div class="info"><h2>' + esc(pretty(a.name)) + '</h2>' + meta + '</div></article>';
+  }).join('');
+  $('moreWrap').hidden = shown.length >= totalMatches;
+}
+
+async function inspectFolder(name){
+  try{
+    const res = await fetch('content/' + encodeURIComponent(name) + '/', {cache:'no-store'});
+    if(!res.ok) return null;
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const imgs = [];
+    doc.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      if(!/\.(jpe?g|png|gif|webp)$/i.test(href)) return;
+      try{ imgs.push(decodeURIComponent(href)); }catch(e){ imgs.push(href); }
+    });
+    if(!imgs.length) return null;
+    return {name:name, count:imgs.length, cover:name + '/' + imgs[0], isNew:true};
+  }catch(e){ return null; }
+}
+
+async function loadAlbums(){
+  try{
+    const res = await fetch('albums.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('No se pudo leer albums.json');
+    const data = await res.json();
+    state.data = data;
+    const known = new Map((Array.isArray(data.albums) ? data.albums : []).map(a => [a.name, a]));
+    const discovered = await discoverFolders();
+    const names = discovered && discovered.length ? discovered : [...known.keys()];
+    const extras = [];
+    for(const name of names){
+      if(known.has(name)) continue;
+      const info = await inspectFolder(name);
+      if(info) extras.push(info);
+    }
+    state.albums = names.filter(name => known.has(name)).map(name => known.get(name)).concat(extras);
+    const extraPhotos = extras.reduce((n, a) => n + a.count, 0);
+    $('albumTotal').textContent = fmt(state.albums.length);
+    $('photoTotal').textContent = fmt((data.totalPhotos || 0) + extraPhotos);
+    renderAlbums();
+  }catch(e){
+    $('albumGrid').innerHTML = '<div class="empty">No se pudo cargar el álbum: ' + esc(e.message) + '</div>';
+    $('albumTotal').textContent = '—'; $('photoTotal').textContent = '—';
+  }
+}
+
+$('search').addEventListener('input', e => { state.query = e.target.value; state.visible = 24; renderAlbums(); });
+$('sort').addEventListener('change', e => { state.sort = e.target.value; renderAlbums(); });
+$('moreBtn').addEventListener('click', () => { state.visible += 24; renderAlbums(); });
+loadAlbums();
+</script>
+</body>
+</html>

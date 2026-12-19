@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuitWhatsappGp — Contactos y Mi lista</title>
+<style>
+  :root { --bg:#0f1115; --card:#171a21; --borde:#262b36; --texto:#e8eaed; --sub:#9aa3b2; --acento:#4f8cff; --ok:#34c98e; --err:#ff5f6d; --warn:#ffb020; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--texto); font-family:"Segoe UI", system-ui, sans-serif; font-size:15px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid var(--borde); position:sticky; top:0; background:rgba(15,17,21,.96); flex-wrap:wrap; z-index:10; }
+  h1 { font-size:17px; margin:0; }
+  .sub { color:var(--sub); font-size:13px; margin-top:2px; }
+  #resumenTotal { font-size:13px; color:var(--sub); background:#10131a; border:1px solid var(--borde); border-radius:8px; padding:6px 10px; white-space:nowrap; }
+  main { max-width:1250px; margin:0 auto; padding:14px; }
+  #aviso { font-size:14px; margin:0 0 10px; min-height:20px; color:var(--ok); }
+  #aviso.err { color:var(--err); }
+  #aviso.warn { color:var(--warn); }
+  .cols { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; align-items:start; }
+  @media (max-width: 900px) { .cols { grid-template-columns:1fr; } }
+  .col { background:var(--card); border:1px solid var(--borde); border-radius:12px; padding:12px; }
+  .colHead h2 { font-size:15px; margin:0 0 4px; }
+  .colHead .hint, .hint { color:var(--sub); font-size:13px; margin:4px 0; }
+  .bar { display:flex; gap:8px; margin:8px 0; flex-wrap:wrap; }
+  input[type="search"] { flex:1; min-width:150px; padding:8px 10px; border-radius:8px; border:1px solid var(--borde); background:#10131a; color:var(--texto); font:inherit; }
+  button { cursor:pointer; padding:8px 11px; border-radius:8px; border:1px solid #2c3442; background:#1d2330; color:var(--texto); font:inherit; font-size:14px; }
+  button:hover { border-color:var(--acento); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.mini { padding:4px 9px; font-size:13px; }
+  button.pasar { padding:3px 10px; font-weight:700; border-color:#2f6f4f; background:#173a2a; }
+  button.quitar { padding:3px 10px; border-color:#5c3038; background:#2a1a1e; }
+  .pane { max-height:56vh; overflow:auto; border:1px solid var(--borde); border-radius:10px; background:#10131a; }
+  .fila { display:flex; align-items:center; gap:8px; padding:6px 10px; border-bottom:1px solid #1c2129; font-size:14px; }
+  .fila:hover { background:#141821; }
+  .fila input[type=checkbox] { width:17px; height:17px; flex:0 0 auto; cursor:pointer; }
+  .nom { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .num { color:var(--sub); font-variant-numeric:tabular-nums; white-space:nowrap; font-size:13px; }
+  .sin { color:var(--warn); font-size:12px; white-space:nowrap; }
+  .vacio { color:var(--sub); text-align:center; padding:18px; font-size:13px; }
+  .colFoot { display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .colFoot .info { color:var(--sub); font-size:13px; }
+  .filaLista .nom { color:var(--texto); }
+  .resuelto { color:var(--sub); font-size:12px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>👥 Contactos ⇄ 📋 Mi lista</h1>
+    <div class="sub">Pasa a tu lista solo a quienes quieras — el resto se queda aquí. Se envía <b>únicamente</b> a los de "Mi lista".</div>
+  </div>
+  <div id="resumenTotal">…</div>
+</header>
+<main>
+  <div id="aviso"></div>
+  <div class="cols">
+    <section class="col">
+      <div class="colHead">
+        <h2>👥 Todos tus contactos (<span id="nPool">…</span>)</h2>
+        <p class="hint">Busca, marca varios y pulsa "Pasar marcados →". También puedes pasar de a uno con el botón "→".</p>
+      </div>
+      <div class="bar">
+        <input type="search" id="buscar" placeholder="Buscar por nombre o número…">
+        <button id="btnTodos" class="mini">Marcar visibles</button>
+        <button id="btnNinguno" class="mini">Quitar marcas</button>
+        <button id="btnSync" class="mini" title="Refrescar tus contactos desde WhatsApp">🔄</button>
+      </div>
+      <div class="pane" id="panePool"><div class="vacio">Cargando contactos…</div></div>
+      <div class="colFoot">
+        <button id="btnPasar" disabled>Pasar marcados →</button>
+        <span class="info" id="selInfo"></span>
+      </div>
+    </section>
+    <section class="col">
+      <div class="colHead">
+        <h2>📋 Mi lista (<span id="nLista">…</span>)</h2>
+        <p class="hint">Solo a estos les llegará cuando publiques. Pulsa "←" para regresarlos a tus contactos.</p>
+      </div>
+      <div class="pane" id="paneLista"><div class="vacio">Aquí aparecerán los que pases. Tu lista está vacía.</div></div>
+      <div class="colFoot">
+        <span class="info">El panel se actualiza solo en unos segundos. Se envía con pausas de seguridad.</span>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let contactos = [];
+let destinatarios = [];
+let ultimoJsonC = '';
+let ultimoJsonD = '';
+const marcados = new Set();
+
+function normalizar(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+
+function aviso(txt, tipo) {
+  const a = $('aviso');
+  a.textContent = txt || '';
+  a.className = tipo || '';
+  clearTimeout(a._t);
+  if (txt) a._t = setTimeout(() => { if ($('aviso').textContent === txt) { $('aviso').textContent = ''; } }, 8000);
+}
+
+function parseEntrada(e) {
+  const s = String(e || '').trim();
+  const m = s.match(/^(.+?)\s*[:;,]\s*(\+?[\d][\d\s\-().]{6,})$/);
+  if (m) return { nombre: m[1].trim(), numero: m[2].replace(/\D/g, '') };
+  const solo = s.replace(/[\s\-()+.]/g, '');
+  if (/^\d{8,}$/.test(solo)) return { numero: solo };
+  return { nombre: s };
+}
+
+function contactoEnLista(c) {
+  const nn = normalizar(c.nombre);
+  const nt = normalizar(c.notify);
+  return destinatarios.some((e) => {
+    const p = parseEntrada(e);
+    if (p.numero && c.numero && p.numero === c.numero) return true;
+    if (p.nombre) {
+      const k = normalizar(p.nombre);
+      if (c.nombre && k === nn) return true;
+      if (!c.nombre && c.notify && k === nt) return true;
+    }
+    return false;
+  });
+}
+
+function contactoDeEntrada(e) {
+  const p = parseEntrada(e);
+  if (p.numero) {
+    const c = contactos.find((x) => x.numero === p.numero);
+    if (c) return c;
+  }
+  if (p.nombre) {
+    const k = normalizar(p.nombre);
+    const cs = contactos.filter((c) => normalizar(c.nombre) === k || (!c.nombre && normalizar(c.notify) === k));
+    if (cs.length === 1) return cs[0];
+  }
+  return null;
+}
+
+function entradaDeContacto(c) {
+  const nombre = c.nombre || c.notify || '';
+  if (!nombre) return c.numero;
+  const k = normalizar(nombre);
+  const iguales = contactos.filter((o) => normalizar(o.nombre || o.notify || '') === k).length;
+  if (iguales > 1 && c.numero) return `${nombre}: ${c.numero}`;
+  return nombre;
+}
+
+function detalleDeContacto(c) { return { nombre: c.nombre || c.notify || '(sin nombre)', numero: c.numero || null }; }
+
+function renderTodo(conservarScroll) {
+  const scrollPool = $('panePool').scrollTop;
+  const scrollLista = $('paneLista').scrollTop;
+  const pool = contactos.filter((c) => !contactoEnLista(c));
+  const filtro = normalizar($('buscar').value);
+  const visibles = filtro ? pool.filter((c) => normalizar((c.nombre || '') + ' ' + (c.numero || '')).includes(filtro)) : pool;
+
+  const p = $('panePool');
+  p.innerHTML = '';
+  if (!visibles.length) {
+    const d = document.createElement('div');
+    d.className = 'vacio';
+    d.textContent = pool.length ? 'Ningún contacto coincide con tu búsqueda.' : 'No quedan contactos fuera de tu lista. (Puedes regresar gente desde "Mi lista".)';
+    p.appendChild(d);
+  } else {
+    const frag = document.createDocumentFragment();
+    for (const c of visibles) {
+      const f = document.createElement('div');
+      f.className = 'fila';
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.dataset.nombre = c.nombre || ''; chk.dataset.numero = c.numero || '';
+      chk.disabled = !c.numero;
+      chk.checked = marcados.has((c.nombre || '') + '|' + (c.numero || ''));
+      const nom = document.createElement('span');
+      nom.className = 'nom';
+      nom.textContent = c.nombre || c.notify || '(sin nombre)';
+      nom.title = nom.textContent;
+      const num = document.createElement('span');
+      if (c.numero) { num.className = 'num'; num.textContent = c.numero; }
+      else { num.className = 'sin'; num.textContent = 'sin número aún'; }
+      const btn = document.createElement('button');
+      btn.className = 'pasar mini';
+      btn.textContent = '→';
+      btn.disabled = !c.numero;
+      btn.title = c.numero ? 'Pasar a mi lista' : 'Sin número aún';
+      btn.setAttribute('aria-label', 'Pasar a mi lista: ' + (c.nombre || c.numero));
+      btn.dataset.nombre = c.nombre || ''; btn.dataset.numero = c.numero || '';
+      f.appendChild(chk); f.appendChild(nom); f.appendChild(num); f.appendChild(btn);
+      frag.appendChild(f);
+    }
+    p.appendChild(frag);
+  }
+
+  const l = $('paneLista');
+  l.innerHTML = '';
+  if (!destinatarios.length) {
+    const d = document.createElement('div');
+    d.className = 'vacio';
+    d.textContent = 'Aquí aparecerán los que pases. Tu lista está vacía.';
+    l.appendChild(d);
+  } else {
+    const frag = document.createDocumentFragment();
+    destinatarios.forEach((e, i) => {
+      const c = contactoDeEntrada(e);
+      const det = c ? detalleDeContacto(c) : null;
+      const f = document.createElement('div');
+      f.className = 'fila filaLista';
+      const nom = document.createElement('span');
+      nom.className = 'nom';
+      nom.textContent = det ? det.nombre : e;
+      nom.title = e;
+      const num = document.createElement('span');
+      if (det && det.numero) { num.className = 'num'; num.textContent = det.numero; }
+      else if (det) { num.className = 'sin'; num.textContent = 'sin número aún'; }
+      else { num.className = 'sin'; num.textContent = '⚠️ sin coincidencia'; }
+      const btn = document.createElement('button');
+      btn.className = 'quitar mini';
+      btn.textContent = '←';
+      btn.title = 'Regresar a tus contactos';
+      btn.setAttribute('aria-label', 'Quitar de mi lista: ' + e);
+      btn.dataset.idx = i;
+      f.appendChild(nom); f.appendChild(num); f.appendChild(btn);
+      frag.appendChild(f);
+    });
+    l.appendChild(frag);
+  }
+
+  $('nPool').textContent = pool.length;
+  $('nLista').textContent = destinatarios.length;
+  $('resumenTotal').textContent = 'Total: ' + pool.length + ' contactos + ' + destinatarios.length + ' en tu lista';
+  actualizarBotones();
+
+  if (conservarScroll) {
+    $('panePool').scrollTop = scrollPool;
+    $('paneLista').scrollTop = scrollLista;
+  }
+}
+
+function actualizarBotones() {
+  const hay = !!document.querySelector('#panePool input[type=checkbox]:checked');
+  $('btnPasar').disabled = !hay;
+  $('selInfo').textContent = hay ? (document.querySelectorAll('#panePool input[type=checkbox]:checked').length + ' marcados') : '';
+}
+
+async function guardarLista(nuevaLista, msg) {
+  try {
+    const r = await fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ destinatarios: nuevaLista }) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'no se pudo guardar');
+    destinatarios = (d.config && Array.isArray(d.config.destinatarios)) ? d.config.destinatarios : nuevaLista;
+    ultimoJsonD = JSON.stringify(destinatarios);
+    renderTodo(true);
+    aviso(msg, '');
+  } catch (err) {
+    aviso('⚠️ No se pudo guardar: ' + err.message, 'err');
+  }
+}
+
+async function pasarContacto(nombre, numero) {
+  const c = contactos.find((x) => (x.nombre || '') === nombre && (x.numero || '') === numero);
+  if (!c) { aviso('No encontré ese contacto (¿se recargó la lista?).', 'warn'); return; }
+  const entrada = entradaDeContacto(c);
+  if (destinatarios.includes(entrada)) { aviso('Ese ya está en tu lista.', 'warn'); return; }
+  await guardarLista([...destinatarios, entrada], '✅ "' + (c.nombre || c.numero) + '" pasó a tu lista.');
+}
+
+async function pasarMarcados() {
+  const entradas = [];
+  for (const key of marcados) {
+    const c = contactos.find((x) => ((x.nombre || '') + '|' + (x.numero || '')) === key);
+    if (c && c.numero) {
+      const e = entradaDeContacto(c);
+      if (!destinatarios.includes(e) && !entradas.includes(e)) entradas.push(e);
+    }
+  }
+  if (!entradas.length) { aviso('Esos ya estaban en tu lista.', 'warn'); marcados.clear(); renderTodo(false); return; }
+  await guardarLista([...destinatarios, ...entradas], '✅ Pasaron ' + entradas.length + ' a tu lista.');
+  marcados.clear();
+  actualizarBotones();
+}
+
+async function quitarDeLista(idx) {
+  const e = destinatarios[idx];
+  if (e === undefined) return;
+  const nueva = [...destinatarios];
+  nueva.splice(idx, 1);
+  await guardarLista(nueva, '↩️ "' + e + '" regresó a tus contactos.');
+}
+
+async function cargar() {
+  try {
+    const [rC, rE] = await Promise.all([fetch('/api/contactos'), fetch('/api/estado')]);
+    const dC = await rC.json();
+    const dE = await rE.json();
+    if (!dC.ok || !dE.ok) return;
+    let huboCambios = false;
+    const jsonC = JSON.stringify(dC.contactos || []);
+    if (jsonC !== ultimoJsonC) { ultimoJsonC = jsonC; contactos = dC.contactos || []; huboCambios = true; }
+    const jsonD = JSON.stringify((dE.config && dE.config.destinatarios) || []);
+    if (jsonD !== ultimoJsonD) { ultimoJsonD = jsonD; destinatarios = (dE.config && dE.config.destinatarios) || []; huboCambios = true; }
+    if (huboCambios) renderTodo(true);
+  } catch (e) {
+    if (location.protocol === 'file:') {
+      $('aviso').innerHTML = '⚠️ Abriste esta página como archivo. Ábrela así: <a style="color:var(--acento);font-weight:bold;" href="http://localhost:3000/contactos">http://localhost:3000/contactos</a>';
+      $('aviso').className = 'err';
+    } else {
+      $('aviso').textContent = '⚠️ No pude conectar con la app. ¿Está encendida? (reintentando…)';
+      $('aviso').className = 'err';
+    }
+  }
+}
+
+$('buscar').addEventListener('input', () => renderTodo(false));
+
+$('btnTodos').addEventListener('click', () => {
+  document.querySelectorAll('#panePool input[type=checkbox]:not(:disabled)').forEach((c) => {
+    c.checked = true;
+    marcados.add((c.dataset.nombre || '') + '|' + (c.dataset.numero || ''));
+  });
+  actualizarBotones();
+});
+$('btnNinguno').addEventListener('click', () => {
+  document.querySelectorAll('#panePool input[type=checkbox]').forEach((c) => { c.checked = false; });
+  marcados.clear();
+  actualizarBotones();
+});
+
+$('btnPasar').addEventListener('click', pasarMarcados);
+
+$('btnSync').addEventListener('click', async () => {
+  const b = $('btnSync');
+  b.disabled = true;
+  aviso('🔄 Sincronizando tus contactos con WhatsApp…', '');
+  try {
+    const r = await fetch('/api/contactos/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const d = await r.json();
+    aviso(d.ok ? ('✅ Listo: ' + d.total + ' contactos.') : ('⚠️ ' + (d.error || 'no se pudo sincronizar')), d.ok ? '' : 'err');
+    ultimoJsonC = '';
+    await cargar();
+  } catch (e) { aviso('⚠️ No se pudo sincronizar: ' + e.message, 'err'); }
+  b.disabled = false;
+});
+
+document.addEventListener('change', (ev) => {
+  if (ev.target.matches('#panePool input[type=checkbox]')) {
+    const k = (ev.target.dataset.nombre || '') + '|' + (ev.target.dataset.numero || '');
+    if (ev.target.checked) marcados.add(k); else marcados.delete(k);
+    actualizarBotones();
+  }
+});
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button.pasar');
+  if (b) { pasarContacto(b.dataset.nombre, b.dataset.numero); return; }
+  const q = ev.target.closest('button.quitar');
+  if (q) { quitarDeLista(Number(q.dataset.idx)); }
+});
+
+cargar();
+setInterval(cargar, 5000);
+</script>
+</body>
+</html>

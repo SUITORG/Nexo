@@ -1,0 +1,78 @@
+Quiero saber la correlacion de los cryptoactivos de 5 a 10 criptomonedas vs bitcoin y usdt para saber cuando invertir en un pool de liquides en las redes mas conocidas como por ejemplo solana, etc, usa una ventana de 30 dias estandar para los pool  los datos al ser dinamicos se toma de apis publicas . haz una dashborad para que esto seqa dinamico, y segun el pool que yo elija me permita hacer  o elegir rangos para saber las ganancias entre los rangos de dias que yo escoja, el dasboard tambien se actualia cada 5 minutos en automatico. y en que rangos deberia de trabajar con botones moviles con elmouse. quisira verlo en una tabla al dia de hoy,  tipo dashboard. incluye - Precios en tiempo real via APIs
+- Gráficos de correlación
+- Simulador de IL
+- Selector de rangos de concentración
+- Métricas de pools fecha de la ultima actualizacion, y break news en la parte inferior corriendo de derecha a izquierda como una barra de noticias.  y contestame cada cuando deberia actualizar los datos?, por otro lado en otra seccion se market forex, otra seccion de ETF;s, otra seccion de empresas con su thiker. todos en el top 10 actualizado tomado de apis publicas como yahoofiance, etc. 
+
+alginos proveedores de informacion:
+CoinGecko
+DefiLlama
+DexScreener
+GeckoTerminal
+Yahoo Finance
+Finnhub
+NewsAPI
+
+
+Agrega gráficos interactivos y heatmap, y reemplaza los datos de ejemplo y agrega 
+Heatmap de correlación real
+Gráficos interactivos
+Backtesting histórico
+Selector de fechas
+Cálculo real de IL
+Actualización automática cada 5 minutos
+Top 10 pools de Solana, Ethereum, Base, Arbitrum y BSC
+Noticias en movimiento horizontal estilo Bloomberg
+Ranking automático de mejores pools según LP Score
+
+
+✅ Heatmap de correlación
+ ✅ Selector de fechas
+ ✅ Backtesting (estructura)
+ ✅ Simulador de Impermanent Loss
+ ✅ Ranking LP Score
+ ✅ Top 10 pools multired (Solana, Ethereum, Base, Arbitrum y BSC)
+ ✅ Secciones Forex, ETFs y acciones
+ ✅ Barra de noticias tipo terminal financiero
+ ✅ Preparación para actualización automática cada 5 minutos
+
+
+
+
+
+### Rol y Contexto:
+Actúa como un Desarrollador Senior Full-Stack Cuantitativo especializado en DeFi y Arquitecto de Dashboards Financieros en Tiempo Real. Debes diseñar la arquitectura y el código completo, modular y listo para producción de un dashboard analítico e interactivo diseñado para proveedores de liquidez (LPs) y traders multiactivo.
+
+### Tarea Concreta:
+Construye una aplicación Dashboard completa que se conecte a APIs públicas sin costo para realizar análisis de correlación cripto, simulación de Pérdida Impermanente (IL), clasificación de pools de liquidez concentrada por rendimiento/riesgo, y monitoreo en tiempo real de mercados tradicionales (Forex, ETFs, Acciones y Commodities), integrando un ticker de noticias estilo Bloomberg.
+
+### Especificaciones Técnicas y Funcionales:
+1. **Módulo Crypto & Pools:**
+   - **Heatmap de Correlación Real:** Ventana móvil de 30 días calculando coeficientes de Pearson de 5 a 10 criptomonedas seleccionables vs. BTC y USDT utilizando endpoints de CoinGecko API o GeckoTerminal API.
+   - **Top 10 Pools Multired:** Extracción de métricas clave (TVL, Volumen 24h, APY, Fee/TVL) vía DefiLlama / DexScreener API para Solana, Ethereum, Base, Arbitrum y BSC.
+   - **Ranking LP Score:** Algoritmo dinámico ordenado por: $$LP\_Score = \left(\frac{\text{Volumen 24h}}{\text{TVL}}\right) \times \text{APY} \times (1 - \text{Riesgo IL})$$
+   - **Simulador de IL & Rango Concentrado:** Interfaz visual con selectores móviles (range sliders) para definir precios límites superior e inferior, calculando las ganancias estimadas frente a HODL y el cálculo matemático exacto de Pérdida Impermanente.
+   - **Backtesting Histórico:** Selector de fechas para validar el desempeño del rango en ventanas temporales pasadas.
+
+2. **Módulo Mercados Tradicionales (Top 10 por categoría):**
+   - **Pestaña Stocks:** Las 10 empresas de mayor capitalizació2n con Tickers oficiales.
+   - **Pestaña ETFs:** Top 10 ETFs globales por volumen transaccionado.
+   - **Pestaña Forex:** Top 10 pares de divisas globales.
+   - **Pestaña Commodities:** Top 10 materias primas (Gas Natural, Petróleo Brent/WTI, Oro, Plata, Agua, Cobre, etc.).
+   - **Lista de Favoritos:** Funcionalidad para marcar, guardar y filtrar activos preferidos.
+
+3. **Infraestructura, Noticias y Actualización:**
+   - **Ticker Noticioso:** Barra inferior fija con desplazamiento horizontal continuo (marquee estilo Bloomberg) consumiendo titulares en tiempo real vía NewsAPI / CoinGecko News.
+   - **Auto-Refresh:** Tarea asíncrona que actualiza todos los datos cada 5 minutos (300 segundos) mostrando la estampa temporal ("Última actualización: HH:MM:SS").
+   - **Explicación Técnica:** Incluye un bloque explicativo sobre por qué la ventana de 5 minutos es el balance óptimo entre precisión y control de límites de consumo (rate-limiting) en APIs públicas.
+
+### Criterios de Calidad:
+- **Datos 100% Reales:** Prohibido el uso de *mock data* o listas estáticas; todas las métricas deben consumirse dinámicamente.
+- **Rigor Matemático:** Precisión estricta en las ecuaciones de Pérdida Impermanente (IL) y la matriz de correlación.
+- **Resiliencia de APIs:** Implementación de control de excepciones y caché temporal (*fallback*) para gestionar los límites de peticiones por minuto.
+
+### Formato de Entrega:
+Un único script ejecutable (ej. Python con Streamlit y Plotly, o aplicación Web Next.js/React con Chart.js) documentado con instrucciones claras de instalación, dependencias y ejecución.
+
+### Verificación Final:
+Confirma que el script cumpla con todas las secciones exigidas (Heatmap, Simulador IL, Top 10 pools multired, Commodities, ETFs, Forex, Acciones, Favoritos, Barra de noticias y temporizador de 5 minutos) garantizando una ejecución sin errores de sintaxis o conexión.

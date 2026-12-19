@@ -26,7 +26,7 @@ for (let i = 0; i < args.length; i++) {
 async function main() {
   // Comando: publicar-ya
   if (cmd === 'publicar-ya') {
-    log('Publicando ahora (ignora calendario)…');
+    log('Publicando ahora (ignora calendario)...');
     await connect();
     await new Promise(r => setTimeout(r, 5000));
 
@@ -54,7 +54,7 @@ async function main() {
   }
 
   // Modo panel (default)
-  log('Iniciando SuitWhatsAppPub…');
+  log('Iniciando SuitWhatsAppPub...');
   const config = cfg.load();
 
   // Actualizar config con flags de CLI si se dieron
@@ -82,26 +82,29 @@ async function main() {
     log(`WhatsApp: ${isConectado() ? 'conectado' : 'esperando QR'}`);
   });
 
-  // Modo automático: chequear calendario cada 60s
-  if (config.automatico) {
-    log('Modo automático ACTIVO — chequeando calendario cada 60s');
-    setInterval(async () => {
+  // Modo automático: revisa el calendario cada 30 s.
+  // Se puede activar/desactivar desde el panel sin reiniciar.
+  let ultimaClave = null;
+  setInterval(async () => {
+    try {
       if (!isConectado()) return;
       const c = cfg.load();
       if (!c.automatico) return;
 
       const r = debePublicar(c.calendario);
-      if (r.publica) {
-        log(`⏰ Toca publicar: ${r.motivo}`);
-        try {
-          const resultado = await ejecutarPublicacion({});
-          if (resultado.ok) log(`✅ Auto-publicación OK: ${resultado.archivo}`);
-        } catch (e) {
-          err('Error en auto-publicación', e.message);
-        }
-      }
-    }, 60000);
-  }
+      if (!r.publica) return;
+      if (r.clave && r.clave === ultimaClave) return; // ya se disparó en este minuto
+
+      ultimaClave = r.clave;
+      log(`⏰ Toca publicar: ${r.motivo}`);
+      const resultado = await ejecutarPublicacion({});
+      if (resultado.ok) log(`✅ Auto-publicación OK: ${resultado.archivo}`);
+      else log(`⚠️ Auto-publicación sin envío: ${resultado.motivo || 'sin archivos pendientes'}`);
+    } catch (e) {
+      err('Error en auto-publicación', e.message);
+    }
+  }, 30000);
+  log('Vigilante del calendario activo (revisa cada 30 s; se controla desde el panel)');
 }
 
 main().catch(e => {

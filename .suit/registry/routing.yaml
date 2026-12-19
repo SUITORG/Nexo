@@ -163,6 +163,20 @@ routing:
       priority: 22
 
     - patterns:
+        - "proyecto"
+        - "proyectos"
+        - "hablar de proyectos"
+        - "documentar proyecto"
+        - "documenta el proyecto"
+        - "documentación del proyecto"
+        - "documentacion del proyecto"
+        - "tengo un proyecto"
+        - "proyecto existente"
+      workflow: guia-total
+      skill: .agents/skills/guia-total/SKILL.md
+      priority: 3
+
+    - patterns:
         - "auditoría"
         - "auditoria"
         - "realiza auditoría"

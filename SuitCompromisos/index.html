@@ -80,6 +80,33 @@ textarea{resize:vertical;min-height:60px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(10px);background:var(--bg4);color:var(--text);border:1px solid var(--orange);padding:9px 14px;border-radius:8px;font-size:.78rem;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:640px){form .row,form .row3{grid-template-columns:1fr}.item{flex-wrap:wrap}.item .actions{width:100%;justify-content:flex-start}}
+
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid var(--line);background:var(--bg3);color:var(--text2);border-radius:7px;font-size:14px;line-height:1;cursor:pointer;font-family:inherit;flex:0 0 auto}
+.icon-btn:hover{filter:brightness(1.18);border-color:var(--text3);color:var(--text)}
+.icon-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.icon-btn.edit{color:#93c5fd;border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.1)}
+.icon-btn.ok{color:#86efac;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.1)}
+.icon-btn.no{color:#fdba74;border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.1)}
+.icon-btn.reopen{color:#67e8f9;border-color:rgba(6,182,212,.35);background:rgba(6,182,212,.1)}
+.icon-btn.del{color:#fca5a5;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1);font-size:12px}
+
+.day-holiday{font-size:.45rem;line-height:1.15;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;max-width:100%}
+.day-holiday.mx{background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.25)}
+.day-holiday.us{background:rgba(59,130,246,.12);color:#93c5fd;border:1px solid rgba(59,130,246,.28)}
+.day-holiday.religioso{background:rgba(196,181,253,.11);color:#ddd6fe;border:1px solid rgba(196,181,253,.25)}
+.day-holiday.cultural{background:rgba(245,158,11,.1);color:#fcd34d;border:1px solid rgba(245,158,11,.25)}
+.holiday-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.58rem;color:var(--text3);margin:7px 0 3px}
+.hl{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:-3px}
+.hl.mx{background:#22c55e}.hl.us{background:#3b82f6}.hl.religioso{background:#c4b5fd}.hl.cultural{background:#f59e0b}
+
+.month-grid .day{position:relative;overflow:hidden}
+.day-mark{position:absolute;right:5px;bottom:2px;z-index:0;font-size:36px;line-height:1;opacity:.23;pointer-events:none;filter:saturate(.95)}
+.day-mark.holiday{font-size:42px;opacity:.26}
+.mnum,.day-holiday,.week-event,.more{position:relative;z-index:1}
+.week-event .wt{display:flex;align-items:center;gap:3px}
+.wt-ico{font-size:.68rem;line-height:1;flex:0 0 auto;opacity:.85}
+.item-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.16);font-size:1rem;opacity:.75;flex:0 0 auto}
+.item.done .item-ico,.item.no .item-ico{opacity:.4}
 </style>
 </head>
 <body>
@@ -180,8 +207,11 @@ textarea{resize:vertical;min-height:60px}
     <button class="btn sm sec" onclick="shiftMonth(1)">›</button>
     <button class="btn sm sec" onclick="monthToday()">Hoy</button>
   </div>
-  <div class="month-head"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
-  <div class="month-scroll"><div class="month-grid" id="monthGrid"></div></div>
+<div class="month-scroll">
+    <div class="month-head"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+  <div class="month-grid" id="monthGrid"></div>
+</div>
+  <div class="holiday-legend"><span class="hl mx"></span> M&eacute;xico <span class="hl us"></span> EEUU <span class="hl religioso"></span> Religioso <span class="hl cultural"></span> Cultural</div>
 </div>
 <div id="list" style="display:none"></div>
 
@@ -227,6 +257,41 @@ let toastTimer = null;
 let viewMode = 'month';
 let monthOffset = 0;
 let gcal = { ready: false, configured: false, busy: false, calendarId: '', timer: null };
+let FESTIVOS = [];
+
+function iconForType(tipo) {
+  return ({ viaje: '✈️', reunion: '🤝', entrega: '📦', pago: '💳', personal: '⭐' })[tipo] || '📌';
+}
+
+function iconForHoliday(holiday) {
+  const name = String((holiday && holiday.nombre) || '').toLowerCase();
+  if (/thanksgiving|gracias/.test(name)) return '🦃';
+  if (/muertos|difuntos/.test(name)) return '🕯️';
+  if (/navidad|nochebuena/.test(name)) return '🎄';
+  if (/año nuevo|fin de año/.test(name)) return '🎆';
+  if (/guadalupe/.test(name)) return '🌹';
+  if (/revolución|independencia/.test(name)) return '🎉';
+  const type = holiday && holiday.tipo;
+  return ({ mx: '🇲🇽', us: '🇺🇸', religioso: '⛪', cultural: '🎭' })[type] || '📅';
+}
+
+function importantItem(items, next) {
+  if (!items || !items.length) return null;
+  return items.slice().sort(function (a, b) {
+    const closedA = isClosed(a) ? 1 : 0;
+    const closedB = isClosed(b) ? 1 : 0;
+    if (closedA !== closedB) return closedA - closedB;
+    const nextA = next && a.id === next.id ? 0 : 1;
+    const nextB = next && b.id === next.id ? 0 : 1;
+    if (nextA !== nextB) return nextA - nextB;
+    const timeA = a.hora || '99:99';
+    const timeB = b.hora || '99:99';
+    if (timeA !== timeB) return timeA.localeCompare(timeB);
+    const order = { viaje: 1, pago: 2, entrega: 3, reunion: 4, personal: 5 };
+    return (order[a.tipo] || 9) - (order[b.tipo] || 9);
+  })[0];
+}
+
 
 function load() {
   try {
@@ -346,13 +411,21 @@ function renderMonth(rows, next) {
     const iso = isoOf(d);
     const inMonth = d.getMonth() === month;
     const items = inMonth ? rows.filter(function (it) { return it.fecha === iso; }).sort(function (a, b) { return (a.hora || '99:99').localeCompare(b.hora || '99:99'); }) : [];
+    const hols = inMonth ? FESTIVOS.filter(function (h) { return h.fecha === iso; }) : [];
+    const shownHolidays = hols.slice(0, items.length ? 1 : 2).map(function (h) {
+      return '<div class="day-holiday ' + esc(h.tipo || 'cultural') + '" title="' + esc(h.nombre + (h.nota ? ' \u00b7 ' + h.nota : '')) + '">' + esc(h.corto || h.nombre) + '</div>';
+    }).join('');
     const shown = items.slice(0, 2).map(function (it) {
       const cls = it.hecha ? 'done' : isNoRealizada(it) ? 'no' : (next && it.id === next.id ? 'next' : '');
       const tbd = !isClosed(it) && isTbd(it) ? ' ?' : '';
       return '<div class="week-event ' + cls + '" data-id="' + esc(it.id) + '" title="' + esc(it.titulo + (isNoRealizada(it) ? ' · No realizada' : '') + (it.lugar ? ' · ' + it.lugar : '')) + '"><div class="wt">' + esc(it.titulo) + tbd + '</div><div class="wh">' + esc(it.hora || 'sin hora') + '</div></div>';
     }).join('');
     const more = items.length > 2 ? '<div class="more">+' + (items.length - 2) + '</div>' : '';
-    return '<div class="day ' + (inMonth ? '' : 'other') + ' ' + (iso === today ? 'today' : '') + '"><div class="mnum">' + d.getDate() + '</div>' + shown + more + '</div>';
+    const priority = importantItem(items, next);
+    const mark = priority ? iconForType(priority.tipo) : (hols.length ? iconForHoliday(hols[0]) : '');
+    const markTitle = priority ? 'Más importante: ' + priority.titulo : (hols.length ? 'Día especial: ' + hols[0].nombre : '');
+    const markHtml = mark ? '<span class="day-mark' + (priority ? '' : ' holiday') + '" aria-hidden="true" title="' + esc(markTitle) + '">' + mark + '</span>' : '';
+    return '<div class="day ' + (inMonth ? '' : 'other') + ' ' + (iso === today ? 'today' : '') + '">' + markHtml + '<div class="mnum">' + d.getDate() + '</div>' + shownHolidays + shown + more + '</div>';
   }).join('');
 }
 
@@ -374,7 +447,7 @@ function render() {
   setView(viewMode);
 
   const rows = sorted().filter(x => showClosed || !isClosed(x));
-  renderMonth(rows, next);
+  renderMonth(sorted(), next);
   const box = document.getElementById('list');
   if (!rows.length) {
     box.innerHTML = '<div class="empty">Nada por aquí. Crea un compromiso con «+ Nuevo compromiso».</div>';
@@ -388,12 +461,13 @@ function render() {
     const done = it.hecha ? '<span class="tag ok">Hecho</span>' : '';
     const no = isNoRealizada(it) ? '<span class="tag no">No realizada</span>' : '';
     const primary = closed
-      ? '<button class="btn sm sec" onclick="reopenItem(\'' + it.id + '\')">Reabrir</button>'
-      : '<button class="btn sm" onclick="markDone(\'' + it.id + '\')">Hecho</button>';
+      ? '<button class="icon-btn reopen" type="button" title="Reabrir" aria-label="Reabrir" onclick="reopenItem(\'' + it.id + '\')">&#8635;</button>'
+      : '<button class="icon-btn ok" type="button" title="Marcar como hecha" aria-label="Marcar como hecha" onclick="markDone(\'' + it.id + '\')">&#10003;</button>';
     const alternate = isNoRealizada(it)
-      ? '<button class="btn sm" onclick="markDone(\'' + it.id + '\')">Marcar hecha</button>'
-      : '<button class="btn sm orange" onclick="markNoRealizada(\'' + it.id + '\')">No realizada</button>';
+      ? '<button class="icon-btn ok" type="button" title="Marcar como hecha" aria-label="Marcar como hecha" onclick="markDone(\'' + it.id + '\')">&#10003;</button>'
+      : '<button class="icon-btn no" type="button" title="Marcar como no realizada" aria-label="Marcar como no realizada" onclick="markNoRealizada(\'' + it.id + '\')">&#8709;</button>';
     return '<div class="item ' + cls + '">' +
+      '<div class="item-ico" aria-hidden="true" title="' + esc(labelTipo(it.tipo)) + '">' + iconForType(it.tipo) + '</div>' +
       '<div class="when"><b>' + esc(fmtDate(it.fecha)) + '</b>' + esc(it.hora || 'hora por confirmar') + '</div>' +
       '<div class="body">' +
         '<div class="title">' + esc(it.titulo) + tbd + done + no + '</div>' +
@@ -401,10 +475,10 @@ function render() {
         (it.notas ? '<div class="notes">' + esc(it.notas) + '</div>' : '') +
       '</div>' +
       '<div class="actions">' +
-        '<button class="btn sm sec" onclick="editItem(\'' + it.id + '\')">Editar</button>' +
+        '<button class="icon-btn edit" type="button" title="Editar" aria-label="Editar" onclick="editItem(\'' + it.id + '\')">&#9998;</button>' +
         primary +
         alternate +
-        '<button class="btn sm red" onclick="delItem(\'' + it.id + '\')">Borrar</button>' +
+        '<button class="icon-btn del" type="button" title="Borrar" aria-label="Borrar" onclick="delItem(\'' + it.id + '\')">&#128465;</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -724,6 +798,16 @@ async function syncNow(opts) {
   }
 }
 
+async function loadFestivos() {
+  try {
+    const res = await fetch('data/festivos.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Sin festivos');
+    const payload = await res.json();
+    FESTIVOS = Array.isArray(payload.events) ? payload.events : [];
+    render();
+  } catch (e) {}
+}
+
 window.addEventListener('storage', function (e) {
   if (e.key !== LS) return;
   const before = db;
@@ -738,6 +822,8 @@ window.addEventListener('storage', function (e) {
 render();
 initGcal();
 setInterval(function () { if (document.visibilityState === 'visible') syncNow({ silent: true }); }, 600000);
+loadFestivos();
 </script>
 </body>
 </html>
+

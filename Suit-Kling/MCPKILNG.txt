@@ -1,0 +1,1 @@
+Please help me setup a new custom MCP server via the following endpoint, and complete the authorization process, https://kling.ai/mcp 

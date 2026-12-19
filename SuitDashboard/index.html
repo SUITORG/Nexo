@@ -121,6 +121,8 @@ table.cli tbody tr:hover td{background:#141d38}
 .pgroup h4{font-size:.88rem;color:#cfe1ff;margin-bottom:8px}
 .pgroup .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.78rem}
 .pgroup .arrow{color:var(--dim)}
+
+.b-CREATED{background:#1d2438;color:#9fb0ce;font-family:ui-monospace,Consolas,monospace;letter-spacing:.2px}
 </style>
 </head>
 <body>
@@ -288,7 +290,7 @@ table.cli tbody tr:hover td{background:#141d38}
   <div id="detail"></div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261124"></script>
 <script src="skill_tipo.js"></script>
 <script>
 const D = window.SUIT || { projects: [], generatedAt: null, live: false };
@@ -344,6 +346,7 @@ function card(p){
       : '<span class="badge b-NOCTR">sin contrato</span>',
     (p.portConflict&&p.portConflict.length) ? `<span class="badge b-PORT">PUERTO ${p.portConflict.map(c=>c.port).join(',')}</span>` : '',
     (p.pendientes&&p.pendientes.length) ? `<span class="badge b-PEND" title="${esc(p.pendientes.map(x=>x.txt).join(' · '))}">${p.pendientes.length} pend</span>` : '',
+    p.created ? `<span class="badge b-CREATED" title="Creado: ${esc(p.createdAt||p.created)}">Creado ${esc(p.created)}</span>` : '',
     p.ultimoCommit ? `<span class="badge b-GIT" title="${esc(p.ultimoCommit.fecha + ' — ' + p.ultimoCommit.msg)}">hace ${haceD(p.ultimoCommit.fecha)}d</span>` : '<span class="badge b-NOCTR" style="opacity:.55">sin commit</span>',
     D.live && p.live ? `<span class="badge b-${p.live==='up'?'UP':'DOWN'}">${p.live==='up'?'▲ arriba':'▼ abajo'}</span>` : ''
   ].join('');

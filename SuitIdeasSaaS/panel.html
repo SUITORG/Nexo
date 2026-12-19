@@ -42,7 +42,13 @@
   /* log */
   #log { position:fixed; left:14px; bottom:96px; width:min(46vw,520px); max-height:38vh; overflow-y:auto;
     background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:.8rem .9rem; z-index:30; }
-  #log h2 { font-size:.72rem; letter-spacing:.8px; text-transform:uppercase; color:#38bdf8; margin-bottom:.5rem; }
+  #log h2 { font-size:.72rem; letter-spacing:.8px; text-transform:uppercase; color:#38bdf8; margin-bottom:.5rem;
+    cursor:pointer; user-select:none; }
+  #log h2::after { content:' ▲'; font-size:.6rem; opacity:.7; }
+  #log.collapsed { max-height:none; overflow:visible; width:auto; padding:.4rem .8rem; }
+  #log.collapsed h2 { margin-bottom:0; }
+  #log.collapsed h2::after { content:' ▶'; }
+  #log.collapsed #log-list, #log.collapsed #agent-box { display:none !important; }
   #agent-box { margin-top:.6rem; border-top:1px dashed #1c2438; padding-top:.5rem; display:none; }
   #agent-box h3 { font-size:.68rem; color:#4ade80; margin-bottom:.3rem; }
   #agent-log { font-family:monospace; font-size:.7rem; color:var(--dim); white-space:pre-wrap; max-height:120px; overflow-y:auto; }
@@ -238,6 +244,14 @@ const FASES = [
 
 const $ = id => document.getElementById(id);
 
+// Log desplegable: clic en el titulo colapsa/expande; recuerda estado
+const logEl = $('log');
+if (localStorage.getItem('log-colapsado') === '1') logEl.classList.add('collapsed');
+logEl.querySelector('h2').addEventListener('click', () => {
+  const c = logEl.classList.toggle('collapsed');
+  localStorage.setItem('log-colapsado', c ? '1' : '0');
+});
+
 function avancePct(fase, modo, lista) {
   const L = (lista && lista.length) ? lista : FASES;
   const aplicables = L.filter(p => p.id !== 'fin' && !(p.solo === 'verificadas' && modo === 'rapidas'));
@@ -410,7 +424,15 @@ async function loadRegistro() {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ tipo: b.getAttribute('data-orden'), proyecto: b.getAttribute('data-proy'), detalle: b.getAttribute('data-det') || 'solicitado desde panel' })
           });
-          toast(toastModo());
+          if (typeof modeToggle !== 'undefined' && modeToggle.checked) {
+            // Directo ON: ejecuta desde la tarjeta, sin ir al chat
+            const r = await fetch('ejecutar', { method: 'POST' });
+            const d = await r.json();
+            if (d.ok) {
+              toast('✓ Orden lista y agente lanzado (pid ' + d.pid + ')');
+              agenteActivo = true; $('agent-box').style.display = 'block'; logEl.classList.remove('collapsed');
+            } else toast('✗ ' + (d.error || 'no se pudo lanzar'));
+          } else toast(toastModo());
         } catch (_) { toast('✗ sin conexión'); }
       });
     });
@@ -512,8 +534,10 @@ async function loadAgente() {
     const d = await r.json();
     const box = $('agent-box');
     if (d.activo) {
+      const arranque = !agenteActivo;
       box.style.display = 'block';
       agenteActivo = true;
+      if (arranque) logEl.classList.remove('collapsed');
       $('agent-log').textContent = d.log || 'esperando salida…';
       $('agent-log').scrollTop = $('agent-log').scrollHeight;
       $('ejecutar-btn').style.display = 'none';
@@ -646,5 +670,6 @@ setInterval(loadGit, 60000);
 setInterval(loadAgente, 3000);
 setInterval(refreshEjecutar, 10000);
 </script>
+<div style="margin-top:20px;padding:8px 12px;border-top:1px solid #334155;font-size:11px;color:#94a3b8;text-align:center">SuitIdeasSaaS · panel de ideas (SuitOrg)</div>
 </body>
 </html>

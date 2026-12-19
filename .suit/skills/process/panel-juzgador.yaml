@@ -29,6 +29,7 @@ skill:
     - "project proposal (nombre, descripción, alcance, stack propuesto)"
 
   outputs:
+    - "proposal.md (input persistida en <Alcance>/)"
     - "evaluación por dimensión (4 reportes)"
     - "veredicto final del juez"
     - "recomendaciones y condiciones"

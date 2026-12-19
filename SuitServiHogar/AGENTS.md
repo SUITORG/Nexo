@@ -8,7 +8,7 @@ React 19 + Vite + TypeScript + Tailwind v4 | Supabase | Google OAuth | Stripe Co
 
 ## Quick Start
 ```bash
-start.bat                    # Vite (3000) + Stripe server (3010)
+start.bat                    # Vite (3000) + Stripe server (3023)
 npm run dev && npx tsx server.js
 ```
 
@@ -19,7 +19,7 @@ src/services/    → authService, categoryService, technicianService, bookingSer
 src/hooks/       → useStripePayment (createPaymentIntent + confirmPayment)
 src/components/  → screens/ (14) + modals/ (5) + Header, BottomNav, StripeCardInput
 src/App.tsx      → Auth, routing, payment handler, modals
-server.js        → Express: Connect onboarding + PaymentIntent + webhook (port 3010)
+server.js        → Express: Connect onboarding + PaymentIntent + webhook (port 3023)
 schema.sql       → sh_service_categories, sh_technicians, sh_orders
 ```
 

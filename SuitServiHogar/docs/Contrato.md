@@ -29,11 +29,11 @@ Mercado bilateral hiper-local en Reynosa, Tamaulipas. Motor: formalización de s
 | Capa | Tecnología |
 |---|---|
 | Frontend | React 19 + Vite + TypeScript + Tailwind v4 |
-| Backend | Supabase (PostgreSQL 15+) + Express.js (port 3010) |
+| Backend | Supabase (PostgreSQL 15+) + Express.js (port 3023) |
 | Auth | Google OAuth via Supabase |
 | Pagos | Stripe Connect (15% platform / 85% tech) |
 | DB | `egyxgnlnzanxpqyuvmsg.supabase.co`, prefix `sh_` |
-| Dev server | Vite (3000) + Express (3010) |
+| Dev server | Vite (3000) + Express (3023) |
 
 ### 2.4 Excepción Arquitectónica (ADR-029)
 
@@ -439,7 +439,7 @@ Fase 12 (Re-cotización / Ajuste in-situ — Change Order 2026-10-08)
 | — | Smoke: login dev admin → Admin Panel (4 tabs), listados sin admins, offline/online banner, toast, vitest 14/14, build OK | — |
 | — | SQL de migración aplicado por el usuario (sh_config 7 keys + sh_price_negotiations + policies) — verificado en vivo | `migrations/APLICAR_EN_SUPABASE.sql` |
 | — | Flag `show_tax_info` probado ON→copy visible / OFF→oculto (round-trip verificado) | `useTaxInfo.ts` |
-| — | Proceso leftover `server-minimal.js` (PID 21040) terminado — 3010 liberado para `server.js` | — |
+| — | Proceso leftover `server-minimal.js` (PID 21040) terminado — 3023 liberado para `server.js` | — |
 | — | Fix: ProPortalScreen effect sin try/catch → "Uncaught (in promise)" ×2 en consola | `ProPortalScreen.tsx` |
 | — | Fix: stats del dashboard contaban admins como técnicos (6→4 reales) y ensuciaban avgRating | `AdminScreen.tsx` |
 | — | Fix: `handleConfigUpdate` reportaba éxito cuando RLS bloqueaba la escritura (0 filas) | `AdminScreen.tsx` |

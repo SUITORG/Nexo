@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuitDiagNegocio — Diagnóstico operativo para tu empresa</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">SuitDiagNegocio</a>
+  <nav class="topnav">
+    <a href="#/">Inicio</a>
+    <a href="#/entrar" data-nav="entrar">Entrar</a>
+    <a href="#/panel" data-nav="panel" hidden>Mi empresa</a>
+    <a href="#/leads" data-nav="leads" hidden>Solicitudes</a>
+    <button type="button" data-logout hidden>Salir</button>
+    <a class="back-menu" href="http://127.0.0.1:8137/Varios/index.html" target="_top" title="Volver a Varios">&larr; Volver</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer">
+  <span>Diagnóstico operativo, no implementación. Tus datos de negocio no se publican.</span>
+</footer>
+
+<script src="/vendor/supabase/supabase.js"></script>
+<script src="/config.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

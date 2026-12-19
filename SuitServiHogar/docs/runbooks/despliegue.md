@@ -6,7 +6,7 @@
 
 | Entorno | Qué | Dónde | Estado |
 |---|---|---|---|
-| **Laptop (dev)** | Vite 3000 + API 3010 + Supabase remoto | esta máquina | `ACTUAL` |
+| **Laptop (dev)** | Vite 3000 + API 3023 + Supabase remoto | esta máquina | `ACTUAL` |
 | CI | lint + tsc + vitest + Playwright | GitHub Actions | `ACTIVO` |
 | Producción frontend | `dist/` → GitHub Pages | push a `main` | `ACTIVO` (CI) |
 | Producción backend | `server.js` | **[PENDIENTE] sin host** | no existe aún |
@@ -16,17 +16,17 @@
 ```bash
 cp .env.example .env      # una vez: Supabase, Stripe, OpenRouter
 npm install
-npx tsx server.js         # → http://localhost:3010
+npx tsx server.js         # → http://localhost:3023
 ```
 
 **Healthcheck** (endpoint público, sin auth):
 
 ```bash
-curl http://localhost:3010/api/config/category/platform
+curl http://localhost:3023/api/config/category/platform
 # esperado: {"success":true,"configs":[...]}
 ```
 
-Variables mínimas (`server.js`): `STRIPE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (o `VITE_SUPABASE_URL`), `OPENROUTER_API_KEY` (opcional — sin ella `/api/ai/analyze` devuelve 503), `STRIPE_PORT` (default 3010).
+Variables mínimas (`server.js`): `STRIPE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (o `VITE_SUPABASE_URL`), `OPENROUTER_API_KEY` (opcional — sin ella `/api/ai/analyze` devuelve 503), `STRIPE_PORT` (default 3023).
 
 ⚠️ `dotenv.config({ override: true })` — una variable stale del entorno Windows puede ganar sobre `.env` (ver `server.js:5`).
 
@@ -35,8 +35,8 @@ Variables mínimas (`server.js`): `STRIPE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KE
 En laptop, Stripe no alcanza `localhost`. Opciones:
 
 ```bash
-# túnel (ejemplo con cloudflared/ngrok) → exponer 3010
-ngrok http 3010
+# túnel (ejemplo con cloudflared/ngrok) → exponer 3023
+ngrok http 3023
 # en Stripe → Developers → Webhooks → endpoint:
 #   https://<tunel>/api/webhook   (eventos: payment_intent.*)
 ```
@@ -44,7 +44,7 @@ ngrok http 3010
 Con Stripe CLI (solo eventos de test, sin túnel):
 
 ```bash
-stripe listen --forward-to localhost:3010/api/webhook
+stripe listen --forward-to localhost:3023/api/webhook
 ```
 
 Luego: Stripe Dashboard → Webhooks → añadir el endpoint público con los mismos eventos.

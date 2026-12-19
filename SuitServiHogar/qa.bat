@@ -11,8 +11,8 @@ echo  ========================================
 echo.
 
 set FRONTPORT=3000
-set BACKPORT=3010
-set ALL_PORTS=3000 3010
+set BACKPORT=3023
+set ALL_PORTS=3000 3023
 set RETRIES=0
 set MAX_RETRIES=60
 
@@ -41,14 +41,14 @@ echo.
 set LEVANTADO=%date% %time%
 
 echo  [1/4] Levantando backend en ventana propia (chica)...
-start "ServiHogar Backend 3010" cmd /k "mode con: cols=100 lines=25 && title ServiHogar Backend 3010 && echo ************************************* && echo   LEVANTADO: %LEVANTADO% && echo ************************************* && npx tsx server.js"
+start "ServiHogar Backend 3023" cmd /k "mode con: cols=100 lines=25 && title ServiHogar Backend 3023 && echo ************************************* && echo   LEVANTADO: %LEVANTADO% && echo ************************************* && npx tsx server.js"
 
 echo  [2/4] Esperando backend en puerto %BACKPORT%...
 set RETRIES=0
 :waitback
 set /a RETRIES+=1
 if %RETRIES% gtr %MAX_RETRIES% (
-    echo  [!] El backend no respondio a tiempo. Revisa la ventana "ServiHogar Backend 3010".
+    echo  [!] El backend no respondio a tiempo. Revisa la ventana "ServiHogar Backend 3023".
     pause
     exit /b 1
 )
@@ -100,7 +100,7 @@ echo   Ventanas abiertas (rol via URL param):
 echo     1) Cliente     devAutoLogin=client
 echo     2) Tecnico     devAutoLogin=technician
 echo     3) Admin       devAutoLogin=admin
-echo   Backend:  ventana "ServiHogar Backend 3010" (chica)
+echo   Backend:  ventana "ServiHogar Backend 3023" (chica)
 echo   Frontend: ventana "ServiHogar Frontend 3000" (chica)
 echo   *************************************
 echo     LEVANTADO: %LEVANTADO%

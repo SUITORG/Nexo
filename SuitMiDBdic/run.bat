@@ -8,7 +8,7 @@ echo   MiBDdic - Diccionario Ingles - Espanol por temas
 echo ===================================================
 echo.
 
-echo [1/3] Verificando procesos existentes en puerto 3013...
+echo [1/4] Verificando procesos existentes en puerto 3013...
 for /f "tokens=5" %%a in ('netstat -aon ^| findstr :3013 ^| findstr LISTENING') do (
     echo     Matando proceso %%a...
     taskkill /F /PID %%a >nul 2>&1
@@ -16,8 +16,17 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr :3013 ^| findstr LISTENING') 
 echo     Puerto libre
 
 echo.
-echo [2/3] Iniciando servidor...
+
+echo [2/4] Verificando SuitAI en puerto 3010...
+netstat -aon | findstr :3010 | findstr LISTENING >nul
+if not errorlevel 1 goto ai_ok
+start "SuitAI-server" /min cmd /c "cd /d %~dp0.. && set PORT=3010 && node SuitAI\index.js >> SuitAI\server.log 2>&1"
+:ai_ok
+echo     SuitAI listo
+
+echo [3/4] Iniciando servidor...
 cd /d "%~dp0"
+set PORT=3013
 if not exist node_modules if not exist "..\node_modules\express" (
     echo     Instalando dependencias...
     call npm install --silent

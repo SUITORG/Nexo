@@ -124,13 +124,13 @@ neo4j-community-5.26.0/
 /MANUAL_*.md
 
 
-# SuitMarket — keys locales (no commitear: el repo es publico via GH Pages)
+# SuitMarket ï¿½ keys locales (no commitear: el repo es publico via GH Pages)
 SuitMarket/config.json
 
 # SuitCampanas - kits generados por Seccion E (PNGs/zip de campanas)
 SuitCampanas/descargas/
 
-# SuitMisCtas — respaldos con datos financieros personales (no publicar)
+# SuitMisCtas ï¿½ respaldos con datos financieros personales (no publicar)
 SuitMisCtas/respaldos/
 
 # SuitProspectos - reportes generados (datos de prospectos: tel/direcciones; el repo se publica entero en GH Pages)
@@ -155,3 +155,19 @@ SuitMisCtas/gastos.json
 SuitMarket/api/senales.json
 # SuitMarket - URL viva del tunel cloudflared (efimera)
 SuitMarket/api/tunel_url.txt
+
+# Snapshot backup exclusions (2026-12-19): local backups, secrets and huge media
+*.bak
+*.bak-*
+.bak*
+screenshots-debug/
+sim-*.png
+respaldos/SuitCampanas_*/
+respaldos/lapvtfu-*/
+respaldos/captura-*.png
+SuitMiDBdic/captura-*.png
+SuitCVLO-open/2609coppel/
+SUPABASE_DATOS.txt
+Suit-Kling/APIKEYKLING.txt
+xSuitWhatsappGp/config.json*
+qwen-imagen-studio/

@@ -1,0 +1,84 @@
+{
+  "title": "La palabra en disputa",
+  "subtitle": "C?mo se formaron los textos sagrados y c?mo los interpretan las tradiciones",
+  "cover": "content/La_Palabra_En_Disputa/La_Palabra_En_Disputa.png",
+  "books": [
+    {
+      "id": "vol1",
+      "volume": "Volumen I",
+      "title": "La palabra en disputa",
+      "subtitle": "La pregunta por la autoridad",
+      "cover": "content/La_Palabra_En_Disputa/La_Palabra_En_Disputa.png",
+      "files": [
+        "La_Palabra_En_Disputa/Volumen_I/Portada, prefacio y contraportada - Parte I.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 01 - La pregunta por la autoridad.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 02 - La formación de la Torá, la Biblia hebrea y el Nuevo Testamento.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 03 - Los cánones.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 04 - Apócrifos, deuterocanónicos y textos excluidos.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 05 - Manuscritos del mar Muerto, Septuaginta y los principales testimonios textuales.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 06 - Dios, la ley, la obediencia y la autoridad religiosa.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 07 - Mujeres, matrimonio, edad, consentimiento y estructura patriarcal.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 08 - Poligamia, concubinato, divorcio y matrimonio entre grupos sociales.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 09 - Esclavitud, servidumbre, guerra y violencia religiosa.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 10 - Sexualidad, familia, reproducción y normas morales.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 11 - Contradicciones aparentes y tensiones reales entre pasajes.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 12 - Diferencias entre las enseñanzas atribuidas a Jesús y las instrucciones de otros autores del Nuevo Testamento.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 13 - Cómo se formaron las doctrinas y las instituciones religiosas.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 14 - Traducciones bíblicas.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 15 - Cómo interpretan hoy las religiones los pasajes controvertidos.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 16 - Qué dicen los historiadores y qué permanece sin resolver.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 17 - Cómo distinguir fe, tradición, evidencia y afirmaciones históricas.md",
+        "La_Palabra_En_Disputa/Volumen_I/Capítulo 18 - Qué sucede cuando una norma antigua entra en conflicto con los derechos y valores contemporáneos.md",
+        "La_Palabra_En_Disputa/Volumen_I/Apéndice A - Criterios de método - Capítulos 1-18.md",
+        "La_Palabra_En_Disputa/Volumen_I/Plan de verificación bibliográfica - Capítulos 1-18.md"
+      ]
+    },
+    {
+      "id": "vol2",
+      "volume": "Volumen II",
+      "title": "La palabra en disputa",
+      "subtitle": "Del texto a la doctrina",
+      "cover": "content/La_Palabra_En_Disputa/La_Palabra_En_Disputa.png",
+      "files": [
+        "La_Palabra_En_Disputa/Volumen_II/Portada, prefacio y contraportada - Parte II.md",
+        "La_Palabra_En_Disputa/Volumen_II/Capítulo 19 - Del texto a la doctrina.md",
+        "La_Palabra_En_Disputa/Volumen_II/Capítulo 20 - Contradicciones, tensiones y diferencias entre los textos sagrados.md",
+        "La_Palabra_En_Disputa/Volumen_II/Capítulo 21 - Las justificaciones religiosas frente a los criterios contemporáneos.md",
+        "La_Palabra_En_Disputa/Volumen_II/Capítulo 22 - Cómo leer la Biblia hoy.md",
+        "La_Palabra_En_Disputa/Volumen_II/Apéndice B - Criterios de método - Capítulos 19-22.md",
+        "La_Palabra_En_Disputa/Volumen_II/Plan de verificación bibliográfica - Capítulos 19-22.md"
+      ]
+    },
+    {
+      "id": "vol3",
+      "volume": "Volumen III",
+      "title": "La palabra en disputa",
+      "subtitle": "Cómo reconocer una contradicción real",
+      "cover": "content/La_Palabra_En_Disputa/La_Palabra_En_Disputa.png",
+      "files": [
+        "La_Palabra_En_Disputa/Volumen_III/Portada y contraportada.md",
+        "La_Palabra_En_Disputa/Volumen_III/00 - Índice.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 01 - Cómo reconocer una contradicción real.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 02 - Dos relatos de un origen.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 03 - Cuando los mismos acontecimientos se cuentan de manera diferente.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 04 - Dios, justicia, misericordia y violencia.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 06 - Cuando las tradiciones transmiten versiones distintas.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 07 - Creación, género y jerarquía.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 08 - Matrimonio, edad, consentimiento y poder.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 09 - Sexualidad, fidelidad, divorcio y control.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 10 - Propiedad, herencia y autonomía.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 11 - Mujeres que hablaron, dirigieron y desafiaron las normas.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 12 - De la norma antigua a la interpretación moderna.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 13 - Familia, parentesco y vida cotidiana.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 14 - Esclavitud, deuda y desigualdad.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 15 - Guerra, castigo, justicia y perdón.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 17 - Convivencia, conflictos y diferencias culturales.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 19 - La Biblia etíope y la historia de los cánones.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 20 - Enoc, Jubileos y otras tradiciones.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 21 - Lo que la historia puede demostrar y lo que pertenece a la fe.md",
+        "La_Palabra_En_Disputa/Volumen_III/Capítulo 22 - Leer las escrituras sin renunciar al pensamiento crítico.md",
+        "La_Palabra_En_Disputa/Volumen_III/Apéndice - Criterios de método y verificación.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Amanecer y camino hacia la cima</title>
+  <desc id="desc">Un camino iluminado sube entre montañas hacia un amanecer cálido, símbolo de claridad, enfoque y crecimiento personal.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070d1b"/>
+      <stop offset="0.55" stop-color="#172554"/>
+      <stop offset="1" stop-color="#3b2a5a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7d6" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridgeBack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset="0.55" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.6" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#0a0f1e"/>
+    </linearGradient>
+    <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#050810"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.05"/>
+      <stop offset="0.6" stop-color="#fbbf24" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff7d6" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="person" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" fill="url(#sky)"/>
+  <circle cx="600" cy="228" r="240" fill="url(#sun)"/>
+  <circle cx="600" cy="228" r="42" fill="#fde68a" opacity="0.95"/>
+
+  <g opacity="0.55" fill="#e0e7ff">
+    <circle cx="92" cy="58" r="1.4"/><circle cx="188" cy="96" r="1.1"/><circle cx="320" cy="42" r="1.5"/>
+    <circle cx="472" cy="76" r="1.2"/><circle cx="790" cy="48" r="1.4"/><circle cx="934" cy="84" r="1.2"/>
+    <circle cx="1088" cy="54" r="1.6"/><circle cx="1136" cy="126" r="1"/><circle cx="256" cy="144" r="0.9"/>
+    <circle cx="842" cy="132" r="0.9"/><circle cx="1026" cy="158" r="1"/><circle cx="138" cy="176" r="0.8"/>
+  </g>
+
+  <g opacity="0.22" stroke="#fbbf24" stroke-width="1.2">
+    <path d="M600 228 480 0"/><path d="M600 228 540 0"/><path d="M600 228 660 0"/>
+    <path d="M600 228 720 0"/><path d="M600 228 408 30"/><path d="M600 228 792 30"/>
+  </g>
+
+  <path d="M0 255 148 186 252 224 372 148 505 218 640 164 760 210 902 138 1048 212 1200 168v192H0Z" fill="url(#ridgeBack)" opacity="0.86"/>
+  <path d="M0 292 112 236 236 272 366 208 482 262 600 214 736 266 872 204 1002 262 1128 224 1200 246v114H0Z" fill="url(#ridgeMid)"/>
+  <path d="M0 336 160 292 292 316 444 274 580 304 704 282 846 314 992 280 1120 304 1200 288v72H0Z" fill="url(#ridgeFront)"/>
+
+  <path d="M600 340C570 312 548 292 566 270c16-20 46-22 52-48 6-24-14-36 4-58 10-12 26-12 38-26" fill="none" stroke="url(#path)" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+  <path d="M600 340C570 312 548 292 566 270c16-20 46-22 52-48 6-24-14-36 4-58 10-12 26-12 38-26" fill="none" stroke="#fff7d6" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.8"/>
+
+  <g transform="translate(662 124)">
+    <circle cx="0" cy="-38" r="10" fill="url(#person)"/>
+    <path d="M-13 -24c8-5 18-5 26 0l4 26h-10l-2-14-3 14h-10l1-14-4 14h-10Z" fill="url(#person)"/>
+    <path d="M-13 -24-31 -8l7 6 14-12M13 -24 30 -12l-5 7-15-10" fill="url(#person)"/>
+    <path d="M-5 2-5 34h8V16l4-8 8 26h8L10 2Z" fill="url(#person)"/>
+  </g>
+
+  <g opacity="0.35" fill="#fde68a">
+    <circle cx="580" cy="156" r="2"/><circle cx="616" cy="122" r="1.5"/><circle cx="644" cy="180" r="1.8"/>
+    <circle cx="540" cy="200" r="1.4"/><circle cx="704" cy="204" r="1.5"/><circle cx="758" cy="164" r="1.2"/>
+    <circle cx="426" cy="236" r="1.3"/><circle cx="842" cy="238" r="1.1"/>
+  </g>
+</svg>

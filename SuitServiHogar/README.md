@@ -5,7 +5,7 @@ Marketplace de servicios para el hogar en **Reynosa, Tamaulipas**: conecta famil
 | Capa | Stack |
 |---|---|
 | Frontend | React 19 · Vite · TypeScript · Tailwind v4 (puerto 3000) |
-| Backend | Express (`server.js`, puerto 3010): Stripe Connect, PaymentIntent, webhook, CFDI, IA de descripción (OpenRouter) |
+| Backend | Express (`server.js`, puerto 3023): Stripe Connect, PaymentIntent, webhook, CFDI, IA de descripción (OpenRouter) |
 | Datos | Supabase (`egyxgnlnzanxpqyuvmsg`) con RLS, prefijo `sh_` |
 | Pagos | Stripe Connect — split configurable (default 15% plataforma) desde `sh_config` |
 
@@ -15,7 +15,7 @@ Marketplace de servicios para el hogar en **Reynosa, Tamaulipas**: conecta famil
 npm install
 cp .env.example .env      # completa Supabase + Stripe
 npm run dev               # Vite en 3000
-npx tsx server.js         # API en 3010
+npx tsx server.js         # API en 3023
 ```
 
 **Test card:** `4242 4242 4242 4242` · fecha futura · CVC 123 · ZIP 88720

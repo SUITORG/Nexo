@@ -1,0 +1,49 @@
+# GuiaTotal/registro/suitfotosclass.yaml
+proyecto: "SuitFotosClass"
+ruta: "../SuitFotosClass/"
+etapa: "construccion"
+creado: "2026-12-07"
+actualizado: "2026-12-07"
+
+validacion:
+  problema: "Clasificar fotos y videos de fotosO por bloques sin borrar, renombrar ni sobrescribir, con progreso visible y confirmación humana."
+  hipotesis: "Una consola local con bloques de 10/100/500, miniaturas y movimiento confirmado reduce errores y permite revisar el lote antes de tocar archivos."
+  metrica_exito: "Un lote se carga con barra de avance, se selecciona, se confirma el destino y se reportan movidos, duplicados y fallos sin perder archivos."
+  evidencia: "MVP local en :3030; inventario, miniaturas, progreso, vista previa y movimiento controlado probados."
+  decision: "continuar"
+  motivo: "Núcleo funcional; falta integración visible en SuitMaster y prueba de duplicados reales."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "Validar duplicados con un archivo controlado y confirmar la tarjeta de Varios."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: "sistema de archivos + localStorage de sesión"
+  brief_en_logo_url: false
+
+producto:
+  formato: "herramienta-interna"
+  monetizacion: null
+  ruta_cobro: null
+  gate_cobro: "NO APLICA"
+
+taxonomia:
+  industria: "POR CONFIRMAR"
+  nicho: "organización de archivos multimedia"
+  especializacion: "clasificación por bloques con reglas fotoclass"
+
+documentos:
+  analista_proy: false
+  taxonomia: false
+  contrato: true
+  identidad: false
+  manuales: false
+  manual_tecnico: false
+  prompt_origen: false
+  checklist_lanzamiento: false
+  arquitectura_docs: true
+
+proximo_paso: "Confirmar la tarjeta de Varios y hacer prueba de duplicados con archivo temporal; después documentar operación."

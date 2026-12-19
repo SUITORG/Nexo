@@ -113,20 +113,27 @@ th{color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.5p
   </div>
 
   <div class="card">
-    <h2><span>📅</span> Calendario</h2>
+    <h2><span>📅</span> Calendario y recurrencia</h2>
     <div class="form-row">
       <div class="grow">
-        <label>Días (ej: lunes 18:00, jueves 09:00)</label>
+        <label>Días de la semana (se repite cada semana, ej: lunes 18:00, jueves 09:00)</label>
         <input id="f-dias" placeholder="lunes 18:00, jueves 09:00">
       </div>
     </div>
     <div class="form-row">
       <div class="grow">
-        <label>Fechas exactas (ej: 2026-12-24 09:00)</label>
+        <label>Recurrente (cada X horas/minutos, ej: cada 4h desde 08:00, cada 30m)</label>
+        <input id="f-intervalos" placeholder="cada 4h desde 08:00">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="grow">
+        <label>Fechas exactas (una sola vez, ej: 2026-12-24 09:00)</label>
         <input id="f-fechas" placeholder="2026-12-24 09:00">
       </div>
     </div>
     <button class="btn btn-ghost" onclick="guardarCalendario()" style="width:100%">📅 Guardar calendario</button>
+    <p class="dim" style="font-size:.75rem;margin-top:.6rem">Las publicaciones se disparan dentro del minuto indicado, según la hora de tu PC.</p>
   </div>
 
   <div class="card">
@@ -209,6 +216,7 @@ function render() {
     setIfNotFocused('f-carpeta', e.config.carpeta || './media');
     setIfNotFocused('f-caption', e.config.caption || '');
     setIfNotFocused('f-dias', (e.config.calendario?.dias || []).join(', '));
+    setIfNotFocused('f-intervalos', (e.config.calendario?.intervalos || []).join(', '));
     setIfNotFocused('f-fechas', (e.config.calendario?.fechas || []).join(', '));
     $('f-historias').checked = e.config.historias !== false;
     $('f-auto').checked = !!e.config.automatico;
@@ -244,11 +252,12 @@ async function guardarConfig() {
 
 async function guardarCalendario() {
   const dias = $('f-dias').value.split(',').map(s => s.trim()).filter(Boolean);
+  const intervalos = $('f-intervalos').value.split(',').map(s => s.trim()).filter(Boolean);
   const fechas = $('f-fechas').value.split(',').map(s => s.trim()).filter(Boolean);
   try {
     await fetch('/api/config', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ calendario: { dias, fechas } })
+      body: JSON.stringify({ calendario: { dias, intervalos, fechas } })
     });
     toast('✓ Calendario guardado');
   } catch (_) { toast('✗ Error al guardar calendario', true); }

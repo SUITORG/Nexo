@@ -32,7 +32,7 @@ export default defineConfig({
     {
       // Backend para /api/dev/* (qa-login) — flujo-dev lo necesita
       command: 'npx tsx server.js',
-      url: 'http://localhost:3010/api/dev/status',
+      url: 'http://localhost:3023/api/dev/status',
       reuseExistingServer: !process.env.CI,
       timeout: 60000,
     },

@@ -1,6 +1,6 @@
 {
-  "revisado": "2026-11-12",
-  "proximaRevision": "2026-12-12",
+  "revisado": "2026-11-17",
+  "proximaRevision": "2026-12-17",
   "moneda": "USD",
   "nota": "Solo el plan más barato útil de cada servicio. Precios mensuales sin impuestos; pueden variar por país, promoción o tipo de cambio.",
   "categorias": [
@@ -112,6 +112,36 @@
           "ratingAlcance": "Trustpilot: 43 reseñas de Z.ai/GLM; no aíslan el plan Coding Lite.",
           "valor": "Alto",
           "valorNota": "Lite cuesta $18 y da 10.000 créditos semanales de GLM-5.3 para agentes de código; excelente precio, aunque sufre límites en horas pico."
+        },
+        {
+          "nombre": "Manus AI",
+          "plan": "Pro Entry",
+          "precio": "$20/mes",
+          "gratis": "Sí: 300 créditos/día (tope 1,500/mes)",
+          "detalle": "Agente de IA autónomo: navega, investiga, usa herramientas y entrega tareas multi-paso. Pro Entry incluye 4,000 créditos/mes; Pro Mid cuesta $40/mes (8,000 créditos) y hay planes mayores hasta $200/mes.",
+          "fuente": "https://manus.im/pricing",
+          "rating": 4.3,
+          "ratingCantidad": 55,
+          "ratingFuente": "https://www.g2.com/products/manus/reviews",
+          "ratingFuenteNombre": "G2",
+          "ratingAlcance": "G2: 55+ reseñas de Manus (4.3/5) al 15 dic 2026; valoración del producto, no del plan Pro Entry. Trustpilot ~1.2/5 (210+ reseñas), en su mayoría quejas de facturación/créditos.",
+          "valor": "Medio",
+          "valorNota": "Muy capaz en tareas largas (investigación, informes, hojas, prototipos), pero los créditos se consumen rápido: una tarea compleja puede gastar cientos. Rinde si delegas trabajo que te ahorra horas; para chat diario o tareas cortas, $20/mes puede salir caro."
+        },
+        {
+          "nombre": "Perplexity",
+          "plan": "Pro",
+          "precio": "$20/mes",
+          "gratis": "Sí: Free limitado",
+          "detalle": "Buscador con IA y citas, deep research y acceso a modelos de frontera. Pro cuesta $17/mes con pago anual; Max cuesta $167/mes anual. También listado en Herramientas.",
+          "fuente": "https://www.perplexity.ai/pro",
+          "rating": 4.4,
+          "ratingCantidad": 383,
+          "ratingFuente": "https://www.g2.com/sellers/perplexity-ai",
+          "ratingFuenteNombre": "G2",
+          "ratingAlcance": "G2: 383 reseñas de Perplexity; en Trustpilot domina el 1★ por facturación, no por calidad de respuestas.",
+          "valor": "Alto",
+          "valorNota": "$20 por búsquedas Pro ilimitadas, los mejores modelos (GPT, Claude, Gemini) y Computer; muy rentable para investigación. También está en Herramientas."
         }
       ]
     },
@@ -508,6 +538,257 @@
           "ratingAlcance": "Trustpilot: 72 reseñas, perfil no reclamado y 86% de 1★; muestra pequeña y poco representativa.",
           "valor": "Medio",
           "valorNota": "$30 por 10,000 créditos y todos los modelos; Ray3 consume rápido y Pro ($90) cuadruplica el uso, así que Plus queda justo."
+        }
+      ]
+    },
+    {
+      "id": "hosting",
+      "titulo": "Hosting y VPS",
+      "nota": "Planes de entrada para proyectos personales y apps pequeñas. Precios mensuales sin impuestos; algunos son promo o varían por región, contrato e IPv4.",
+      "items": [
+        {
+          "nombre": "Hetzner Cloud",
+          "plan": "CX23 · 2 vCPU / 4 GB / 40 GB",
+          "precio": "desde €5.49/mes",
+          "gratis": "No",
+          "detalle": "VPS europeo con buen rendimiento por euro. IPv4 se cobra aparte (~€0.50/mes) y el precio cambia por ubicación; revisa backups y tráfico.",
+          "fuente": "https://www.hetzner.com/cloud/",
+          "ratingNota": "Sin puntaje homogéneo verificado para este plan; comparar latencia, soporte y costo de IPv4.",
+          "valor": "Excelente",
+          "valorNota": "Mucha CPU/RAM por euro y red sólida para staging, APIs o paneles. No es la opción más simple si necesitas soporte administrado."
+        },
+        {
+          "nombre": "Contabo",
+          "plan": "Cloud VPS 10 · 3 vCPU / 8 GB / 75 GB NVMe",
+          "precio": "desde ~$4.95/mes",
+          "gratis": "No",
+          "detalle": "Muchos recursos por dólar, pero el precio depende del plazo y la región. La CPU es compartida y el soporte/IO pueden variar; ideal para cargas tolerantes.",
+          "fuente": "https://contabo.com/en/vps/",
+          "rating": 4,
+          "ratingCantidad": 8469,
+          "ratingFuente": "https://www.trustpilot.com/review/contabo.com",
+          "ratingFuenteNombre": "Trustpilot",
+          "ratingAlcance": "Trustpilot: 8,469 reseñas de Contabo; valoración de la empresa, no del plan VPS 10.",
+          "valor": "Excelente",
+          "valorNota": "La mejor relación RAM/vCPU por dólar del grupo, con la advertencia de que rendimiento y soporte no son premium."
+        },
+        {
+          "nombre": "DigitalOcean",
+          "plan": "Basic Droplet · 1 vCPU / 1 GB / 25 GB",
+          "precio": "$6/mes",
+          "gratis": "No",
+          "detalle": "Panel y documentación muy buenos para empezar. El plan de $6 es justo para una app pequeña; backups y tráfico extra se cobran aparte.",
+          "fuente": "https://www.digitalocean.com/pricing/droplets",
+          "rating": 4,
+          "ratingCantidad": 2647,
+          "ratingFuente": "https://www.trustpilot.com/review/digitalocean.com",
+          "ratingFuenteNombre": "Trustpilot",
+          "ratingAlcance": "Trustpilot: 2,647 reseñas de DigitalOcean; valoración de la empresa, no del Droplet.",
+          "valor": "Alto",
+          "valorNota": "Precio medio, pero ahorra tiempo por su ecosistema, tutoriales y herramientas. Mejor para quien prioriza facilidad sobre RAM barata."
+        },
+        {
+          "nombre": "Vultr",
+          "plan": "Cloud Compute · 1 vCPU / 1 GB / 25 GB",
+          "precio": "$5/mes",
+          "gratis": "No",
+          "detalle": "Muchas regiones y despliegue rápido. El plan de $5 incluye IPv4; hay una opción más barata solo IPv6. El tráfico y el soporte varían por ubicación.",
+          "fuente": "https://www.vultr.com/pricing/",
+          "rating": 4.3,
+          "ratingFuente": "https://www.g2.com/products/vultr/reviews",
+          "ratingFuenteNombre": "G2",
+          "ratingAlcance": "G2: 4.3/5; la ficha consultada no mostró el número de reseñas. No evalúa específicamente el plan de $5.",
+          "valor": "Alto",
+          "valorNota": "Buena variedad de regiones y precio competitivo; útil si necesitas latencia cerca de un país específico. Compara el costo de snapshots y tráfico."
+        },
+        {
+          "nombre": "Akamai / Linode",
+          "plan": "Nanode 1 GB · 1 vCPU / 1 GB / 25 GB",
+          "precio": "$5/mes",
+          "gratis": "No",
+          "detalle": "Precio estable y buena documentación; red global de Akamai. Plan pequeño para servicios ligeros; revisa backups y transferencia incluida.",
+          "fuente": "https://www.linode.com/pricing/",
+          "ratingNota": "Sin puntaje homogéneo verificado para el plan; revisar latencia y soporte en la región elegida.",
+          "valor": "Alto",
+          "valorNota": "Precio claro y plataforma madura. No es el más barato en RAM, pero suele ser predecible para producción pequeña."
+        },
+        {
+          "nombre": "Hostinger VPS",
+          "plan": "KVM 1 · 1 vCPU / 4 GB / 50 GB NVMe",
+          "precio": "$6.49/mes promo",
+          "gratis": "No",
+          "detalle": "Promoción de entrada; renueva alrededor de $11.99/mes según plazo. 4 GB de RAM por precio promocional, con panel sencillo y backups semanales.",
+          "fuente": "https://www.hostinger.com/vps-hosting",
+          "rating": 4.6,
+          "ratingCantidad": 74173,
+          "ratingFuente": "https://www.trustpilot.com/review/hostinger.com",
+          "ratingFuenteNombre": "Trustpilot",
+          "ratingAlcance": "Trustpilot: 74,173 reseñas de Hostinger; valoración de la empresa, no del plan KVM 1.",
+          "valor": "Alto",
+          "valorNota": "Excelente durante la promo, pero calcula el costo de renovación antes de contratar. Buena RAM para staging y apps pequeñas."
+        },
+        {
+          "nombre": "AWS Lightsail",
+          "plan": "Instancia de entrada",
+          "precio": "desde $3.50/mes",
+          "gratis": "No",
+          "detalle": "La puerta sencilla a AWS, con precio mensual predecible. El plan más barato tiene recursos limitados; egress, snapshots y soporte ampliado pueden sumar.",
+          "fuente": "https://aws.amazon.com/lightsail/pricing/",
+          "ratingNota": "Sin puntaje homogéneo verificado; el precio bajo no incluye soporte técnico ampliado.",
+          "valor": "Medio",
+          "valorNota": "Útil si ya vives en AWS o quieres una instancia pequeña; para uso general suele haber más RAM por dólar en otros proveedores."
+        },
+        {
+          "nombre": "Oracle Cloud",
+          "plan": "Always Free · Ampere A1",
+          "precio": "$0",
+          "gratis": "Sí, Always Free",
+          "detalle": "Capa gratuita con 2 OCPU Ampere y 12 GB de RAM tras el ajuste de 2026. La capacidad gratuita no está garantizada y puede requerir intentar varias regiones.",
+          "fuente": "https://www.oracle.com/cloud/free/",
+          "ratingNota": "Sin puntaje homogéneo verificado; la disponibilidad de capacidad gratuita es el riesgo principal.",
+          "valor": "Excelente",
+          "valorNota": "Imbatible en precio si consigues capacidad: ideal para laboratorio, monitoreo o servicios internos. No lo usaría como única producción sin plan de salida."
+        },
+        {
+          "nombre": "Cloudflare Workers / Pages",
+          "plan": "Free · Workers Paid $5/mes",
+          "precio": "$0 / $5/mes",
+          "gratis": "Sí, plan free",
+          "detalle": "Excelente para frontend estático, funciones edge y APIs ligeras; no es un VPS para procesos persistentes. El plan Paid parte de $5/mes por cuenta.",
+          "fuente": "https://developers.cloudflare.com/workers/platform/pricing/",
+          "rating": 2,
+          "ratingCantidad": 246,
+          "ratingFuente": "https://www.trustpilot.com/review/cloudflare.com",
+          "ratingFuenteNombre": "Trustpilot",
+          "ratingAlcance": "Trustpilot: 246 reseñas de Cloudflare; mide atención al cliente, no el rendimiento de Workers/Pages.",
+          "valor": "Excelente",
+          "valorNota": "Para una web o API ligera, el costo puede ser cero o casi cero y escala sin administrar servidores. No sirve para workers de larga duración, cron pesado o software que exige root."
+        }
+      ]
+    },
+    {
+      "id": "ofertas",
+      "titulo": "Ofertas",
+      "nota": "Calendario de temporadas de descuento. Las fechas confirmadas se muestran con cuenta regresiva; las que aún no publica el organizador quedan como “por confirmar”. No todo descuento es real: compara contra precio normal y renovación.",
+      "items": [
+        {
+          "nombre": "Buen Fin 2026",
+          "plan": "13–17 nov 2026 · México",
+          "precio": "Último día",
+          "inicio": "2026-11-13",
+          "fin": "2026-11-17",
+          "fuente": "https://www.elbuenfin.org/",
+          "detalle": "Evento mexicano confirmado. Hoy es el último día. Útil para hosting local, dominios y servicios que participen; verifica que el precio no esté inflado antes del descuento."
+        },
+        {
+          "nombre": "Black Friday 2026",
+          "plan": "27 nov 2026 · Internacional",
+          "precio": "Próximo",
+          "inicio": "2026-11-27",
+          "fin": "2026-11-27",
+          "fuente": "https://www.blackfriday.com/",
+          "detalle": "Muchos proveedores de VPS y cloud lanzan promociones de fin de año. Compara el precio promocional contra la renovación y revisa el costo de IPv4, backups y tráfico."
+        },
+        {
+          "nombre": "Cyber Monday 2026",
+          "plan": "30 nov 2026 · Internacional",
+          "precio": "Próximo",
+          "inicio": "2026-11-30",
+          "fin": "2026-11-30",
+          "fuente": "https://www.cybermonday.com/",
+          "detalle": "Segunda ola de ofertas digitales después de Black Friday. Suele haber descuentos en hosting, dominios y herramientas; no asumas que la oferta del viernes sigue vigente."
+        },
+        {
+          "nombre": "Hot Sale 2027",
+          "plan": "Mayo 2027 · México",
+          "precio": "Por confirmar",
+          "inicio": null,
+          "fin": null,
+          "fuente": "https://www.hotsale.com.mx/",
+          "detalle": "El organizador aún no publica la fecha exacta. Se espera en mayo; revisa el sitio oficial antes de planear una compra."
+        },
+        {
+          "nombre": "Prime Day 2027",
+          "plan": "Julio 2027 · Internacional",
+          "precio": "Por confirmar",
+          "inicio": null,
+          "fin": null,
+          "fuente": "https://www.amazon.com/primeday",
+          "detalle": "Amazon suele confirmar las fechas con pocas semanas de anticipación. Afecta sobre todo hardware y accesorios, no tanto VPS."
+        },
+        {
+          "nombre": "Buen Fin 2027",
+          "plan": "Noviembre 2027 · México",
+          "precio": "Por confirmar",
+          "inicio": null,
+          "fin": null,
+          "fuente": "https://www.elbuenfin.org/",
+          "detalle": "Fecha aún no publicada. La edición 2026 fue del 13 al 17 de noviembre; úsala solo como referencia, no como fecha confirmada."
+        }
+      ],
+      "precios": [
+        {
+          "nombre": "Hetzner Cloud",
+          "normal": "€5.49/mes",
+          "promo": "€5.49/mes",
+          "renovacion": "Igual; IPv4 aparte",
+          "nota": "Sin descuento recurrente; buen precio base."
+        },
+        {
+          "nombre": "Contabo",
+          "normal": "~$4.95/mes",
+          "promo": "~$4.95/mes",
+          "renovacion": "Según plazo",
+          "nota": "El precio depende del contrato; compara renovación."
+        },
+        {
+          "nombre": "DigitalOcean",
+          "normal": "$6/mes",
+          "promo": "$6/mes",
+          "renovacion": "$6/mes",
+          "nota": "Precio estable; backups y tráfico aparte."
+        },
+        {
+          "nombre": "Vultr",
+          "normal": "$5/mes",
+          "promo": "$5/mes",
+          "renovacion": "$5/mes",
+          "nota": "Opción IPv6-only desde $2.50; revisa región."
+        },
+        {
+          "nombre": "Akamai / Linode",
+          "normal": "$5/mes",
+          "promo": "$5/mes",
+          "renovacion": "$5/mes",
+          "nota": "Precio claro; revisa backups y transferencia."
+        },
+        {
+          "nombre": "Hostinger VPS",
+          "normal": "$11.99/mes",
+          "promo": "$6.49/mes",
+          "renovacion": "$11.99/mes",
+          "nota": "Promo de entrada; la renovación casi duplica el precio."
+        },
+        {
+          "nombre": "AWS Lightsail",
+          "normal": "desde $3.50/mes",
+          "promo": "desde $3.50/mes",
+          "renovacion": "Igual",
+          "nota": "Recursos limitados; egress y soporte pueden sumar."
+        },
+        {
+          "nombre": "Oracle Cloud",
+          "normal": "$0",
+          "promo": "$0",
+          "renovacion": "Always Free",
+          "nota": "Sin costo, pero la capacidad gratis no está garantizada."
+        },
+        {
+          "nombre": "Cloudflare Workers / Pages",
+          "normal": "$0 / $5/mes",
+          "promo": "$0 / $5/mes",
+          "renovacion": "Según plan",
+          "nota": "Para web/edge, no para un VPS persistente."
         }
       ]
     }

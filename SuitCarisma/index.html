@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563EB">
+<meta name="description" content="Carisma 28: entrena comunicación, liderazgo y carisma en 28 días con 9 minutos al día.">
+<title>Carisma 28 — SuitCarisma</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button type="button" class="brand" id="brandBtn" aria-label="Ir al inicio">
+      <span class="brand-mark" aria-hidden="true">C<span>28</span></span>
+      <span class="brand-copy"><b>Carisma 28</b><small>SuitCarisma</small></span>
+    </button>
+    <div class="top-actions">
+      <a class="icon-btn back-btn" id="backHubBtn" href="../SuitEntretenimiento/index.html" title="Volver a Entretenimiento" aria-label="Volver a Entretenimiento">←</a>
+      <div class="streak-chip" title="Racha de días completados">
+        <span aria-hidden="true">🔥</span><b id="topStreak">0</b>
+      </div>
+      <button type="button" class="icon-btn" id="toolkitBtn" title="Botiquín de bolsillo" aria-label="Abrir botiquín de bolsillo">🧰</button>
+      <button type="button" class="icon-btn" id="settingsBtn" title="Ajustes" aria-label="Abrir ajustes">⚙️</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="view" aria-labelledby="dashboardTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">SOLO 9 MINUTOS AL DÍA</span>
+          <h1 id="dashboardTitle">Entrena tu carisma.<br><span>28 días.</span></h1>
+          <p class="hero-lede">Primera impresión, voz, escucha, límites y conflictos. Una práctica corta y concreta cada día.</p>
+          <button type="button" class="primary-btn" id="startTodayBtn">Iniciar práctica de hoy (9 min)</button>
+          <p class="hero-note">Se guarda en este dispositivo. Funciona sin conexión.</p>
+        </div>
+        <div class="ring-wrapper" aria-label="Progreso general">
+          <svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-value" id="progressRing" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-label"><b id="progressPct">0%</b><span>de 28</span></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>Racha</span><b id="statStreak">0</b><small>días seguidos</small></div>
+        <div class="stat-card"><span>Completados</span><b id="statDone">0</b><small>de 28 días</small></div>
+        <div class="stat-card"><span>Tu siguiente paso</span><b id="statToday">Día 1</b><small id="statTodaySub">9 minutos</small></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">RUTA DE 28 DÍAS</span>
+          <h2>4 semanas, una práctica por día</h2>
+        </div>
+        <span class="pill" id="todayPill">Día 1</span>
+      </div>
+      <div id="weekList" class="week-list"></div>
+    </section>
+
+    <!-- LESSON -->
+    <section id="lessonView" class="view" hidden aria-labelledby="lessonTitle">
+      <div class="lesson-head">
+        <button type="button" class="icon-btn" id="backBtn" aria-label="Volver al inicio" title="Volver">←</button>
+        <div class="lesson-title-wrap">
+          <span class="eyebrow" id="lessonDayLabel">Día 1 · Semana 1</span>
+          <h2 id="lessonTitle">Práctica</h2>
+          <p id="lessonGoal" class="lesson-goal"></p>
+        </div>
+        <div class="timer-pill" id="timerPill">
+          <b id="timerText">09:00</b>
+          <small id="timerCaption">tiempo restante</small>
+        </div>
+      </div>
+
+      <div class="timer-track" aria-hidden="true"><i id="timerFill"></i></div>
+
+      <div class="phase-tabs" id="phaseTabs" role="tablist" aria-label="Fases de la práctica">
+        <button type="button" class="phase-tab" data-phase="1" role="tab" aria-selected="true">1 · Concepto</button>
+        <button type="button" class="phase-tab" data-phase="2" role="tab" aria-selected="false">2 · Voz y espejo</button>
+        <button type="button" class="phase-tab" data-phase="3" role="tab" aria-selected="false">3 · Reto en frío</button>
+      </div>
+
+      <div id="phaseContent" class="phase-content"></div>
+
+      <div class="notes-panel">
+        <label for="dayNotes">Notas de hoy <span id="notesStatus" class="notes-status">se guardan solo</span></label>
+        <textarea id="dayNotes" rows="3" placeholder="¿Qué te funcionó? ¿Qué frases quieres recordar mañana?"></textarea>
+      </div>
+
+      <div class="lesson-footer">
+        <button type="button" class="primary-btn" id="startTimerBtn">Iniciar 9 min</button>
+        <button type="button" class="ghost-btn" id="nextPhaseBtn">Siguiente fase →</button>
+        <button type="button" class="amber-btn" id="completeDayBtn">Completar día</button>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section id="toolkitView" class="view" hidden aria-labelledby="toolkitTitle">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">SIEMPRE A MANO</span>
+          <h2 id="toolkitTitle">Botiquín de bolsillo</h2>
+          <p>Herramientas rápidas en español e inglés, sin traductores externos.</p>
+        </div>
+        <button type="button" class="ghost-btn" id="toolkitBackBtn">← Volver</button>
+      </div>
+
+      <div class="segmented" id="toolTabs" role="tablist" aria-label="Herramientas">
+        <button type="button" class="seg-btn active" data-tool="presentation" role="tab" aria-selected="true">Presentación<span class="en-trans seg-en" lang="en">Presentation</span></button>
+        <button type="button" class="seg-btn" data-tool="icebreaker" role="tab" aria-selected="false">Rompehielos<span class="en-trans seg-en" lang="en">Icebreakers</span></button>
+        <button type="button" class="seg-btn" data-tool="emergency" role="tab" aria-selected="false">Frases de emergencia<span class="en-trans seg-en" lang="en">Emergency phrases</span></button>
+      </div>
+
+      <div id="toolPresentation" class="tool-panel">
+        <div class="tool-card">
+          <h3>Tu presentación de 15 segundos</h3>
+          <p class="muted">Completa los tres datos y te armo una presentación para abrir conversación.</p>
+          <div class="form-grid">
+            <label>Nombre<input type="text" id="presName" placeholder="Joel" autocomplete="given-name"></label>
+            <label>Qué haces<input type="text" id="presWhat" placeholder="trabajo en tecnología y simplifico sistemas" autocomplete="off"></label>
+            <label>Qué te apasiona<input type="text" id="presPassion" placeholder="resolver problemas complejos" autocomplete="off"></label>
+          </div>
+          <div class="en-fields">
+            <div class="en-fields-head">English version <span>para que el pitch quede 100% en inglés</span></div>
+            <div class="form-grid two">
+              <label>What do you do?<input type="text" id="presWhatEn" placeholder="I work in tech and simplify systems" autocomplete="off"></label>
+              <label>What are you passionate about?<input type="text" id="presPassionEn" placeholder="solving complex problems" autocomplete="off"></label>
+            </div>
+          </div>
+          <p class="form-error" id="presError" hidden></p>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="presGenerate">Generar presentación</button>
+          </div>
+          <div class="output-box" id="presOutput" hidden>
+            <div class="output-body">
+              <div class="output-text" id="presOutputText"></div>
+              <div class="en-trans" id="presOutputEn" lang="en"></div>
+            </div>
+            <button type="button" class="ghost-btn small" id="presCopy">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toolIcebreaker" class="tool-panel" hidden>
+        <div class="tool-card">
+          <h3>Rompehielos inteligentes</h3>
+          <p class="muted">Elige el contexto y te doy una pregunta que no suena a entrevista.</p>
+          <label>Contexto
+            <select id="iceContext">
+              <option value="trabajo">Trabajo / reunión</option>
+              <option value="social">Evento social</option>
+              <option value="casual">Charla casual</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="iceGenerate">Generar pregunta</button>
+          </div>
+          <div class="output-box" id="iceOutput" hidden>
+            <div class="output-body">
+              <div class="output-text" id="iceOutputText"></div>
+              <div class="en-trans" id="iceOutputEn" lang="en"></div>
+            </div>
+            <button type="button" class="ghost-btn small" id="iceCopy">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toolEmergency" class="tool-panel" hidden>
+        <div id="emergencyList" class="emergency-grid"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsView" class="view" hidden aria-labelledby="settingsTitle">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">PERSONALIZA</span>
+          <h2 id="settingsTitle">Ajustes</h2>
+          <p>Todo se guarda en este navegador, sin cuenta ni servidor.</p>
+        </div>
+        <button type="button" class="ghost-btn" id="settingsBackBtn">← Volver</button>
+      </div>
+
+      <div class="settings-grid">
+        <div class="tool-card">
+          <h3>Apariencia</h3>
+          <p class="muted">Elige cómo quieres ver Carisma 28.</p>
+          <div class="segmented" id="themeToggle">
+            <button type="button" class="seg-btn" data-theme="dark">Oscuro</button>
+            <button type="button" class="seg-btn" data-theme="light">Claro</button>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <h3>Instalar en el teléfono</h3>
+          <p class="muted">Si tu navegador lo permite, puedes instalar Carisma 28 como app y usarla sin internet.</p>
+          <button type="button" class="primary-btn" id="installBtn" hidden>Instalar app</button>
+          <p class="muted small" id="installNote">En iPhone: Compartir → Agregar a pantalla de inicio.</p>
+        </div>
+
+        <div class="tool-card">
+          <h3>Respaldo</h3>
+          <p class="muted">Descarga tu progreso y tus notas en un archivo JSON.</p>
+          <button type="button" class="ghost-btn" id="exportBtn">Exportar progreso</button>
+        </div>
+
+        <div class="tool-card danger-card">
+          <h3>Borrar progreso</h3>
+          <p class="muted">Esto borra días completados, racha y notas de este navegador. No se puede deshacer.</p>
+          <button type="button" class="ghost-btn danger-btn" id="resetBtn">Borrar progreso</button>
+          <div class="inline-confirm" id="resetConfirm" hidden>
+            <span>¿Seguro?</span>
+            <button type="button" class="danger-btn small" id="resetYes">Sí, borrar</button>
+            <button type="button" class="ghost-btn small" id="resetNo">No</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="settings-note" id="settingsNote">Carisma 28 · SuitCarisma · datos locales.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

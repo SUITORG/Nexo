@@ -1074,7 +1074,7 @@ app.post('/api/ai/analyze', aiLimiter, async (req, res) => {
   }
 });
 
-const PORT = process.env.STRIPE_PORT || 3010;
+const PORT = process.env.STRIPE_PORT || 3023;
 app.listen(PORT, () => {
   console.log(`Stripe server running on port ${PORT}`);
 });

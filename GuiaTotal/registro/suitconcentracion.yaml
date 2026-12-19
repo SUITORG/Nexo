@@ -1,0 +1,51 @@
+# GuiaTotal/registro/suitconcentracion.yaml
+proyecto: "SuitConcentracion"
+ruta: "SuitConcentracion/"
+etapa: "construccion"
+creado: "2026-12-15"
+actualizado: "2026-12-15"
+
+validacion:
+  problema: "Entrenar concentración y calma con respiración guiada y sonidos binaurales sin depender de música externa ni cuentas."
+  hipotesis: "Un motor de audio en tiempo real (Web Audio) + animación de respiración + protocolos con niveles sostiene la práctica diaria y funciona offline."
+  metrica_exito: "Sesión guiada de 9 min con fases, ciclos, audio binaural, imágenes por objetivo y progreso persistente; PWA offline."
+  evidencia: "7 protocolos con 3 niveles, 7 presets de audio, 6 imágenes, 5 secciones educativas, timer y orbe animado; probada en escritorio y móvil."
+  decision: "continuar"
+  motivo: "MVP funcional; falta uso real y ajustar tiempos/volúmenes según preferencia."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "Probar 7 días con audífonos y ajustar frecuencias/volúmenes; validar el modo personalizado."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: "localStorage (progreso y ajustes) + Web Audio API (sin archivos MP3)"
+  brief_en_logo_url: false
+  seccion: "SuitEntretenimiento"
+  servidor: "MASTER 8137 (estático)"
+
+producto:
+  formato: "pwa-bienestar"
+  monetizacion: null
+  ruta_cobro: null
+  gate_cobro: "NO APLICA"
+
+taxonomia:
+  industria: "bienestar y enfoque"
+  nicho: "respiración guiada y audio binaural"
+  especializacion: "protocolos de respiración con frecuencias en tiempo real"
+
+documentos:
+  analista_proy: false
+  taxonomia: false
+  contrato: false
+  identidad: false
+  manuales: false
+  manual_tecnico: false
+  prompt_origen: true
+  checklist_lanzamiento: false
+  arquitectura_docs: true
+
+proximo_paso: "Usar la app 7 días, revisar qué protocolos funcionan mejor y ajustar el audio y los tiempos."

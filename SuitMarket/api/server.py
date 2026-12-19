@@ -21,11 +21,14 @@ Contrato del frontend (identico al proxy de server.js):
 """
 import json
 import os
+import re
 import sys
 import threading
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +37,8 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, '..', 'config.json')
 INDEX_PATH = os.path.join(HERE, '..', 'index.html')
-SENALES_PATH = os.path.join(HERE, 'senales.json')          # log de alertas (gitignored: chat_id)
+SENALES_PATH = os.path.join(HERE, 'senales.json')
+SIGNALS_HISTORY_PATH = os.path.join(HERE, 'signals_history.json')  # historial persistente de se?ales (no se borra)
 TG_ENV_PATH = os.path.join(HERE, '..', '..', 'SuitChatTG', '.env')
 TUNEL_URL_PATH = os.path.join(HERE, 'tunel_url.txt')       # URL viva del tunnel (gitignored)
 PORT = int(os.environ.get('PORT', '3020'))
@@ -75,11 +79,86 @@ SYMBOL_MAP = {
 MOVERS_WATCHLIST = 'NVDA,TSLA,AAPL,MSFT,AMZN,GOOGL,META,AMD,NFLX,PLTR'
 # Watchlist del detector de entradas (gainers + ETFs) — Yahoo, sin costo de creditos TD
 SIGNAL_WATCHLIST = ['NVDA', 'TSLA', 'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META', 'AMD', 'NFLX', 'PLTR',
-                    'SPY', 'QQQ', 'DIA', 'IVV', 'VOO']
+                    'SPY', 'QQQ', 'DIA', 'IVV', 'VOO', 'AVGO', 'ORCL', 'CRM', 'QCOM', 'MU',
+                    'JPM', 'XOM', 'UNH', 'LLY', 'WMT', 'ADBE', 'DIS', 'BA', 'GE', 'INTC',
+                    'SMCI', 'COIN', 'UBER', 'PYPL', 'SHOP']
 
 _cache = {}            # simbolo -> {q, ts, source}
 _movers_cache = {'ts': 0, 'data': []}
 _news_cache = {'ts': 0, 'data': []}
+_news_analysis_cache = {'ts': 0, 'data': None}
+NEWS_TICKER_WATCHLIST = ['NVDA', 'TSLA', 'AAPL', 'MSFT', 'AMZN', 'GOOGL', 'META', 'AMD', 'NFLX', 'PLTR', 'AVGO', 'ORCL', 'JPM', 'XOM']
+NEWS_RSS_SOURCES = [('CNBC', 'https://www.cnbc.com/id/100003114/device/rss/rss.html'), ('CNBC Markets', 'https://www.cnbc.com/id/20910258/device/rss/rss.html'), ('MarketWatch', 'https://feeds.content.dowjones.io/public/rss/mw_topstories'), ('NPR Business', 'https://feeds.npr.org/1006/rss.xml')]
+NEWS_RELEVANCE = ['stock', 'stocks', 'market', 's&p', 'nasdaq', 'dow', 'fed', 'inflation', 'yield', 'bond', 'oil', 'tariff', 'earnings', 'nvidia', 'tesla', 'investor', 'economy', 'rate', 'trade', 'wall street', 'futures', 'bitcoin', 'ai stocks', 'selloff', 'rally']
+MARKET_ASSETS = [
+    {'symbol': 'NVDA',  'type': 'Empresa',   'names': ['nvidia', 'nvda']},
+    {'symbol': 'MSFT',  'type': 'Empresa',   'names': ['microsoft', 'msft']},
+    {'symbol': 'AAPL',  'type': 'Empresa',   'names': ['apple', 'aapl']},
+    {'symbol': 'TSLA',  'type': 'Empresa',   'names': ['tesla', 'tsla']},
+    {'symbol': 'AMZN',  'type': 'Empresa',   'names': ['amazon', 'amzn']},
+    {'symbol': 'GOOGL', 'type': 'Empresa',   'names': ['google', 'alphabet', 'googl']},
+    {'symbol': 'META',  'type': 'Empresa',   'names': ['meta platforms', 'facebook', 'meta']},
+    {'symbol': 'AMD',   'type': 'Empresa',   'names': ['amd']},
+    {'symbol': 'INTC',  'type': 'Empresa',   'names': ['intel', 'intc']},
+    {'symbol': 'MU',    'type': 'Empresa',   'names': ['micron', 'mu']},
+    {'symbol': 'AVGO',  'type': 'Empresa',   'names': ['broadcom', 'avgo']},
+    {'symbol': 'ORCL',  'type': 'Empresa',   'names': ['oracle', 'orcl']},
+    {'symbol': 'CRM',   'type': 'Empresa',   'names': ['salesforce', 'crm']},
+    {'symbol': 'PLTR',  'type': 'Empresa',   'names': ['palantir', 'pltr']},
+    {'symbol': 'NFLX',  'type': 'Empresa',   'names': ['netflix', 'nflx']},
+    {'symbol': 'DIS',   'type': 'Empresa',   'names': ['disney', 'dis']},
+    {'symbol': 'BA',    'type': 'Empresa',   'names': ['boeing', 'ba']},
+    {'symbol': 'LLY',   'type': 'Empresa',   'names': ['eli lilly', 'lilly', 'lly']},
+    {'symbol': 'JPM',   'type': 'Empresa',   'names': ['jpmorgan', 'jpm']},
+    {'symbol': 'XOM',   'type': 'Empresa',   'names': ['exxon', 'xom']},
+    {'symbol': 'CVX',   'type': 'Empresa',   'names': ['chevron', 'cvx']},
+    {'symbol': 'WMT',   'type': 'Empresa',   'names': ['walmart', 'wmt']},
+    {'symbol': 'COST',  'type': 'Empresa',   'names': ['costco', 'cost']},
+    {'symbol': 'UNH',   'type': 'Empresa',   'names': ['unitedhealth', 'unh']},
+    {'symbol': 'HD',    'type': 'Empresa',   'names': ['home depot', 'homedepot']},
+    {'symbol': 'NKE',   'type': 'Empresa',   'names': ['nike', 'nke']},
+    {'symbol': 'KO',    'type': 'Empresa',   'names': ['coca-cola', 'coca cola', 'ko']},
+    {'symbol': 'PEP',   'type': 'Empresa',   'names': ['pepsi', 'pepsico', 'pep']},
+    {'symbol': 'MCD',   'type': 'Empresa',   'names': ['mcdonalds', 'mcdonald', 'mcd']},
+    {'symbol': 'V',     'type': 'Empresa',   'names': ['visa']},
+    {'symbol': 'MA',    'type': 'Empresa',   'names': ['mastercard']},
+    {'symbol': 'GS',    'type': 'Empresa',   'names': ['goldman sachs', 'goldman']},
+    {'symbol': 'MS',    'type': 'Empresa',   'names': ['morgan stanley']},
+    {'symbol': 'BAC',   'type': 'Empresa',   'names': ['bank of america', 'bofa']},
+    {'symbol': 'WFC',   'type': 'Empresa',   'names': ['wells fargo']},
+    {'symbol': 'C',     'type': 'Empresa',   'names': ['citigroup']},
+    {'symbol': 'EWJ',   'type': 'ETF',       'names': ['japan', 'japanese']},
+    {'symbol': 'FXI',   'type': 'ETF',       'names': ['china', 'chinese']},
+    {'symbol': 'VGK',   'type': 'ETF',       'names': ['europe', 'european']},
+    {'symbol': 'EEM',   'type': 'ETF',       'names': ['emerging markets']},
+    {'symbol': 'XLF',   'type': 'ETF',       'names': ['financial sector', 'financials']},
+    {'symbol': 'XLE',   'type': 'ETF',       'names': ['energy sector']},
+    {'symbol': 'XLK',   'type': 'ETF',       'names': ['technology sector', 'tech sector']},
+    {'symbol': 'XRT',   'type': 'ETF',       'names': ['retail sector', 'retailers']},
+    {'symbol': 'XLI',   'type': 'ETF',       'names': ['industrial sector', 'industrials']},
+    {'symbol': 'XLV',   'type': 'ETF',       'names': ['healthcare sector', 'health sector']},
+    {'symbol': 'SPY',   'type': 'ETF',       'names': ['s&p 500', 'sp500', 's&p500', 'spy']},
+    {'symbol': 'QQQ',   'type': 'ETF',       'names': ['nasdaq', 'qqq']},
+    {'symbol': 'DIA',   'type': 'ETF',       'names': ['dow jones', 'dow', 'dia']},
+    {'symbol': 'IWM',   'type': 'ETF',       'names': ['russell 2000', 'russell', 'iwm']},
+    {'symbol': 'SMH',   'type': 'ETF',       'names': ['semiconductors', 'semiconductor', 'chip sector', 'chips']},
+    {'symbol': 'TLT',   'type': 'ETF',       'names': ['treasury bonds', 'treasuries', 'bond market']},
+    {'symbol': 'UUP',   'type': 'ETF',       'names': ['dollar index', 'dxy', 'dollar']},
+    {'symbol': 'ZW=F',  'type': 'Commodity', 'names': ['wheat']},
+    {'symbol': 'ZC=F',  'type': 'Commodity', 'names': ['corn']},
+    {'symbol': 'ZS=F',  'type': 'Commodity', 'names': ['soybean', 'soybeans']},
+    {'symbol': 'CL=F',  'type': 'Commodity', 'names': ['crude oil', 'oil prices', 'oil', 'wti']},
+    {'symbol': 'BZ=F',  'type': 'Commodity', 'names': ['brent crude', 'brent']},
+    {'symbol': 'GC=F',  'type': 'Commodity', 'names': ['gold']},
+    {'symbol': 'SI=F',  'type': 'Commodity', 'names': ['silver']},
+    {'symbol': 'HG=F',  'type': 'Commodity', 'names': ['copper']},
+    {'symbol': 'NG=F',  'type': 'Commodity', 'names': ['natural gas']},
+    {'symbol': 'KC=F',  'type': 'Commodity', 'names': ['coffee']},
+    {'symbol': 'BTC-USD', 'type': 'Crypto', 'names': ['bitcoin', 'btc']},
+    {'symbol': 'ETH-USD', 'type': 'Crypto', 'names': ['ethereum', 'eth']}
+]
+NEWS_UP_WORDS = ['rally', 'surge', 'soar', 'jump', 'gain', 'rise', 'record high', 'beat', 'beats', 'optimism', 'rate cut', 'cuts rates', 'cut rates', 'stimulus', 'strong earnings', 'upgrade', 'approval', 'merger', 'acquisition', 'takeover', 'partnership', 'contract', 'ceasefire', 'cooling inflation', 'soft landing', 'rebound', 'recovery', 'profit', 'growth', 'wins', 'raises forecast', 'buyback', 'dividend']
+NEWS_DOWN_WORDS = ['fall', 'falls', 'drop', 'drops', 'slide', 'slides', 'plunge', 'tumble', 'tumbles', 'selloff', 'sell-off', 'fear', 'recession', 'inflation', 'rate hike', 'hikes rates', 'raise rates', 'tariff', 'war', 'conflict', 'downgrade', 'miss', 'layoffs', 'job cuts', 'default', 'crash', 'warning', 'sink', 'slump', 'caution', 'bear market', 'correction', 'loss', 'losses', 'weak', 'sinks', 'sued', 'contracts', 'contraction', 'slump', 'fallout', 'warns', 'concerns', 'pressure', 'outage', 'outages', 'lawsuit', 'sues', 'probe', 'investigation', 'recall', 'decline', 'declines', 'cuts', 'slashes']
 _td_budget = {'date': '', 'used': 0}
 _fetch_lock = threading.Lock()
 
@@ -215,6 +294,181 @@ def get_movers():
     _movers_cache['ts'] = time.time()
     return quotes
 
+def http_text(url, timeout=10):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/rss+xml, application/xml, text/xml'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode('utf-8', 'replace')
+
+
+def _norm_news_title(title):
+    return ''.join(ch for ch in str(title or '').lower() if ch.isalnum())
+
+
+def _news_impact(text):
+    low = str(text or '').lower()
+    up = [w for w in NEWS_UP_WORDS if re.search(r'\b' + re.escape(w) + r'\b', low)]
+    down = [w for w in NEWS_DOWN_WORDS if re.search(r'\b' + re.escape(w) + r'\b', low)]
+    if len(up) > len(down):
+        return 'up', up[:3]
+    if len(down) > len(up):
+        return 'down', down[:3]
+    return 'neutral', []
+
+
+def _rss_news_items(url, publisher, limit=20):
+    root = ET.fromstring(http_text(url, timeout=9))
+    out = []
+    now = time.time()
+    for item in root.findall('.//item')[:limit]:
+        title = (item.findtext('title') or '').strip()
+        link = (item.findtext('link') or '').strip()
+        pub = (item.findtext('pubDate') or '').strip()
+        if not title or not link:
+            continue
+        ts = 0
+        try:
+            ts = int(parsedate_to_datetime(pub).timestamp())
+        except Exception:
+            pass
+        if ts and now - ts > 3 * 86400:
+            continue
+        out.append({'title': title, 'link': link, 'publisher': publisher,
+                    'time': ts})
+    return out
+
+
+def _market_assets(text):
+    low = str(text or '').lower()
+    out = []
+    seen = set()
+    for asset in MARKET_ASSETS:
+        for name in asset['names']:
+            if re.search(r'(?<![a-z0-9])' + re.escape(name) + r'(?![a-z0-9])', low):
+                if asset['symbol'] not in seen:
+                    out.append({'symbol': asset['symbol'], 'type': asset['type']})
+                    seen.add(asset['symbol'])
+                break
+    return out[:6]
+
+
+def _market_relevant(title):
+    low = str(title or '').lower()
+    return any(re.search(r'(?<![a-z0-9])' + re.escape(term) + r'(?![a-z0-9])', low) for term in NEWS_RELEVANCE)
+
+
+def _google_news_items(query, limit=12):
+    q = urllib.parse.quote(query + ' when:2d', safe='')
+    url = ('https://news.google.com/rss/search?q=' + q +
+           '&hl=en-US&gl=US&ceid=US:en')
+    root = ET.fromstring(http_text(url, timeout=9))
+    out = []
+    for item in root.findall('.//item')[:limit]:
+        title = (item.findtext('title') or '').strip()
+        link = (item.findtext('link') or '').strip()
+        publisher = (item.findtext('source') or 'Google News').strip()
+        pub = (item.findtext('pubDate') or '').strip()
+        if not title or not link:
+            continue
+        suffix = ' - ' + publisher
+        if publisher and title.endswith(suffix):
+            title = title[:-len(suffix)].strip()
+        ts = 0
+        try:
+            ts = int(parsedate_to_datetime(pub).timestamp())
+        except Exception:
+            pass
+        out.append({'title': title, 'link': link, 'publisher': publisher,
+                    'time': ts, 'query': query})
+    return out
+
+
+def _ticker_news(sym):
+    url = ('https://query2.finance.yahoo.com/v1/finance/search?q=' +
+           urllib.parse.quote(sym) + '&quotesCount=0&newsCount=8&enableFuzzyQuery=false')
+    data = http_json(url, timeout=8)
+    out = []
+    now = time.time()
+    for n in (data.get('news') or []):
+        title = str(n.get('title') or '').strip()
+        link = str(n.get('link') or '').strip()
+        if not title or not link:
+            continue
+        ts = n.get('providerPublishTime') or 0
+        if ts and now - ts > 4 * 86400:
+            continue
+        related = [str(x) for x in (n.get('relatedTickers') or [])]
+        if sym not in related and sym.upper() not in title.upper():
+            continue
+        impact, hits = _news_impact(title)
+        if impact != 'up':
+            continue
+        low = title.lower()
+        if any(w in low for w in ['suing', 'lawsuit', 'slowing', 'slowdown', 'decline', 'fall', 'drop', 'miss', 'layoff', 'warning', 'outage', 'probe', 'investigation', 'market size', 'forecast', 'research report', 'press release']):
+            continue
+        tickers = [sym] + [t for t in related if t in NEWS_TICKER_WATCHLIST and t != sym]
+        out.append({'title': title, 'link': link,
+                    'publisher': str(n.get('publisher') or 'Yahoo Finance'),
+                    'time': int(ts or 0), 'tickers': tickers[:4],
+                    'impact': 'up', 'reason': 'Tono positivo: ' + ', '.join(hits),
+                    'query': sym})
+    return out
+
+
+def get_news_analysis():
+    if _news_analysis_cache['data'] is not None and time.time() - _news_analysis_cache['ts'] < TTL_NEWS:
+        return _news_analysis_cache['data']
+    market = []
+    try:
+        with ThreadPoolExecutor(max_workers=3) as ex:
+            batches = list(ex.map(lambda src: _rss_news_items(src[1], src[0], 24), NEWS_RSS_SOURCES))
+        seen = set()
+        for batch in batches:
+            for item in batch:
+                if not _market_relevant(item.get('title')):
+                    continue
+                key = _norm_news_title(item.get('title'))
+                if not key or key in seen:
+                    continue
+                seen.add(key)
+                impact, hits = _news_impact(item.get('title'))
+                item['impact'] = impact
+                item['reason'] = ('Tono positivo: ' if impact == 'up' else
+                                  'Tono negativo: ' if impact == 'down' else
+                                  'Sin dirección clara') + (', '.join(hits) if hits else '')
+                assets = _market_assets(item.get('title'))
+                item['tickers'] = [a['symbol'] for a in assets]
+                item['tickerTypes'] = {a['symbol']: a['type'] for a in assets}
+                market.append(item)
+        market.sort(key=lambda x: x.get('time') or 0, reverse=True)
+    except Exception as e:
+        print('[news] market fallo: ' + str(e), file=sys.stderr)
+
+    tickers = []
+    try:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            batches = list(ex.map(_ticker_news, NEWS_TICKER_WATCHLIST))
+        by_title = {}
+        for batch in batches:
+            for item in batch:
+                key = _norm_news_title(item.get('title'))
+                if not key:
+                    continue
+                if key in by_title:
+                    old = by_title[key]
+                    old['tickers'] = list(dict.fromkeys(old.get('tickers', []) + item.get('tickers', [])))[:4]
+                else:
+                    by_title[key] = item
+        tickers = list(by_title.values())
+        tickers.sort(key=lambda x: x.get('time') or 0, reverse=True)
+    except Exception as e:
+        print('[news] tickers fallo: ' + str(e), file=sys.stderr)
+
+    data = {'market': market[:36], 'tickers': tickers[:30], 'updated': int(time.time())}
+    _news_analysis_cache['data'] = data
+    _news_analysis_cache['ts'] = time.time()
+    return data
+
+
 def get_news():
     if time.time() - _news_cache['ts'] < TTL_NEWS:
         return _news_cache['data']
@@ -349,26 +603,175 @@ def weekly_ok(wbars):
     return wbars[-1]['c'] >= wbars[-5]['c']        # cierre actual vs hace 4 semanas
 
 
+def _signal_key(sig):
+    return str(sig.get('sym') or '') + '|' + str(sig.get('fecha') or '')
+
+
+def _signals_history_load():
+    try:
+        with open(SIGNALS_HISTORY_PATH, encoding='utf-8') as f:
+            data = json.load(f)
+        items = data.get('items') if isinstance(data, dict) else data
+        return [x for x in (items or []) if isinstance(x, dict) and x.get('sym') and x.get('fecha')]
+    except (OSError, ValueError):
+        return []
+
+
+def _signals_history_save(items):
+    try:
+        tmp = SIGNALS_HISTORY_PATH + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump({'updated': datetime.now().astimezone().isoformat(timespec='minutes'),
+                       'items': items}, f, ensure_ascii=False, indent=1)
+        os.replace(tmp, SIGNALS_HISTORY_PATH)
+    except OSError as e:
+        print('[signals] no pude guardar historial: ' + str(e), file=sys.stderr)
+
+
+def _parse_alert_signal(item):
+    text = str(item.get('texto') or '')
+    meta = item.get('meta') or {}
+    sym = str(meta.get('sym') or '').upper().strip()
+    if not sym:
+        m = re.search(r'Entrada confirmada:\s*([A-Z.\-]+)', text)
+        sym = m.group(1).upper() if m else ''
+    fecha = str(meta.get('fecha') or '').strip()
+    if not sym or not fecha:
+        return None
+
+    def num(pattern):
+        m = re.search(pattern, text)
+        return float(m.group(1)) if m else None
+
+    entrada = num(r'entrada\s+([\d.]+)')
+    stop = num(r'stop\s+([\d.]+)')
+    target = num(r'objetivo\s+([\d.]+)')
+    rompe = num(r'rompio\s+([\d.]+)')
+    rrr = num(r'R:R\s+([\d.]+)')
+    vol = num(r'vol\s+([\d.]+)x')
+    if entrada is None or stop is None or target is None:
+        return None
+    return {
+        'sym': sym, 'fecha': fecha, 'rompe': rompe, 'entrada': entrada,
+        'stop': stop, 'target': target, 'rrr': rrr,
+        'volRatio': vol, 'volOK': bool(vol is not None and vol >= 1.5),
+        'estado': 'curso', 'pnl': None, 'source': 'alerta',
+    }
+
+
+def _seed_signals_from_alerts(items):
+    have = {_signal_key(x) for x in items}
+    try:
+        db = _senales_load()
+    except Exception:
+        return
+    for alert in (db.get('items') or []):
+        rec = _parse_alert_signal(alert)
+        if not rec:
+            continue
+        key = _signal_key(rec)
+        if key in have:
+            continue
+        have.add(key)
+        items.append(rec)
+
+
+def _age_days(fecha):
+    try:
+        return max(0, int((time.time() - time.mktime(time.strptime(fecha, '%Y-%m-%d'))) / 86400))
+    except Exception:
+        return 0
+
+
+def _update_signal_state(sig, bars):
+    if not bars:
+        return sig
+    entry = sig.get('entrada')
+    stop = sig.get('stop')
+    target = sig.get('target')
+    if entry is None or stop is None or target is None:
+        return sig
+    fecha = str(sig.get('fecha') or '')
+    post = [b for b in bars if str(b.get('d') or '') >= fecha and b.get('c') is not None]
+    if not post:
+        post = [b for b in bars if b.get('c') is not None]
+    if not post:
+        return sig
+    estado = 'curso'
+    close = post[-1]['c']
+    for b in post:
+        c = b['c']
+        if c <= stop:
+            estado, close = 'invalidada', c
+            break
+        if c >= target:
+            estado, close = 'objetivo', c
+            break
+    sig['estado'] = estado
+    sig['pnl'] = round((close - entry) / entry * 100, 1) if entry else None
+    sig['lastClose'] = round(close, 2)
+    sig['lastDate'] = post[-1].get('d')
+    sig['ageDays'] = _age_days(sig.get('fecha'))
+    sig['historial'] = sig['ageDays'] > 5
+    sig['updated'] = datetime.now().astimezone().isoformat(timespec='minutes')
+    return sig
+
+
 def get_signals():
     if _signals_cache['data'] is not None and time.time() - _signals_cache['ts'] < TTL_SIGNALS:
         return _signals_cache['data']
-    out = []
+    history = _signals_history_load()
+    _seed_signals_from_alerts(history)
+    by_sym = {}
+    for rec in history:
+        by_sym.setdefault(rec.get('sym'), []).append(rec)
+
+    symbols = sorted(set(SIGNAL_WATCHLIST) | set(by_sym.keys()))
+    results = []
 
     def one(sym):
         try:
             daily = yahoo_bars(sym, '6mo', '1d')
             weekly = yahoo_bars(sym, '1y', '1wk')
             sig = detect_structure(daily)
-            if sig:
-                sig['sym'] = sym
-                sig['weeklyOk'] = weekly_ok(weekly)
-                out.append(sig)
+            return sym, daily, weekly, sig
         except Exception:
-            pass
+            return sym, None, None, None
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        list(ex.map(one, SIGNAL_WATCHLIST))
-    out.sort(key=lambda s: s['fecha'], reverse=True)
+        results = list(ex.map(one, symbols))
+
+    for sym, daily, weekly, sig in results:
+        if daily:
+            for rec in by_sym.get(sym, []):
+                _update_signal_state(rec, daily)
+        if not sig:
+            continue
+        key = sym + '|' + str(sig.get('fecha'))
+        rec = next((x for x in history if _signal_key(x) == key), None)
+        if rec is None:
+            rec = {'sym': sym, 'fecha': sig.get('fecha'), 'source': 'scan'}
+            history.append(rec)
+            by_sym.setdefault(sym, []).append(rec)
+        for field in ('fecha', 'rompe', 'entrada', 'stop', 'target', 'rrr', 'volRatio', 'volOK', 'estado', 'pnl', 'swings'):
+            if field in sig:
+                rec[field] = sig[field]
+        rec['sym'] = sym
+        rec['weeklyOk'] = weekly_ok(weekly)
+        rec['source'] = rec.get('source') or 'scan'
+        _update_signal_state(rec, daily)
+        rec['historial'] = _age_days(rec.get('fecha')) > 5
+
+    seen = set()
+    out = []
+    for rec in history:
+        key = _signal_key(rec)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(rec)
+    out.sort(key=lambda x: ((0 if (not x.get('historial') and x.get('estado') == 'curso') else 1), -_age_days(x.get('fecha'))))
+    _signals_history_save(out)
     _signals_cache['data'] = out
     _signals_cache['ts'] = time.time()
     return out
@@ -466,7 +869,7 @@ def tg_alerta(texto, meta=None):
     Best-effort: sin token/chat_id solo queda registrada como 'local'."""
     db = _senales_load()
     item = {
-        'ts': datetime.now(ZoneInfo('America/New_York')).isoformat(timespec='minutes'),
+        'ts': datetime.now().astimezone().isoformat(timespec='minutes'),
         'texto': texto,
         'meta': meta or {},
         'tg': False,
@@ -483,7 +886,7 @@ def tg_alerta(texto, meta=None):
                 item['tg'] = bool(json.loads(r.read().decode('utf-8')).get('ok'))
         except Exception as e:
             print('[TG] envio fallo: ' + str(e), file=sys.stderr)
-    db['items'] = ([item] + list(db.get('items') or []))[:50]
+    db['items'] = ([item] + list(db.get('items') or []))[:10]
     _senales_save(db)
     return item
 
@@ -529,6 +932,7 @@ def _windows_alert(title, body):
 
 
 _alert_notified = set()
+_no_signal_sent = set()   # fechas ET donde ya avisamos que no hubo senales
 _estado_sent = {}         # 'sym|fecha' -> ultimo estado notificado (objetivo/invalidada)
 ALERT_TICK = 900          # 15 min
 ALERT_TTL_KEYS = 200      # corte de memoria del set
@@ -544,7 +948,21 @@ def _alert_loop():
             et = datetime.now(ZoneInfo('America/New_York'))
             in_window = et.weekday() < 5 and (et.hour > 16 or (et.hour == 16 and et.minute >= 10))
             if in_window:
-                for s in get_signals():
+                signals = get_signals() or []
+                if not any(s.get('volOK') and not s.get('historial') for s in signals):
+                    day_key = et.date().isoformat()
+                    if day_key not in _no_signal_sent:
+                        _no_signal_sent.add(day_key)
+                        if len(_no_signal_sent) > 30:
+                            _no_signal_sent.clear()
+                        tg_alerta(
+                            'SuitMarket - Sin senales confirmadas hoy\n'
+                            'El escaneo de las ' + et.strftime('%H:%M') + ' ET no encontro entradas con volumen >= 1.5x.',
+                            {'origen': 'suitmarket', 'tipo': 'sin_senales'}
+                        )
+                for s in signals:
+                    if s.get('historial'):
+                        continue
                     key = s.get('sym', '?') + '|' + s.get('fecha', '?')
                     # salida: avisar cuando alcance objetivo o toque stop (solo si la
                     # entrada se notifico = volOK). Un aviso por estado, no cada 15 min.
@@ -667,6 +1085,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(get_news())
             except Exception as e:
                 return self._send({'error': str(e)}, 500)
+        if path == '/api/market/news/analysis':
+            try:
+                return self._send(get_news_analysis())
+            except Exception as e:
+                return self._send({'error': str(e)}, 500)
         if path == '/api/market/signals':
             try:
                 return self._send(get_signals())
@@ -682,7 +1105,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send({'error': str(e)}, 500)
         if path == '/api/market/senales':
             try:
-                return self._send(_senales_load())
+                db = _senales_load()
+                db['items'] = (db.get('items') or [])[:10]
+                return self._send(db)
             except Exception as e:
                 return self._send({'error': str(e)}, 500)
         if path == '/api/market/webhook-url':

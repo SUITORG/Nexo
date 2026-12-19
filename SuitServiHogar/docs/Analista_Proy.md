@@ -45,7 +45,7 @@
 
 ## Pilar 5 — Cumplimiento SuitOrg (del eval técnico)
 
-Checklist 1.5/6 en su momento → **resuelto por ADR-029**: React 19 permitido (excepción documentada), aislamiento por RLS Supabase (no `id_empresa`), sin GAS ni tablas MASTER, registro en `projects.yaml` con puerto 3010. Pendientes menores del eval: rate FX 18.0 hardcodeado (fallback, Fixer.io es la fuente), IDs secuenciales verificados en flujo de negocio.
+Checklist 1.5/6 en su momento → **resuelto por ADR-029**: React 19 permitido (excepción documentada), aislamiento por RLS Supabase (no `id_empresa`), sin GAS ni tablas MASTER, registro en `projects.yaml` con puerto 3023. Pendientes menores del eval: rate FX 18.0 hardcodeado (fallback, Fixer.io es la fuente), IDs secuenciales verificados en flujo de negocio.
 
 ## Condiciones del panel (no bloquean construcción; bloquean go-live)
 

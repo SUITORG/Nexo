@@ -67,6 +67,8 @@ Ejecuta en orden. Cada fase: actuar → validar → `commit_fase.sh` → evaluar
 
 En `fase: "fin"` deja el resumen final en el log (queda visible hasta la próxima corrida/ciclo). El campo `fases[]` hace que la barra del panel dibuje las fases del ciclo en vez de las de ideas.
 
+**Calidad (automático):** al iniciar la Fase 0 y al cerrar la Fase 7, invoca la skill `suit-calidad` y aplica su gate. Si el proyecto ya tiene `security.grade >= 8` y revisión reciente (≤90 días), solo ejecuta su verificación rápida; si no, auditoría completa. No la omitas aunque el usuario no la pida.
+
 1. **Encuadre 20/80**: enumera los cambios pendientes y elige el 20% de acciones que resuelve el 80% del riesgo o valor. Escribe esa lista corta antes de tocar código y descarta el resto explícitamente.
 2. **Implementación**: aplica los cambios de código de esa lista, nada más.
 3. **Validación**: obligatoria, ver `references/validacion.md`. Nunca declares algo correcto sin evidencia ejecutada. Incluye encoding: `node .agents/skills/mojibake/mojibake.js <archivos tocados en la fase>` debe dar `OK` (sin mojibake); si reporta `MOJI`, `--fix` antes de commitear. Si el alcance tiene `MANUAL_*.md` y esta fase tocó UI/backend, compara sus fechas contra el último commit relevante: si están desactualizados, refresca con `guia-total manuales` o sugiéreselo al usuario.
@@ -74,6 +76,8 @@ En `fase: "fin"` deja el resumen final en el log (queda visible hasta la próxim
 5. **Plan de sincronización**: detecta deltas de esquema/registros y redacta `PLAN-SYNC.md`. No ejecutes nada aún.
 6. **Visto bueno y sync**: pide aprobación explícita mostrando el plan. Solo con un "sí" aplicas la sincronización (`references/db-sync.md`).
 7. **Cierre GitHub**: push solo si el usuario lo decide o ya lo autorizó para este ciclo. Sin cambios, sin push. **Actualiza la tarjeta del proyecto** en `GuiaTotal/registro/<slug>.yaml` — esa tarjeta **es** lo que SuitDashboard (pestaña de `MASTER.html`) pinta en su ficha, así que en cada mantenimiento/mejora va al día: `actualizado` (fecha), `proximo_paso` = lo que quedó pendiente tras el ciclo (o "ciclo completo, sin pendientes") y `etapa` si la etapa cambió (`etapa` = **% de avance** de la ficha: `operativa` 100 · `mantenimiento` 90 · `construccion` 60 · `demo` 40 · `registro` 20; `problema` = el «de que trata»). Es la única escritura del ciclo permitida fuera del alcance (decisión 2026-10-11 del usuario). **Si la corrida tocó una skill** (editó `.agents/skills/*/SKILL.md` o `.suit/skills/*/*.yaml`): buscar su sección en `GuiaTotal/MAPA.md`, actualizar el árbol/§ si el comportamiento cambió, añadir entrada al footer, correr `node scripts/gen-mapa-info.js` → `node scripts/check-map-visual.js` (debe dar OK). **Refresca el dashboard**: `node SuitDashboard/scan.js` (regenera `SuitDashboard/data.js`, que es lo que lee la pestaña SuitDashboard de `MASTER.html`); si `data.js` cambió, va en este mismo cierre. **Sin este paso la tarjeta que acabas de actualizar no aparece en el Master** (el fichero sigue con el `data.js` viejo): contadores, etapa/avance, «de que trata» y pendientes quedan desfasados (mismo criterio que la regla «Sincronizar derivados» de `guia-total`).
+
+**Calidad al cierre:** ejecuta `suit-calidad` y aplica su gate antes de dar el ciclo por terminado.
 
 Commit tras cada fase:
 

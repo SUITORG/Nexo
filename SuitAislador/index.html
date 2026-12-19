@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuitAislador · SuitOS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="shell-header">
+    <div class="brand-mark" aria-hidden="true">A</div>
+    <div class="brand-copy">
+      <h1>SuitAislador</h1>
+      <p>Entornos y datos separados, sin apagar el sandbox</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn ghost" id="exportBtn" type="button">Exportar</button>
+      <label class="btn ghost file-btn">Importar<input id="importInput" type="file" accept=".json,application/json"></label>
+      <button class="btn primary" id="newBtn" type="button">+ Nuevo sistema</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="side-top">
+        <span>Sistemas</span>
+        <span class="count" id="projectCount">0</span>
+      </div>
+      <input class="search" id="searchInput" type="search" placeholder="Buscar sistema…" aria-label="Buscar sistema">
+      <div class="project-list" id="projectList"></div>
+      <div class="side-foot">
+        <b>Regla de oro</b>
+        <span>TEST se conserva. PROD usa su propio Supabase. Aquí no se guardan claves.</span>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-icon">◇</div>
+        <h2>Sin sistemas todavía</h2>
+        <p>Agrega el primer sistema que quieras aislar y genera su roadmap.</p>
+        <button class="btn primary" id="emptyNewBtn" type="button">+ Nuevo sistema</button>
+      </div>
+
+      <div id="projectView" hidden>
+        <div class="project-head">
+          <div class="project-heading">
+            <div class="eyebrow">Sistema en aislamiento</div>
+            <h2 id="projectTitle"></h2>
+            <p id="projectSub"></p>
+          </div>
+          <div class="project-actions">
+            <span class="pill" id="projectMode"></span>
+            <span class="pill status" id="projectStatus"></span>
+            <button class="btn small" id="editBtn" type="button">Editar</button>
+            <button class="btn small danger" id="deleteBtn" type="button">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><span>Avance</span><b id="kpiProgress">0%</b><small id="kpiSteps">0 / 14 pasos</small></div>
+          <div class="kpi"><span>Modo</span><b id="kpiMode">—</b><small>paralelo o corte</small></div>
+          <div class="kpi"><span>Bloqueos</span><b id="kpiBlockers">—</b><small>notas abiertas</small></div>
+          <div class="kpi"><span>Responsable</span><b id="kpiOwner">—</b><small>dueño del proceso</small></div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel roadmap-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Roadmap</div>
+                <h3>Pasos de aislamiento</h3>
+              </div>
+              <span class="progress-label" id="roadmapProgress">0 / 14</span>
+            </div>
+            <div class="progress"><i id="progressBar"></i></div>
+            <div class="roadmap" id="roadmapList"></div>
+          </section>
+
+          <aside class="side-panels">
+            <section class="panel">
+              <div class="eyebrow">Entornos</div>
+              <h3>Origen y destino</h3>
+              <dl class="env-list">
+                <div><dt>TEST / SANDBOX</dt><dd id="sourceValue">—</dd></div>
+                <div><dt>PROD</dt><dd id="targetValue">—</dd></div>
+                <div><dt>Creado</dt><dd id="createdValue">—</dd></div>
+              </dl>
+            </section>
+            <section class="panel next-panel">
+              <div class="eyebrow">Siguiente paso</div>
+              <h3 id="nextTitle">—</h3>
+              <p id="nextDesc"></p>
+            </section>
+            <section class="panel">
+              <div class="eyebrow">Notas y bloqueos</div>
+              <h3>Bitácora del sistema</h3>
+              <textarea id="notesInput" rows="5" placeholder="Ej. Falta definir región del Supabase de PROD…"></textarea>
+              <div class="save-hint" id="saveHint">Se guarda en este navegador.</div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="projectDialog">
+    <form method="dialog" id="projectForm">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">SuitAislador</div>
+          <h2 id="dialogTitle">Nuevo sistema</h2>
+        </div>
+        <button class="icon-btn" id="closeDialog" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <input id="fieldId" type="hidden">
+      <label class="field">Nombre
+        <input id="fieldName" required maxlength="80" placeholder="SuitServiHogar">
+      </label>
+      <div class="two-col">
+        <label class="field">Modo
+          <select id="fieldMode">
+            <option value="parallel">Entornos paralelos</option>
+            <option value="cutover">Corte explícito</option>
+          </select>
+        </label>
+        <label class="field">Estado
+          <select id="fieldStatus">
+            <option value="planeado">Planeado</option>
+            <option value="en-curso">En curso</option>
+            <option value="validado">Validado</option>
+            <option value="bloqueado">Bloqueado</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">Origen / TEST
+        <input id="fieldSource" maxlength="120" placeholder="Supabase compartido actual">
+      </label>
+      <label class="field">Destino / PROD
+        <input id="fieldTarget" maxlength="120" placeholder="Nuevo proyecto Supabase">
+      </label>
+      <label class="field">Responsable
+        <input id="fieldOwner" maxlength="80" placeholder="Joel">
+      </label>
+      <label class="field">Notas
+        <textarea id="fieldNotes" rows="3" maxlength="2000" placeholder="Contexto, bloqueos o fecha objetivo…"></textarea>
+      </label>
+      <div class="dialog-note">No guardes claves ni cadenas de conexión aquí. Solo nombres y estado del proceso.</div>
+      <div class="dialog-actions">
+        <button class="btn" id="cancelDialog" type="button">Cancelar</button>
+        <button class="btn primary" type="submit">Guardar sistema</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="suitaislador.js"></script>
+</body>
+</html>

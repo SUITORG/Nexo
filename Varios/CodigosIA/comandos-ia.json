@@ -1,0 +1,146 @@
+{
+  "actualizado": "2026-11-17",
+  "nota": "Los comandos con / son oficiales de la herramienta indicada. ChatGPT y Gemini no tienen comandos de barra oficiales para generar imágenes o videos: sus entradas son prompts que se copian y pegan.",
+  "items": [
+    {
+      "id": "mj-imagine-16-9",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/imagine prompt: [descripción de la escena] --ar 16:9",
+      "desc": "Genera una imagen horizontal. Cambia [descripción] por la escena, sujeto, luz y estilo.",
+      "note": "También acepta --ar 9:16 para vertical y --style raw para menos estilización.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "mj-imagine-vertical",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/imagine prompt: [descripción] --ar 9:16 --style raw",
+      "desc": "Formato vertical para historias, portadas o video. El parámetro --style raw reduce el estilo automático.",
+      "note": "Añade --v 7 si quieres fijar una versión concreta del modelo.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "mj-blend",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/blend",
+      "desc": "Combina de 2 a 5 imágenes en una nueva composición.",
+      "note": "Sube las imágenes cuando Midjourney las pida; no lleva prompt de texto.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "mj-describe",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/describe",
+      "desc": "Convierte una imagen en ideas de prompts para reutilizar su estilo.",
+      "note": "Adjunta o arrastra una imagen al campo de Imagine.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "mj-shorten",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/shorten [tu prompt largo]",
+      "desc": "Analiza un prompt y sugiere una versión más corta.",
+      "note": "Útil para limpiar instrucciones redundantes.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "mj-settings",
+      "tool": "Midjourney",
+      "kind": "Comando oficial",
+      "type": "Foto",
+      "text": "/settings",
+      "desc": "Abre el panel de ajustes de estilo, versión y modo de generación.",
+      "note": "No genera una imagen; cambia la configuración de la cuenta.",
+      "source": "https://docs.midjourney.com/"
+    },
+    {
+      "id": "chatgpt-photo",
+      "tool": "ChatGPT",
+      "kind": "Prompt",
+      "type": "Foto",
+      "text": "Crea una fotografía hiperrealista de [sujeto/escena], con iluminación [tipo de luz], lente [mm], profundidad de campo [baja/media], composición [plano], formato 16:9. Sin texto, logos ni marcas de agua.",
+      "desc": "Prompt para DALL·E o generación de imágenes en ChatGPT. Sustituye los corchetes.",
+      "note": "ChatGPT no usa /imagine; escribe el prompt directamente.",
+      "source": "https://help.openai.com/"
+    },
+    {
+      "id": "chatgpt-product",
+      "tool": "ChatGPT",
+      "kind": "Prompt",
+      "type": "Foto",
+      "text": "Genera una foto de producto de [producto] sobre fondo [color/superficie], iluminación de estudio suave, reflejo sutil, sombra natural, ángulo [frontal/45 grados], estética editorial limpia, alta nitidez, formato cuadrado. Sin texto ni marcas de agua.",
+      "desc": "Ideal para mockups, catálogos y publicaciones de producto.",
+      "note": "Adjunta una foto del producto si quieres conservar su forma exacta.",
+      "source": "https://help.openai.com/"
+    },
+    {
+      "id": "chatgpt-edit",
+      "tool": "ChatGPT",
+      "kind": "Prompt",
+      "type": "Foto",
+      "text": "Edita la imagen adjunta: conserva al sujeto y su rostro, cambia el fondo a [fondo], corrige la iluminación a [hora/tipo], mantén proporciones y textura de piel. No agregues texto ni cambies la identidad.",
+      "desc": "Prompt de edición para una imagen ya existente.",
+      "note": "Adjunta la imagen y sé específico con lo que debe permanecer igual.",
+      "source": "https://help.openai.com/"
+    },
+    {
+      "id": "chatgpt-storyboard",
+      "tool": "ChatGPT",
+      "kind": "Prompt",
+      "type": "Video",
+      "text": "Crea un storyboard de 6 viñetas para un video de [tema]. Cada viñeta debe incluir plano, acción, luz y una frase de cámara. Estilo [cinematográfico/editorial], formato 16:9, sin texto dentro de las imágenes.",
+      "desc": "Úsalo para planear un video antes de generarlo en Veo, Sora u otra herramienta.",
+      "note": "ChatGPT genera las imágenes del storyboard; el video se crea en otra herramienta.",
+      "source": "https://help.openai.com/"
+    },
+    {
+      "id": "veo-cinematic",
+      "tool": "Gemini / Veo",
+      "kind": "Prompt",
+      "type": "Video",
+      "text": "Video cinematográfico de 6 segundos: [sujeto/acción] en [lugar], cámara [movimiento], lente [mm], luz [tipo], ritmo [lento/dinámico], formato 16:9, sin texto ni logos.",
+      "desc": "Prompt base para video en Gemini/Veo. Define sujeto, acción, cámara y duración.",
+      "note": "Para mayor consistencia, adjunta una imagen de referencia si la herramienta lo permite.",
+      "source": "https://gemini.google/overview/video-generation/"
+    },
+    {
+      "id": "veo-product",
+      "tool": "Gemini / Veo",
+      "kind": "Prompt",
+      "type": "Video",
+      "text": "Video publicitario de 5 segundos de [producto] sobre [superficie], cámara orbitando lentamente, luz de estudio, fondo [color], detalle macro, estética premium, formato vertical 9:16, sin texto.",
+      "desc": "Video corto para redes o anuncios de producto.",
+      "note": "Añade la duración exacta si la plataforma la permite.",
+      "source": "https://gemini.google/overview/video-generation/"
+    },
+    {
+      "id": "veo-animate",
+      "tool": "Gemini / Veo",
+      "kind": "Prompt",
+      "type": "Video",
+      "text": "Anima esta imagen: movimiento suave de cámara [acercamiento/paneo], [sujeto] respira/mira a cámara, fondo con [movimiento], luz cinematográfica, 5 segundos, conservar identidad y composición.",
+      "desc": "Prompt de imagen a video para dar movimiento sin cambiar el diseño original.",
+      "note": "Adjunta la imagen y evita pedir cambios de identidad o vestuario.",
+      "source": "https://gemini.google/overview/video-generation/"
+    },
+    {
+      "id": "veo-fpv",
+      "tool": "Gemini / Veo",
+      "kind": "Prompt",
+      "type": "Video",
+      "text": "Toma FPV continua de 6 segundos recorriendo [lugar], cámara rápida pero estable, profundidad, luz natural, estilo documental inmersivo, formato 16:9, sin texto.",
+      "desc": "Para tomas de drone/FPV o recorridos inmersivos.",
+      "note": "Especifica el punto de inicio y final para que el movimiento tenga dirección.",
+      "source": "https://gemini.google/overview/video-generation/"
+    }
+  ]
+}

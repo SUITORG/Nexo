@@ -3,7 +3,7 @@
 > Auto-generado por `scripts/generate-adr-index.js`. **No editar a mano** (regenerar tras crear/modificar entradas).
 > Uso: leer esta tabla primero y abrir solo los archivos citados (ahorra ~48K tokens por tarea deep).
 
-## decisions/ (61 ADRs)
+## decisions/ (63 ADRs)
 
 | ID | Título | Status | Fecha | TL;DR | → refs |
 |---|---|---|---|---|---|
@@ -68,6 +68,8 @@
 | ADR-061 | [SuitGmail — OAuth de usuario (no service_account) + reglas por…](ADR-061-suitgmail-oauth-usuario.md) | Accepted (2026-11-03) | 2026-11-03 | SuitGmail debe leer el Gmail personal de Roberto y producir un semáforo (banco, pagos, luz, agua, teléfono). En el repo ya existe… | - |
 | ADR-062 | [SuitOrgPViaje — planeador de viajes informativo estático](ADR-062-suitorgpviaje-estatico.md) | Accepted (2026-11-12) | 2026-11-12 | El usuario quiere un módulo «Proximo Viaje» en SuitOS Master: dado origen/destinos (multi-destino, sin obligación de regresar al origen),… | 029 |
 | ADR-063 | [SuitAddCrediPatro — buscador de créditos/patrocinios estático con…](ADR-063-suitaddcredipatro-catalogo.md) | Accepted (2026-11-12) | 2026-11-12 | El usuario quiere una herramienta personal: dado su tipo de negocio y zona, recomendar dónde acercarse a solicitar créditos y patrocinios… | 062 |
+| ADR-064 | [Motor de diagnóstico genérico en SuitDiagNegocio](ADR-064-motor-diagnostico-generico.md) | Accepted (2026-11-18) | 2026-11-18 | `SuitDiagNegocio/motor-diagnostico.mjs` generaba el diagnóstico con contenido literal del primer cliente ("Reformas Aranda"): las… | - |
+| ADR-065 | [Pipeline de solicitudes (SuitLead) con operador único](ADR-065-pipeline-solicitudes-suitlead.md) | Accepted (2026-11-18) | 2026-11-18 | El diagnóstico ya se puede completar y entregar, pero no había forma de captar al cliente antes de que existiera su empresa. Se evaluaron… | - |
 
 ## bugs/ (7)
 - [contacto-ispaper-dbengine.md](bugs/contacto-ispaper-dbengine.md) — Bug: El formulario de Contacto muestra contenido de PAPER en cualquier inquilino con…

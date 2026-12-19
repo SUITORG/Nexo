@@ -51,6 +51,12 @@ No trackers fuera de esta lista. Documentos de plan (`plan-*.md`, ADRs, `docs/05
 - [ ] **prompt-reviewer — clusters-seo tono**: description "escribe automático" (`SKILL.md:3`) vs F4 "solo tras aprobación explícita" (`SKILL.md:41`) — alinear. *2026-10-03*
 - [ ] **prompt-reviewer — ruta `Analista_Proy.md`**: analista-proy escribe "donde indique" (`SKILL.md:63`) vs sintesis-proyecto asume `<Proyecto>/Analista_Proy.md` (`SKILL.md:22`) — fijar convención. *2026-10-03*
 
+- [ ] **SuitDiagNegocio ? operaci?n local pendiente**: validar registro/login y flujo de cuestionario contra Supabase; ejecutar `smoke-auth.js` y `smoke-leads.js`; confirmar `db/schema.sql`, RLS, `LEADS_OWNER_EMAIL` y SMTP. El servicio est? en :3022 y la portada ya carga con Supabase conectado (2026-11-23).
+
+- [ ] **SuitAislador ? uso real**: probar exportaci?n/importaci?n, registrar el Supabase PROD de SuitServiHogar y avanzar el roadmap sin apagar TEST (2026-11-24).
+
+- [ ] **SuitAlmacenamiento — pendiente (roadmap)**: implementar almacenamiento local-first + sincronización para Inglés, SuitMisCtas y Compromisos; acceso PC + teléfono con PWA y Supabase nuevo (Auth + RLS). Hoy las tres apps ya funcionan sin internet en su parte local; lo pendiente es la sincronización. Documento: `SuitAlmacenamiento/ROADMAP.md`. *2026-12-14*
+
 ## B. Deuda técnica SuitOS *(absorbida de `tech-debt.yaml`)*
 
 ### 🔴 Crítico / Alto (abiertos)

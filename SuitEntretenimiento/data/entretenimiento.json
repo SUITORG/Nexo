@@ -1,0 +1,2571 @@
+{
+  "generatedAt": "2026-12-17T15:36:08.688Z",
+  "sources": {
+    "google_mx": {
+      "ok": true
+    },
+    "google_us": {
+      "ok": true
+    },
+    "x_mx": {
+      "ok": true
+    },
+    "x_us": {
+      "ok": true
+    },
+    "rt_now": {
+      "ok": true
+    },
+    "rt_upcoming": {
+      "ok": true
+    },
+    "rt_netflix": {
+      "ok": true
+    },
+    "rt_prime": {
+      "ok": true
+    },
+    "rt_apple": {
+      "ok": true
+    },
+    "rt_max": {
+      "ok": true
+    },
+    "rt_series": {
+      "ok": true
+    },
+    "news_us": {
+      "ok": true
+    },
+    "news_mx": {
+      "ok": true
+    },
+    "news_es": {
+      "ok": true
+    },
+    "news_intl": {
+      "ok": true
+    },
+    "news_geo_es": {
+      "ok": true
+    },
+    "news_geo_en": {
+      "ok": true
+    },
+    "news_mty": {
+      "ok": true
+    },
+    "revista_us": {
+      "ok": true
+    },
+    "revista_mx": {
+      "ok": true
+    },
+    "revista_latam": {
+      "ok": true
+    },
+    "openlib": {
+      "ok": true
+    },
+    "gbooks_free": {
+      "ok": true
+    },
+    "eb_free": {
+      "ok": true
+    },
+    "eb_cdmx_free": {
+      "ok": true
+    },
+    "eb_cdmx_theater": {
+      "ok": true
+    },
+    "eb_cdmx_music": {
+      "ok": true
+    },
+    "eb_lv_free": {
+      "ok": true
+    },
+    "eb_lv_music": {
+      "ok": true
+    },
+    "eb_lv_arts": {
+      "ok": true
+    },
+    "eb_sf_music": {
+      "ok": true
+    },
+    "eb_sf_theater": {
+      "ok": true
+    },
+    "efemerides": {
+      "ok": false,
+      "error": "HTTP 429 en https://api.wikimedia.org/feed/v1/wikipedia/es/onthisday/selected/12/17"
+    },
+    "eb_theater": {
+      "ok": true
+    },
+    "eb_music": {
+      "ok": true
+    },
+    "arena_mty": {
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "concerts50": {
+      "ok": true
+    },
+    "fc_east": {
+      "ok": true
+    },
+    "fc_sf": {
+      "ok": true
+    },
+    "fc_free": {
+      "ok": true
+    },
+    "fc_events": {
+      "ok": true
+    },
+    "fc_sf_all": {
+      "ok": true
+    },
+    "fc_free_all": {
+      "ok": true
+    },
+    "fc_events_all": {
+      "ok": true
+    },
+    "fc_alameda": {
+      "ok": true
+    },
+    "fc_oakland": {
+      "ok": true
+    }
+  },
+  "hashtags": {
+    "google_mx": [
+      {
+        "text": "disney",
+        "url": "https://www.google.com/search?q=disney"
+      },
+      {
+        "text": "gaël monfils",
+        "url": "https://www.google.com/search?q=ga%C3%ABl%20monfils"
+      },
+      {
+        "text": "al riyadh - al ittihad",
+        "url": "https://www.google.com/search?q=al%20riyadh%20-%20al%20ittihad"
+      },
+      {
+        "text": "enrique iglesias",
+        "url": "https://www.google.com/search?q=enrique%20iglesias"
+      },
+      {
+        "text": "sam altman",
+        "url": "https://www.google.com/search?q=sam%20altman"
+      },
+      {
+        "text": "musica navideña",
+        "url": "https://www.google.com/search?q=musica%20navide%C3%B1a"
+      },
+      {
+        "text": "iván alonso",
+        "url": "https://www.google.com/search?q=iv%C3%A1n%20alonso"
+      },
+      {
+        "text": "el chapo isidro",
+        "url": "https://www.google.com/search?q=el%20chapo%20isidro"
+      },
+      {
+        "text": "tren interoceánico",
+        "url": "https://www.google.com/search?q=tren%20interoce%C3%A1nico"
+      },
+      {
+        "text": "carlos maroño acosta",
+        "url": "https://www.google.com/search?q=carlos%20maro%C3%B1o%20acosta"
+      }
+    ],
+    "google_us": [
+      {
+        "text": "taylor swift announcement after birthday",
+        "url": "https://www.google.com/search?q=taylor%20swift%20announcement%20after%20birthday"
+      },
+      {
+        "text": "thom tillis",
+        "url": "https://www.google.com/search?q=thom%20tillis"
+      },
+      {
+        "text": "el chapo isidro",
+        "url": "https://www.google.com/search?q=el%20chapo%20isidro"
+      },
+      {
+        "text": "mark warner",
+        "url": "https://www.google.com/search?q=mark%20warner"
+      },
+      {
+        "text": "lsu tigers football",
+        "url": "https://www.google.com/search?q=lsu%20tigers%20football"
+      },
+      {
+        "text": "nvidia stock price today",
+        "url": "https://www.google.com/search?q=nvidia%20stock%20price%20today"
+      },
+      {
+        "text": "knoxville weather",
+        "url": "https://www.google.com/search?q=knoxville%20weather"
+      },
+      {
+        "text": "senator reed",
+        "url": "https://www.google.com/search?q=senator%20reed"
+      },
+      {
+        "text": "al-riyadh vs al-ittihad",
+        "url": "https://www.google.com/search?q=al-riyadh%20vs%20al-ittihad"
+      },
+      {
+        "text": "wolf stock",
+        "url": "https://www.google.com/search?q=wolf%20stock"
+      }
+    ],
+    "x_mx": [
+      {
+        "text": "#KornoYDueñoConEstrella",
+        "url": "https://twitter.com/search?q=%23KornoYDue%C3%B1oConEstrella",
+        "isTag": true
+      },
+      {
+        "text": "#FelizJueves",
+        "url": "https://twitter.com/search?q=%23FelizJueves",
+        "isTag": true
+      },
+      {
+        "text": "Doomsday",
+        "url": "https://twitter.com/search?q=Doomsday",
+        "isTag": false
+      },
+      {
+        "text": "#NavidadEnOaxaca",
+        "url": "https://twitter.com/search?q=%23NavidadEnOaxaca",
+        "isTag": true
+      },
+      {
+        "text": "Marvel",
+        "url": "https://twitter.com/search?q=Marvel",
+        "isTag": false
+      },
+      {
+        "text": "Samuel García",
+        "url": "https://twitter.com/search?q=Samuel%20Garc%C3%ADa",
+        "isTag": false
+      },
+      {
+        "text": "LET ME KNOW",
+        "url": "https://twitter.com/search?q=LET%20ME%20KNOW",
+        "isTag": false
+      },
+      {
+        "text": "Jueves 17",
+        "url": "https://twitter.com/search?q=Jueves%2017",
+        "isTag": false
+      },
+      {
+        "text": "Secret Wars",
+        "url": "https://twitter.com/search?q=Secret%20Wars",
+        "isTag": false
+      },
+      {
+        "text": "Thor",
+        "url": "https://twitter.com/search?q=Thor",
+        "isTag": false
+      },
+      {
+        "text": "#AsambleaLaGranja",
+        "url": "https://twitter.com/search?q=%23AsambleaLaGranja",
+        "isTag": true
+      },
+      {
+        "text": "Loki",
+        "url": "https://twitter.com/search?q=Loki",
+        "isTag": false
+      }
+    ],
+    "x_us": [
+      {
+        "text": "Epstein",
+        "url": "https://twitter.com/search?q=Epstein",
+        "isTag": false
+      },
+      {
+        "text": "Epstein",
+        "url": "https://twitter.com/search?q=Epstein",
+        "isTag": false
+      },
+      {
+        "text": "Lutnick",
+        "url": "https://twitter.com/search?q=Lutnick",
+        "isTag": false
+      },
+      {
+        "text": "Massie",
+        "url": "https://twitter.com/search?q=Massie",
+        "isTag": false
+      },
+      {
+        "text": "Good Thursday",
+        "url": "https://twitter.com/search?q=Good%20Thursday",
+        "isTag": false
+      },
+      {
+        "text": "House of Lords",
+        "url": "https://twitter.com/search?q=House%20of%20Lords",
+        "isTag": false
+      },
+      {
+        "text": "H.R. 185",
+        "url": "https://twitter.com/search?q=H.R.%20185",
+        "isTag": false
+      },
+      {
+        "text": "READ THE BILL",
+        "url": "https://twitter.com/search?q=READ%20THE%20BILL",
+        "isTag": false
+      },
+      {
+        "text": "Happy Friday Eve",
+        "url": "https://twitter.com/search?q=Happy%20Friday%20Eve",
+        "isTag": false
+      },
+      {
+        "text": "Kang Wei",
+        "url": "https://twitter.com/search?q=Kang%20Wei",
+        "isTag": false
+      },
+      {
+        "text": "#Thinkorswim",
+        "url": "https://twitter.com/search?q=%23Thinkorswim",
+        "isTag": true
+      },
+      {
+        "text": "LET ME KNOW",
+        "url": "https://twitter.com/search?q=LET%20ME%20KNOW",
+        "isTag": false
+      }
+    ],
+    "suggested": [
+      "#SuitOrg",
+      "#SaaS",
+      "#PYMES",
+      "#Emprendimiento",
+      "#MarketingDigital",
+      "#InteligenciaArtificial",
+      "#Monterrey",
+      "#MTY",
+      "#NuevoLeon",
+      "#ConciertosMTY",
+      "#TeatroMTY",
+      "#ComediaMTY",
+      "#Cine",
+      "#Estrenos",
+      "#Películas",
+      "#Series",
+      "#Oakland",
+      "#Alameda",
+      "#SanFrancisco",
+      "#BayArea",
+      "#WeekendVibes",
+      "#FreeEvents"
+    ]
+  },
+  "movies": {
+    "now": [
+      {
+        "title": "Avengers: Doomsday",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/KWUJEHn0bhr2K8RrS0d5UioSlPg=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2JkYWJlOGViLTE0MTktNDRmYi1iYTNlLTk5NDNhMDAxYjc4Ny5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/avengers_doomsday",
+        "score": "44",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Los universos chocan y la saga Multiverse comienza su capítulo final en Avengers: Doomsday de Marvel Studios."
+      },
+      {
+        "title": "Dune: Part Three",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/1vJ6_8RUfeMkkpCP3PjRiXXUhWg=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzg4MWE3MjViLTkyMzYtNDg4MS1iOTI1LTAyM2VkYzA4YWFhNS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/dune_part_three",
+        "score": "78",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Dune: Parte Tres se desarrolla casi dos décadas después de que Paul Atreides tomara el control del Imperio."
+      },
+      {
+        "title": "La Gradiva",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/1lmfLgam0dP0lSq2w1GPziBkAFA=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2E2NDVkODU5LTVkZWYtNDI1NC1iMTRkLTZhODQyMzhmZjIwOS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/la_gradiva",
+        "score": "95",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "A la sombra del Vesubio, un grupo de adolescentes franceses en un viaje de estudios a Nápoles luchan con la ansiedad y la alegría de su próxima graduación de la escuela secundaria en medio de las antiguas ruinas de Pompeya."
+      },
+      {
+        "title": "The Day She Returns",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/wDdrxWWhuGQALyyRnBY6kyOjPGU=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzQ1ZmVkODQ0LWNhNTItNDliOS05YTAxLTUzNGRlMTU3MmU3Ny5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/the_day_she_returns",
+        "score": "91",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "The Day She Returns sigue a la actriz Bae Jeongsu (Song Seon-mi), quien, después de haber dejado de actuar después de casarse y divorciarse, regresa a la profesión con un papel en una película independiente."
+      },
+      {
+        "title": "Tutu",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/QnpK0N8pUlfWMGGcFiFsKkjr13E=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2RkMTk1NTAzLThlMTUtNDljYS1iNzkzLThiYTVmOGE3MDMxZS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/tutu_2026",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Desmond Tutu era más que un arzobispo: era una brújula moral, un intrépido defensor de la justicia y un faro global de esperanza."
+      },
+      {
+        "title": "Mother's Pride",
+        "year": 2025,
+        "image": "https://resizing.flixster.com/D-HJsEBR9pAsu0W3ZKHZG7D7VTY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzJhNjEwZGRmLWQ1YTktNGUzZC05ODJmLWVlYWRjNDFlNTdjMC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/mothers_pride",
+        "score": "54",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Del equipo detrás de 'Finding Your Feet' y 'Fisherman's Friends' llega Mother's Pride, una historia sobre la familia Harley que, después de perder a su matriarca, debe unirse para salvar su pub y su pueblo a través del arte de elaborar cerveza."
+      },
+      {
+        "title": "Magic Hour",
+        "year": 2025,
+        "image": "https://resizing.flixster.com/G-I6VG4qSfZ60EBujcFeM9ZkNVU=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzEzOTA2MDMxLTc5Y2MtNDUxYy1iNDg2LWYxMmUyYzQ4MjMxOC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/magic_hour_2025",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Harriet, una cineasta que alguna vez fue prometedora, está atrapada en los suburbios de Nueva Jersey. Alejada de su marido infiel y rechazada por su hija adolescente, se inscribe en secreto en una escuela de cine."
+      },
+      {
+        "title": "The Watcher",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p33724473_v_v12_aa.jpg",
+        "url": "https://www.rottentomatoes.com/m/the_watcher_2026",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "En un Londres lluvioso y nocturno, el fotógrafo clandestino Miles captura obsesivamente retratos morbosos e implacables de extraños desprevenidos. Cuando no los vende, los comparte de forma anónima en línea como \"Rain Catcher\"."
+      },
+      {
+        "title": "From Dust We Spin",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/nQOx74Tx3nifYNz3V4rMpq2UJ20=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzI2YjY1NmNiLTE2YjItNDlmMC05NzQyLTg1MDVkNTIwMzZiNC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/from_dust_we_spin",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Cuando una joven con problemas de Cape Flats conoce a un hombre atormentado por su pasado, desafía los deseos de su madre y toma el volante, entrando en un mundo prohibido de humo, peligro y neumáticos chirriantes."
+      },
+      {
+        "title": "The Christmas Treehouse",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p34535751_v_v12_aa.jpg",
+        "url": "https://www.rottentomatoes.com/m/the_christmas_treehouse",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Cuando Emma regresa a su ciudad natal para Navidad después de años de ausencia, se reencuentra con Ryan, quien nunca se fue."
+      }
+    ],
+    "upcoming": [
+      {
+        "title": "The Angry Birds Movie 3",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/NWaMW4fMoSAsxzqFe0qRc3rx-Cs=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2VmN2Y1NmRmLTEzNGItNGUyZC1hZGRlLTIzMzIzYjkyY2M2NC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/the_angry_birds_movie_3",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "En estas fiestas, un pájaro enojado enfrentará su mayor desafío hasta el momento: sobrevivir a la paternidad... ¡mientras salva el mundo!"
+      },
+      {
+        "title": "King",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/BpJqAlo8PRtq-XJdfji4GQpjqvw=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzU1YzBmNDFmLTJjZGQtNDU0My1iMjU0LTYwM2UyYjg2ZGZhZS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/king_2",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Un asesino mortal navega por el inframundo mientras enfrenta conflictos emocionales de alto riesgo y una relación romántica."
+      },
+      {
+        "title": "Athimanoharam",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/oQGviMMhYWIIoHtPvMgUhznrBFc=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2JkNjI1YzU1LTI3NDYtNDJjMS04YjI1LTRlZmU4YzM4ZjVmYy5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/athimanoharam",
+        "score": null,
+        "platform": null,
+        "isNew": false
+      },
+      {
+        "title": "Werwulf",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/ZYyEV86j-M_2qdmLDQGbY2tLk9s=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzExY2VjZDBjLTJhZWYtNDQ1ZS04YTRhLTQzYTc5N2NjMGQ0Ni5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/werwulf",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Sea testigo de la experiencia más visceral e inquietante de Robert Eggers hasta el momento. Focus Features presenta WERWULF, una desgarradora historia de devoción, condenación y el diablo interior."
+      },
+      {
+        "title": "Artificial",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/Essmqoj5s4VwkMEgR_EleibDdHY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzA0ZTQyM2ZkLTJiYzAtNGEzNi04OTIxLTlhNzQyNzRhZWYwZi5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/artificial_2026",
+        "score": "93",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "De Luca Guadagnino llega la historia de OpenAI y la carrera armamentista de inteligencia artificial de dos décadas."
+      },
+      {
+        "title": "Mr. Irrelevant",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/55IjT1kG6p3GgtpStr0Xj0GRnLU=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2M5NTdhYmRmLTA0YTctNDY2NC1hM2MyLWZhYWFjOTMxMzgxMi5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/mr_irrelevant_2026",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Mr. Irrelevant es la inspiradora historia real de John Tuggle (David Corenswet), el último jugador seleccionado en la última ronda del draft de la NFL de 1983 por los New York Giants."
+      },
+      {
+        "title": "Jumanji: Open World",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/smxrf8dUV2oyGQ4JE438CgzvwSY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzU0MmViZmU1LTNjNTQtNDZkZi05NzY0LWM1NWJmZGUxYjZlZi5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/jumanji_open_world",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Nuestros héroes ya han escapado de las siempre cambiantes junglas de Jumanji, pero esta vez el juego llega a nosotros: Jumanji se libera de su consola y desata su caos en nuestro mundo."
+      },
+      {
+        "title": "Coward",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/9w-_blIYq-_NtFZsrhSRCz9K68U=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzllZmMwYjIwLTU4MDgtNGM0Mi1hNmQ5LWI3ZDZiZTliNmY0My5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/coward_2026",
+        "score": "95",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Rodeados de brutalidad pero unidos por la ternura, dos soldados de la Primera Guerra Mundial encuentran un frágil santuario de amor y arte en medio de las sombras de las trincheras belgas."
+      },
+      {
+        "title": "BTS World Tour 'Arirang' in Jakarta: Live Viewing",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/OYwccnH91D_gwFarpEJrlZzJDs8=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzUxYjJhYjM1LWU4ZGMtNDMzYS05NjAwLWRhZGM5YzRmOTkyYS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/bts_world_tour_arirang_in_jakarta_live_viewing",
+        "score": null,
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Termina el año con un final espectacular: BTS LIVE en cines. El viaje récord continúa mientras la gira histórica de BTS por Asia llega a la pantalla grande."
+      },
+      {
+        "title": "Look Back",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/ITJJ8hcdCoRgWHc3B8x9hRP2FSQ=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzhiZWY4ZDIwLTg5ZWEtNDJkYi04YmQzLTRhMGE1ZDZlZTZkMy5wbmc=",
+        "url": "https://www.rottentomatoes.com/m/look_back_2026",
+        "score": "90",
+        "platform": null,
+        "isNew": false,
+        "synopsis": "Fujino, una confiada estudiante de primaria, dibuja cómics para el periódico de su escuela, ganándose la admiración de sus compañeros de clase."
+      }
+    ],
+    "streaming": [
+      {
+        "title": "Give Me Some Sugah",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/Zs4LFG7VdTAMfPCq-4doF9G7-0c=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzEyM2YzNzM2LTE5NDEtNDBlNi1hZDhiLWQwYmZlN2JmZWViNy5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/give_me_some_sugah",
+        "score": null,
+        "platform": "Netflix",
+        "isNew": false,
+        "synopsis": "Basada en la increíble historia real de Lenore Lindsey, Give Me Some Sugah sigue a la propietaria de una panadería de Chicago que queda sorprendida por un increíble descubrimiento que la inspira a recuperar el tiempo perdido, curar viejas heridas y encontrar u..."
+      },
+      {
+        "title": "I Play Rocky",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/UjpnDitPhEvvYtXNkzdkDuqku84=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzY1NTFmNDY2LThhYzAtNDE4OC04NjQyLTQyMjY4ZjNlMTg0ZC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/i_play_rocky",
+        "score": "87",
+        "platform": "Prime Video",
+        "isNew": false,
+        "synopsis": "La película es una electrizante historia real sobre un actor desconocido con una creencia inquebrantable de que no solo estaba destinado a escribir Rocky, sino que debía ser Rocky Balboa."
+      },
+      {
+        "title": "Way of the Warrior Kid",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/k4eIuXpd7IejpDQHUXCrzR6_nvw=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzBjMjY5MTEwLWRmZjUtNDkzMC05NWJlLWJmOWM0OGUyYzRkMy5wbmc=",
+        "url": "https://www.rottentomatoes.com/m/way_of_the_warrior_kid",
+        "score": "33",
+        "platform": "Apple TV",
+        "isNew": false,
+        "synopsis": "La escuela secundaria ha sido una pesadilla para Marc (Jude Hill), un buen chico que es intimidado por sus compañeros de clase y se siente atrasado en todo, desde lo académico hasta la educación física. a simplemente hacer amigos."
+      },
+      {
+        "title": "The Invite",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/oQP7j5g3mdXhrPzuVM1Kt5yKNbo=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzMyM2E1MzNiLWJjYzgtNDQ1MC05M2Q0LTY2NWJmM2IyYjk4ZC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/the_invite",
+        "score": "95",
+        "platform": "Max",
+        "isNew": false,
+        "synopsis": "El matrimonio de Joe y Angela está en una cuerda floja. Cuando invitan a sus enigmáticos vecinos del piso de arriba a una cena, la noche gira hacia lugares inesperados. ¿Han vuelto a encender la chispa o han encendido la cerilla que lo quema todo?"
+      },
+      {
+        "title": "A Deadly Affair: The Pamela Smart Story",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/cREragcrM3aektafz_VQYeaebaM=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2ZlNGJhYThiLWU1YTktNDFkZi04OTk3LTU3OTZmZTA2ZmQyOC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/a_deadly_affair_the_pamela_smart_story",
+        "score": null,
+        "platform": "Netflix",
+        "isNew": false,
+        "synopsis": "Cuando el marido de Pamela Smart es asesinado, su relación con un estudiante adolescente se vuelve central en un caso que conmueve a la nación en este documental."
+      },
+      {
+        "title": "Paper Tiger",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/IJT4EpxXODTsQiOHcePfrVQvABQ=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2M2MzhlMmRlLWExYzctNGUyNi1hZWVmLTMxMDdhYmE5YjAwMS5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/paper_tiger",
+        "score": "87",
+        "platform": "Prime Video",
+        "isNew": false,
+        "synopsis": "En Nueva York de 1986, un ingeniero ingenuo acepta una propuesta comercial aparentemente lucrativa de su hermano, un ex policía."
+      },
+      {
+        "title": "Mayday",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/hj7aBY7gs2H7icgJ4ym5t7FaczY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzL2U1NTMwYjBhLTI1NmItNDc4MS04ZDNhLWZmNjE1ODNjMTk2MC5wbmc=",
+        "url": "https://www.rottentomatoes.com/m/mayday_2026",
+        "score": "82",
+        "platform": "Apple TV",
+        "isNew": false,
+        "synopsis": "Ryan Reynolds y Kenneth Branagh se unen en \"Mayday\", una comedia de amigos llena de acción que cambia el género y que le da la vuelta al thriller de espías."
+      },
+      {
+        "title": "The End of Oak Street",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/Mlbj6UbMPFounJLEEfUNbetKSbY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzM3MTE0NWI0LTc2YTUtNGNhNC04Mjg4LTdmYjIwMGNjYmQ2Zi5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/the_end_of_oak_street",
+        "score": "86",
+        "platform": "Max",
+        "isNew": false,
+        "synopsis": "Después de que un misterioso evento cósmico arranca Oak Street de los suburbios y transporta su vecindario a un lugar desconocido, la familia Platt pronto descubre que su supervivencia depende de que se mantengan unidos mientras navegan por su ahora irreconoci..."
+      },
+      {
+        "title": "Another Disaster Holiday",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p34800156_v_v11_aa.jpg",
+        "url": "https://www.rottentomatoes.com/m/another_disaster_holiday",
+        "score": null,
+        "platform": "Netflix",
+        "isNew": false,
+        "synopsis": "Cuando el nuevo novio de su ex se gana a sus hijos, el maldito padre Joseph trama un plan caótico para arruinar sus vacaciones usando la luna de miel de su esposa como tapadera perfecta."
+      },
+      {
+        "title": "The Only Living Pickpocket in New York",
+        "year": 2026,
+        "image": "https://resizing.flixster.com/evfWcQHhwx54u5PtgUpFed6Zfs4=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzI2OTVlY2I1LWUxOTctNGY4NS04NTRiLTA0ZmQ2YTRiNGE4NC5qcGc=",
+        "url": "https://www.rottentomatoes.com/m/the_only_living_pickpocket_in_new_york",
+        "score": "97",
+        "platform": "Prime Video",
+        "isNew": false,
+        "synopsis": "Harry Lehman (John Turturro) es un carterista anciano que ejerce su oficio con ganancias cada vez menores en una Nueva York que ha cambiado drásticamente."
+      }
+    ],
+    "series": [
+      {
+        "title": "Unaccustomed Earth",
+        "year": null,
+        "image": "https://resizing.flixster.com/QnP_VrpYNF34Rokhp7SnhRfERng=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvOGM3ZTU3ZGYtMTE5Ny00MDc4LTlhYzYtM2I0MDUzMjAyNzMxLmpwZw==",
+        "url": "https://www.rottentomatoes.com/tv/unaccustomed_earth",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "En una próspera comunidad indio-estadounidense de Cambridge, resurge un romance oculto que provoca conmociones en el grupo cercano y pone a prueba los vínculos culturales, las lealtades y las tradiciones arraigadas."
+      },
+      {
+        "title": "TED: The Animated Series",
+        "year": null,
+        "image": "https://resizing.flixster.com/o00a02c_yRPn5tgB0sncj2XYw44=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvMmM5MzljMzctNzRiYi00YzNiLTlmNmMtOWU2ZDVlZThiNTQxLmpwZw==",
+        "url": "https://www.rottentomatoes.com/tv/ted_the_animated_series",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "Cuando era niño, John Bennett deseaba que su osito de peluche, Ted, viviera. Después de que se agotaron los quince minutos de fama de Ted, él y John empezaron a vivir como dos adorables fumetas con trabajos sin futuro."
+      },
+      {
+        "title": "Southern Charm",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p9897386_b_v12_am.jpg",
+        "url": "https://www.rottentomatoes.com/tv/southern_charm",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "\"Southern Charm\" revela un mundo de exclusividad, dinero y escándalos que se remonta a generaciones de familias en Charleston, Carolina del Sur."
+      },
+      {
+        "title": "General Hospital",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p183893_b_v8_ao.jpg",
+        "url": "https://www.rottentomatoes.com/tv/general_hospital",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "La vida actual de los ciudadanos diversos y en evolución de la ciudad ficticia de Port Charles en el norte del estado de Nueva York."
+      },
+      {
+        "title": "The View",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p184466_b_v12_ah.jpg",
+        "url": "https://www.rottentomatoes.com/tv/the_view",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "Creado en 1997 por la veterana periodista Barbara Walters, \"The View\" es un programa de entrevistas diurno presentado por mujeres, incluidas Whoopi Goldberg, Joy Behar, Sunny Hostin, Sara Haines, Alyssa Farah Griffin y Ana Navarro, y cada una ofrece su visión..."
+      },
+      {
+        "title": "Quiztopia",
+        "year": null,
+        "image": "https://resizing.flixster.com/O5rx_hztB2SURsk0nJddpKXyn3U=/ems.cHJkLWVtcy1hc3NldHMvdHZzZXJpZXMvMWM2MDA2NjYtMWM3ZS00MDVkLWJmOGYtMzQ5NWYwMTgxOGRiLmpwZw==",
+        "url": "https://www.rottentomatoes.com/tv/quiztopia",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "Ganar: cualquier deseo concedido; perder: trabajo forzoso; Cuando una chica amargada y unos rebeldes atacan al presentador icónico de un concurso nacional, un Japón alternativo se sume en el caos."
+      },
+      {
+        "title": "The Tonight Show Starring Jimmy Fallon",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p9898935_b_v12_ai.jpg",
+        "url": "https://www.rottentomatoes.com/tv/the_tonight_show_starring_jimmy_fallon",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "Proveniente del Rockefeller Center en el corazón de la ciudad de Nueva York, Jimmy se ha propuesto como misión asegurarse de que los espectadores terminen el día con una sonrisa; cada noche de la semana, recibe invitados de primer nivel, desde estrellas de cin..."
+      },
+      {
+        "title": "Jimmy Kimmel Live!",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p184869_b_v12_af.jpg",
+        "url": "https://www.rottentomatoes.com/tv/jimmy_kimmel_live",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "El comediante ganador del Emmy Jimmy Kimmel ofrece fragmentos de comedia y da la bienvenida a invitados que incluyen otros cómicos, celebridades, atletas y músicos, así como también gente común con historias personales inusuales o convincentes."
+      },
+      {
+        "title": "The Drew Barrymore Show",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p18629596_b_v12_af.jpg",
+        "url": "https://www.rottentomatoes.com/tv/the_drew_barrymore_show",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "Drew Barrymore presenta historias de interés humano, invitados famosos, segmentos de estilo de vida y artículos de campo, todos impulsados ​​por su contagioso estilo de humor y optimismo."
+      },
+      {
+        "title": "Jeopardy!",
+        "year": null,
+        "image": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p184056_b_v12_aa.jpg",
+        "url": "https://www.rottentomatoes.com/tv/jeopardy",
+        "score": null,
+        "platform": null,
+        "isNew": true,
+        "synopsis": "\"¡Peligro!\" es un programa de juegos clásico, con un giro. Primero se dan las respuestas y los concursantes hacen las preguntas."
+      }
+    ],
+    "books": [
+      {
+        "key": "/works/OL45015719W",
+        "title": "Geschichten aus der Dämmerung",
+        "author": "Fabienne Siegmund, M. W. Ludwig, Stefanie Bender, Sameena Jehanzeb, Christina Löw, Melanie Vogltanz, Jenny Wood, Christin C. Mittler",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15182827-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL45015719W",
+        "synopsis": "In elf Erzählungen tritt Fabienne Siegmund über die Bürgersteigkante des Möglichen hinaus und wirft einen Blick hinder die Schleier, die Wunder verbergen. ¿Cómo podemos detener un Krake y un astronauta?",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL34523727W",
+        "title": "Love and Other Curses",
+        "author": "Annaliese Avery",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/13323967-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL34523727W",
+        "synopsis": "Por el Reino. Por la magia. Y por amor. . . Aurelia Wycherley ha encontrado a alguien a quien vincular su magia: su enigmático antiguo enemigo, Jules Nightly. Ahora, se dirigen a la universidad aquelarre para aprender magia avanzada.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL44226525W",
+        "title": "Persona",
+        "author": "Aoife Josie Clements",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15131130-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL44226525W",
+        "synopsis": "Una mujer trans descubre pornografía de sí misma que no recuerda haber hecho, solo para encontrarse conducida a un mal inimaginablemente más profundo. Una reclusa salvaje descubre un inquietante vídeo porno en Internet de lo que parece ser ella misma.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL45324745W",
+        "title": "Oceanforged",
+        "author": "Amelia Mellor",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15217960-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL45324745W",
+        "synopsis": "Del autor del best seller La librería más grande del mundo llega la segunda entrega de una serie de aventuras de fantasía épica en la tradición de Skandar y Percy Jackson.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL45291162W",
+        "title": "The Writers Retreat",
+        "author": "Victoria Brownlee",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15217028-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL45291162W",
+        "synopsis": "Un thriller perversamente retorcido y atmosférico ambientado en un retiro de escritores en el sur de Francia, The Writers Retreat es Knives Out y The Safe Place de Anna Downes de una nueva y emocionante voz en el espacio del thriller/misterio.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL45283611W",
+        "title": "KYOTO lo sguardo del drago",
+        "author": "Hélène Blignaut",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15216769-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL45283611W",
+        "synopsis": "Un thriller de fantasía, entra en una película, dal lusso degli boat di Portofino ai ruderi di un antico castello in Giappone. El precioso pugnale del demonio samurái Nobunaga es comparado.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL44704881W",
+        "title": "Ronnie Revenge",
+        "author": "Lori Randolph",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15174383-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL44704881W",
+        "synopsis": "Ronnie y Connie bajaron del cielo para rescatar a dos niñas que habían sido secuestradas por motociclistas. Ronnie, el ángel duro, y Connie, la bienhechora, se unen para acabar con una banda de motociclistas malos.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL44704950W",
+        "title": "The Silly Kitty Journal",
+        "author": "Lori Randolph",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15158447-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL44704950W",
+        "synopsis": "escribe lo que quieras en él.",
+        "isNew": false
+      },
+      {
+        "key": "/works/OL45102192W",
+        "title": "Crown of War and Shadow",
+        "author": "J. R. Ward",
+        "year": 2026,
+        "image": "https://covers.openlibrary.org/b/id/15206474-L.jpg",
+        "platform": "Open Library",
+        "url": "https://openlibrary.org/works/OL45102192W",
+        "synopsis": "En plena noche, las pasiones aumentan y los imperios caen. Bienvenidos a Reinos de la Brújula. El Fulcrum está fallando y los demonios se están infiltrando en el mundo de los mortales, acechando en la noche. Nadie está a salvo. Especialmente no Sorrel.",
+        "isNew": false
+      }
+    ],
+    "free": [
+      {
+        "title": "La Regenta",
+        "author": "Leopoldo Alas «Clarín»",
+        "year": "1884",
+        "image": "https://books.google.com/books/content?id=0d8AAAAAMAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=0d8AAAAAMAAJ",
+        "synopsis": "Ana Ozores, casada con un juez mayor, vive un conflicto entre el deseo y las convenciones sociales.",
+        "isNew": false
+      },
+      {
+        "title": "Fortunata y Jacinta",
+        "author": "Benito Pérez Galdós",
+        "year": "1929",
+        "image": "https://books.google.com/books/content?id=FHo93Qo51WMC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=FHo93Qo51WMC",
+        "synopsis": "Dos mujeres de mundos distintos se cruzan en la España del siglo XIX.",
+        "isNew": true
+      },
+      {
+        "title": "Don Juan Tenorio",
+        "author": "José Zorrilla",
+        "year": "1929",
+        "image": "https://books.google.com/books/content?id=xVLB1i7PcIEC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=xVLB1i7PcIEC",
+        "synopsis": "El burlador don Juan desafía a Dios, al amor y a la muerte.",
+        "isNew": false
+      },
+      {
+        "title": "El burlador de Sevilla",
+        "author": "Tirso de Molina",
+        "year": "1728",
+        "image": "https://books.google.com/books/content?id=ZAdGAAAAcAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=ZAdGAAAAcAAJ",
+        "synopsis": "Don Juan engaña a mujeres y desafía las normas; obra fundacional del mito.",
+        "isNew": false
+      },
+      {
+        "title": "El burlador de Sevilla",
+        "author": "Tirso de Molina",
+        "year": "1728",
+        "image": "https://books.google.com/books/content?id=wIRkAAAAcAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=wIRkAAAAcAAJ",
+        "synopsis": "Don Juan engaña a mujeres y desafía las normas; obra fundacional del mito.",
+        "isNew": false
+      },
+      {
+        "title": "La Celestina",
+        "author": "Fernando de Rojas",
+        "year": "1913",
+        "image": "https://books.google.com/books/content?id=1BZtxlzDBMYC&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=1BZtxlzDBMYC",
+        "synopsis": "Calisto y Melibea se enamoran con la ayuda de Celestina, una alcahueta trágica.",
+        "isNew": false
+      },
+      {
+        "title": "La vida es sueño",
+        "author": "Pedro Calderón de la Barca",
+        "year": "1929",
+        "image": "https://books.google.com/books/content?id=tx9UAAAAYAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=tx9UAAAAYAAJ",
+        "synopsis": "Segismundo, príncipe encerrado, cuestiona la libertad, el destino y los sueños.",
+        "isNew": true
+      },
+      {
+        "title": "Pepita Jiménez",
+        "author": "Juan Valera",
+        "year": "1884",
+        "image": "https://books.google.com/books/content?id=qjs-AQAAMAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=qjs-AQAAMAAJ",
+        "synopsis": "Un seminarista se debate entre su vocación y el amor por Pepita.",
+        "isNew": false
+      },
+      {
+        "title": "María",
+        "author": "Jorge Isaacs",
+        "year": "1890",
+        "image": "https://books.google.com/books/content?id=D-kXxEf5_C8C&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=D-kXxEf5_C8C",
+        "synopsis": "El amor de Efraín y María en el paisaje del Cauca, novela romántica colombiana.",
+        "isNew": false
+      },
+      {
+        "title": "Campos de Castilla",
+        "author": "Antonio Machado",
+        "year": "1912",
+        "image": "https://books.google.com/books/content?id=7sY3AQAAMAAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_gdata",
+        "platform": "Google Books · Gratis",
+        "url": "https://books.google.com/books?id=7sY3AQAAMAAJ",
+        "synopsis": "Poemas sobre Castilla, el paisaje, la memoria y la condición humana.",
+        "isNew": false
+      }
+    ]
+  },
+  "monterrey": [
+    {
+      "title": "Enjambre",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "venue": "Auditorio Banamex",
+      "city": "Monterrey",
+      "category": "Concierto",
+      "url": "https://concerts50.com/es/show/enjambre-in-monterrey-tickets-dec-17-2026",
+      "image": "https://concerts50.com/uploads/artist/ab/0e/enjambre/original_image/enjambre.jpg?v=6oj2ezkm",
+      "source": "Concerts50"
+    },
+    {
+      "title": "Grupo Frontera Monterrey",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Concierto",
+      "url": "https://concerts50.com/es/show/grupo-frontera-in-monterrey-tickets-dec-17-2026",
+      "image": "https://concerts50.com/uploads/artist/dc/d2/grupo-frontera/original_image/grupo-frontera.jpg?v=a639aagb",
+      "source": "Concerts50"
+    },
+    {
+      "title": "Old Jimmy's Holiday Barbecue",
+      "date": "2026-12-17",
+      "time": "",
+      "venue": "Old Jimmy's BBQ #TampiquitoTx",
+      "city": "San Pedro Garza García",
+      "category": "Teatro",
+      "free": false,
+      "url": "https://www.eventbrite.com.mx/e/old-jimmys-holiday-barbecue-tickets-2004449269724",
+      "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F606843979%2F253677729303%2F1%2Foriginal.20221129-155741?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C1441%2C3024%2C1512&s=d57f72e0c2bb422594f50b9ada35d57e",
+      "source": "Eventbrite"
+    },
+    {
+      "title": "Grupo Frontera Monterrey",
+      "date": "2026-12-18",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Concierto",
+      "url": "https://concerts50.com/es/show/grupo-frontera-in-monterrey-tickets-dec-18-2026",
+      "image": "https://concerts50.com/uploads/artist/dc/d2/grupo-frontera/original_image/grupo-frontera.jpg?v=a639aagb",
+      "source": "Concerts50"
+    },
+    {
+      "title": "KURABU FEST \"LA POSADA OTAKU\" X-MAS EDITION",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Casa Vernácula",
+      "city": "Monterrey",
+      "category": "Teatro",
+      "free": false,
+      "url": "https://www.eventbrite.com.mx/e/kurabu-fest-la-posada-otaku-x-mas-edition-tickets-2005516304253",
+      "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198759987%2F1558548701893%2F1%2Foriginal.20261126-214532?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.463&fp-y=0.012&s=af2341e0b651cd8d59edda830462c0c1",
+      "source": "Eventbrite"
+    },
+    {
+      "title": "POSADA TUMBADA ❄️",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "C. Juárez 304",
+      "city": "Cadereyta Jiménez",
+      "category": "Teatro",
+      "free": false,
+      "url": "https://www.eventbrite.com.mx/e/posada-tumbada-tickets-2005559083206",
+      "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198811554%2F2992885516650%2F1%2Foriginal.20261128-004722?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=184fae082420f20a032364c0727846ab",
+      "source": "Eventbrite"
+    },
+    {
+      "title": "Los Palominos",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "venue": "Escenario GNP Seguros",
+      "city": "Monterrey",
+      "category": "Concierto",
+      "url": "https://concerts50.com/es/show/los-palominos-in-monterrey-tickets-dec-19-2026",
+      "image": "https://concerts50.com/uploads/artist/0e/1e/los-palominos/original_image/los-palominos.jpg?v=33hizagz",
+      "source": "Concerts50"
+    },
+    {
+      "title": "Camila Monterrey",
+      "date": "2026-12-24",
+      "time": "21:00",
+      "venue": "Domo Care",
+      "city": "Monterrey",
+      "category": "Concierto",
+      "url": "https://concerts50.com/es/show/camila-in-monterrey-tickets-dec-24-2026",
+      "image": "https://concerts50.com/uploads/artist/f5/9f/camila/original_image/camila.jpg?v=91f64jz5",
+      "source": "Concerts50"
+    }
+  ],
+  "arenaMonterrey": [
+    {
+      "title": "BANDA MS - SOMOS MS TOUR 2026",
+      "date": "2026-11-21",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/BKgZLfzFc5Mm1nTelBQqBw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "LOS PAYASÓNICOS-25 ANIVERSARIO",
+      "date": "2026-11-29",
+      "time": "18:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/nJgQMGTy-bxuxreQObZBig",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "YANDEL SINFÓNICO",
+      "date": "2026-11-30",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/-hPOfxLqhRFLpurjAC9XKg",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "MORAT - YEM WORLD TOUR",
+      "date": "2026-12-02",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/gzPoyHC8mSyHHIBvvkCylA",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "MORAT - YEM WORLD TOUR",
+      "date": "2026-12-03",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/4zKjTCX-ir65VjcXK5IcOA",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "MORAT - YEM WORLD TOUR",
+      "date": "2026-12-04",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/F1EVizizBHyX8lK6DRIUcQ",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "EDÉN MUÑOZ EN CONCIERTO",
+      "date": "2026-12-05",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/WQ0VemNOffLYv7f5vUpYew",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "NAVIDAD CON LARA CAMPOS",
+      "date": "2026-12-06",
+      "time": "17:30",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/-BUpox0Kbyf44C1tKBZFZg",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "SOY LUNA EL ULTIMO TOUR",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/mhQeJfK3tU60w6Um-YhRdw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "AEW DYNAMITE & COLLISION",
+      "date": "2026-12-09",
+      "time": "18:30",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/odus6xZTs2byVCpucxm-Ag",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "SIN BANDERA: ESCENAS TOUR",
+      "date": "2026-12-10",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/Y48a2yGtVKMRebnjmv-1iQ",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "JESSE & JOY ¿CON QUIEN SE QUEDA EL RENO?",
+      "date": "2026-12-11",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/Ezm7zY2HZxRJCKf1GGTJhw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "ALEJANDRA GUZMÁN",
+      "date": "2026-12-12",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/hCY5ufcTnU8j0mgLqYTW5g",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "DEEP PURPLE",
+      "date": "2026-12-13",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/wBQtvaw0vRL0L06JEV5cnw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "GRUPO FRONTERA",
+      "date": "2026-12-16",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/P1XfVDiznPUI-fkc2XUsow",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "GRUPO FRONTERA",
+      "date": "2026-12-17",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/EFNNdPB1tHulryRTaCQldQ",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "GRUPO FRONTERA",
+      "date": "2026-12-18",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/Qh5DCTGYb-alpHhygOTDQw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "LA FIRMA - LA LLAMADA VI",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/UC7BBgICLn1Bj546rRhlAg",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "FUERZA REGIDA",
+      "date": "2027-01-11",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/I226IUq2pNHbZnb4BetZRw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "FUERZA REGIDA",
+      "date": "2027-01-12",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/PrP0IqQaFAZBPwxvj3XTKA",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "FUERZA REGIDA",
+      "date": "2027-01-14",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/27ZqMoFjxX7zzDeJJVRLcw",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "FUERZA REGIDA",
+      "date": "2027-01-15",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/J2wp1FDzU-8sDZD9tOgeNQ",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "FUERZA REGIDA",
+      "date": "2027-01-16",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/ylWylzp0SVDokLmABIjoXA",
+      "source": "Arena Monterrey"
+    },
+    {
+      "title": "BINOMIO DE ORO Y SUS VOCES DE ORO",
+      "date": "2027-01-30",
+      "time": "21:00",
+      "venue": "Arena Monterrey",
+      "city": "Monterrey",
+      "category": "Arena",
+      "url": "https://www.superboletos.com/landing-evento/I6Y5Pv8IZA7htbLEO5N0Pw",
+      "source": "Arena Monterrey"
+    }
+  ],
+  "bayArea": [
+    {
+      "title": "“Rush Hour Comedy Night” w/ SFs Best Black & Asian Comedians (The Function)",
+      "date": "2026-12-18T19:00",
+      "end": "2026-12-18T22:00",
+      "time": "19:00",
+      "city": "San Francisco",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/rush-hour-comedy-night-w-sfs-best-black-asian-comedians-the-function-140/",
+      "source": "FunCheap Free"
+    },
+    {
+      "title": "“The Stoner Comedy Jam” Friday Nights (SF)",
+      "date": "2026-12-18T20:00",
+      "end": "2026-12-18T21:30",
+      "time": "20:00",
+      "city": "San Francisco",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/the-stoner-comedy-jam-friday-nights-sf-195/",
+      "source": "FunCheap Free"
+    },
+    {
+      "title": "\"Lindy in the Park\" Swing Dance Party (Golden Gate Park)",
+      "date": "2026-12-20T11:00",
+      "end": "2026-12-20T14:00",
+      "time": "11:00",
+      "city": "San Francisco",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/lindy-in-the-park-swing-dance-party-golden-gate-park-284/",
+      "source": "FunCheap SF"
+    },
+    {
+      "title": "\"HellaSecret\" Speakeasy Comedy Show & Cocktail Night (Oakland)",
+      "date": "2026-12-20T18:00",
+      "end": "2026-12-20T19:30",
+      "time": "18:00",
+      "city": "Oakland",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/hellasecret-speakeasy-comedy-show-cocktail-night-oakland-48/",
+      "source": "FunCheap East Bay"
+    },
+    {
+      "title": "SF's 20th Annual City-Wide Kwanzaa Celebration (2026-2027)",
+      "date": "2026-12-26T18:00",
+      "end": "2026-12-26T22:00",
+      "time": "18:00",
+      "city": "San Francisco",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/sfs-20th-annual-citywide-kwanzaa-celebration-20262027/",
+      "source": "FunCheap SF"
+    },
+    {
+      "title": "\"Oakland First Fridays\" Street Festival",
+      "date": "2027-01-01T17:00",
+      "end": "2027-01-01T21:30",
+      "time": "17:00",
+      "city": "Oakland",
+      "price": "GRATIS",
+      "free": true,
+      "url": "https://sf.funcheap.com/oakland-first-fridays-street-festival-87/",
+      "source": "FunCheap East Bay"
+    }
+  ],
+  "cities": {
+    "Monterrey": [
+      {
+        "title": "Enjambre",
+        "date": "2026-12-17",
+        "time": "21:00",
+        "venue": "Auditorio Banamex",
+        "city": "Monterrey",
+        "category": "Concierto",
+        "url": "https://concerts50.com/es/show/enjambre-in-monterrey-tickets-dec-17-2026",
+        "image": "https://concerts50.com/uploads/artist/ab/0e/enjambre/original_image/enjambre.jpg?v=6oj2ezkm",
+        "source": "Concerts50"
+      },
+      {
+        "title": "Grupo Frontera Monterrey",
+        "date": "2026-12-17",
+        "time": "21:00",
+        "venue": "Arena Monterrey",
+        "city": "Monterrey",
+        "category": "Concierto",
+        "url": "https://concerts50.com/es/show/grupo-frontera-in-monterrey-tickets-dec-17-2026",
+        "image": "https://concerts50.com/uploads/artist/dc/d2/grupo-frontera/original_image/grupo-frontera.jpg?v=a639aagb",
+        "source": "Concerts50"
+      },
+      {
+        "title": "Old Jimmy's Holiday Barbecue",
+        "date": "2026-12-17",
+        "time": "",
+        "venue": "Old Jimmy's BBQ #TampiquitoTx",
+        "city": "San Pedro Garza García",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/old-jimmys-holiday-barbecue-tickets-2004449269724",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F606843979%2F253677729303%2F1%2Foriginal.20221129-155741?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C1441%2C3024%2C1512&s=d57f72e0c2bb422594f50b9ada35d57e",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Grupo Frontera Monterrey",
+        "date": "2026-12-18",
+        "time": "21:00",
+        "venue": "Arena Monterrey",
+        "city": "Monterrey",
+        "category": "Concierto",
+        "url": "https://concerts50.com/es/show/grupo-frontera-in-monterrey-tickets-dec-18-2026",
+        "image": "https://concerts50.com/uploads/artist/dc/d2/grupo-frontera/original_image/grupo-frontera.jpg?v=a639aagb",
+        "source": "Concerts50"
+      },
+      {
+        "title": "KURABU FEST \"LA POSADA OTAKU\" X-MAS EDITION",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Casa Vernácula",
+        "city": "Monterrey",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/kurabu-fest-la-posada-otaku-x-mas-edition-tickets-2005516304253",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198759987%2F1558548701893%2F1%2Foriginal.20261126-214532?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.463&fp-y=0.012&s=af2341e0b651cd8d59edda830462c0c1",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "POSADA TUMBADA ❄️",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "C. Juárez 304",
+        "city": "Cadereyta Jiménez",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/posada-tumbada-tickets-2005559083206",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198811554%2F2992885516650%2F1%2Foriginal.20261128-004722?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=184fae082420f20a032364c0727846ab",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Los Palominos",
+        "date": "2026-12-19",
+        "time": "21:00",
+        "venue": "Escenario GNP Seguros",
+        "city": "Monterrey",
+        "category": "Concierto",
+        "url": "https://concerts50.com/es/show/los-palominos-in-monterrey-tickets-dec-19-2026",
+        "image": "https://concerts50.com/uploads/artist/0e/1e/los-palominos/original_image/los-palominos.jpg?v=33hizagz",
+        "source": "Concerts50"
+      },
+      {
+        "title": "Camila Monterrey",
+        "date": "2026-12-24",
+        "time": "21:00",
+        "venue": "Domo Care",
+        "city": "Monterrey",
+        "category": "Concierto",
+        "url": "https://concerts50.com/es/show/camila-in-monterrey-tickets-dec-24-2026",
+        "image": "https://concerts50.com/uploads/artist/f5/9f/camila/original_image/camila.jpg?v=91f64jz5",
+        "source": "Concerts50"
+      }
+    ],
+    "CDMX": [
+      {
+        "title": "Cata de Mezcal y Salsa Night en Ciudad de México.",
+        "date": "2026-12-17",
+        "time": "",
+        "venue": "Av Sonora y Parque España",
+        "city": "Mexico City",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/cata-de-mezcal-y-salsa-night-en-ciudad-de-mexico-tickets-1992012061700",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1187051499%2F1772087512903%2F1%2Foriginal.20260616-183835?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f34a9e03943f001aea6382b472500c7a",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "FINAL RITUAL",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Primitivo Club",
+        "city": "CDMX",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/final-ritual-tickets-2005112286826",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198376632%2F2751667732671%2F1%2Foriginal.20261120-071804?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=b1e92aa94556383862f0c09d165a5964",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Función teatral con causa \"Regalos\" | Escena Abierta Teatro Inclusivo A.C.",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Foro Cultural Coyoacanense Hugo Argüelles",
+        "city": "Ciudad de México",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/funcion-teatral-con-causa-regalos-escena-abierta-teatro-inclusivo-ac-tickets-2006353212468",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199517060%2F572070288431%2F1%2Foriginal.20261209-232016?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.518&fp-y=0.615&s=67f51e784da397246e9f2df39a49cc36",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "INTI : EL CAMINO DEL SOL",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Casa Kumbhaka",
+        "city": "Ciudad de México",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/inti-el-camino-del-sol-tickets-2005722332489",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199014027%2F1928744639953%2F1%2Foriginal.20261201-202641?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C147%2C1280%2C640&s=49e853eccab87c9bc46b64b82d59157c",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Posada tributo a Muse",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "El Hijo Del Cuervo",
+        "city": "CDMX",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/posada-tributo-a-muse-tickets-2005575591583",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198835300%2F2330141476083%2F1%2Foriginal.20261128-185250?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ee74aacbef0754f45607ec1456479269",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Conciertos Struttin' presenta: Jazz Singers Pt. 2",
+        "date": "2026-12-19",
+        "time": "",
+        "venue": "Struttin Jazz lab",
+        "city": "Ciudad de México",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/conciertos-struttin-presenta-jazz-singers-pt-2-tickets-2005560560625",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199443600%2F2629709650501%2F1%2Foriginal.20261208-223342?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.888&fp-y=0.41&s=703fa44ee60334a902e34347f313e9e1",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Cuchillos de Seda con Kika Brava, Spicy Magnolia, y Purrlette",
+        "date": "2026-12-19",
+        "time": "",
+        "venue": "Voltaire MX",
+        "city": "Ciudad de México",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/cuchillos-de-seda-con-kika-brava-spicy-magnolia-y-purrlette-tickets-2005555407211",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198806358%2F635556428213%2F1%2Foriginal.20261127-220516?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.476&fp-y=0.108&s=36817a2015c23ea9b9979b0d1252bf6e",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "El Cascanueces",
+        "date": "2026-12-19",
+        "time": "",
+        "venue": "Teatro 11 de julio",
+        "city": "Ciudad de México",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com.mx/e/el-cascanueces-tickets-2004770145472",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197849222%2F3002878893013%2F1%2Foriginal.20261112-150806?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f620cc473de6238eeecea4e763f529c7",
+        "source": "Eventbrite"
+      }
+    ],
+    "Las Vegas": [
+      {
+        "title": "Laughing & Soul",
+        "date": "2026-12-17",
+        "time": "",
+        "venue": "217 Las Vegas Blvd N",
+        "city": "Las Vegas",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/laughing-soul-tickets-2004780846479",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197858432%2F3017829188610%2F1%2Foriginal.20261112-170319?crop=focalpoint&fit=crop&h=200&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=caee8574e283c695d6da8546eaf22bc9",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Pao Sáenz Art - Open Studio at Arts After Dark Gallery LV",
+        "date": "2026-12-17",
+        "time": "",
+        "venue": "1551 S Commerce St",
+        "city": "Las Vegas",
+        "category": "Artes",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/pao-saenz-art-open-studio-at-arts-after-dark-gallery-lv-tickets-1999174995227",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192190345%2F295236805598%2F1%2Foriginal.20260829-191655?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=0a30ccbf4f6a5dddb4d58ac7224c558e",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Merry KISSmas Show",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Copa Room",
+        "city": "Las Vegas",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/merry-kissmas-show-tickets-2004789660843",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197873397%2F3009875787812%2F1%2Foriginal.20261112-201808?crop=focalpoint&fit=crop&h=200&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=3c218894e86e7556289a92c25ee9e310",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "The Corner Open Mic Series: CommUNITY",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "West Las Vegas Arts Center",
+        "city": "Las Vegas",
+        "category": "Artes",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/the-corner-open-mic-series-community-tickets-2002084620996",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194121232%2F291581670509%2F1%2Foriginal.20260922-172714?crop=focalpoint&fit=crop&w=450&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=34e7d0fcba100e333afc9f87ff08abf7",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Werk Of Art: Sip & Paint + Dine N’ Drag Show",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Hamburger Mary's Las Vegas",
+        "city": "Las Vegas",
+        "category": "Artes",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/werk-of-art-sip-paint-dine-n-drag-show-registration-2003917686745",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196650257%2F195755509222%2F1%2Foriginal.20261027-014426?crop=focalpoint&fit=crop&w=450&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.498&fp-y=0.753&s=4a0a5ba1b87cba4b162ea41a68f7dcdd",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Witchmas Party Winter Solstice Yule Celebration",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "The Lexi Las Vegas",
+        "city": "Las Vegas",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/witchmas-party-winter-solstice-yule-celebration-tickets-2005552216668",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198799024%2F377713181983%2F1%2Foriginal.20261127-185917?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=87e35835d6691c00f4338470f846e8dc",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Jack Frost Life Drawing Event hosted by DrawingClubLV",
+        "date": "2026-12-20",
+        "time": "",
+        "venue": "777 Card Factory",
+        "city": "Las Vegas",
+        "category": "Artes",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/jack-frost-life-drawing-event-hosted-by-drawingclublv-tickets-2006548684129",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199633363%2F99602520043%2F1%2Foriginal.20261211-175430?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.468&fp-y=0.14&s=3512c8f250b017a4385644ee51093272",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Market in the Alley at The Arts District",
+        "date": "2026-12-20",
+        "time": "",
+        "venue": "1326 S Main St",
+        "city": "Las Vegas",
+        "category": "Artes",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/market-in-the-alley-at-the-arts-district-tickets-1997287215828",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1187137010%2F1481869035413%2F1%2Foriginal.20260617-193858?w=450&auto=format%2Ccompress&q=75&sharp=10&s=edc7923c466aa1b9009c09c4b1a6c3e4",
+        "source": "Eventbrite"
+      }
+    ],
+    "San Francisco": [
+      {
+        "title": "2026 Punk Art Holiday Party: 4th Annual Bat Show (SF)",
+        "date": "2026-12-17T17:00",
+        "end": "2026-12-17T23:00",
+        "time": "17:00",
+        "city": "San Francisco",
+        "price": "GRATIS",
+        "free": true,
+        "url": "https://sf.funcheap.com/2026-punk-art-holiday-party-4th-annual-bat-show-sf/",
+        "source": "FunCheap Free"
+      },
+      {
+        "title": "4th Annual Bat Show 2026: Nocturnal Emissions & Holiday Havoc (111 Minna)",
+        "date": "2026-12-17T17:00",
+        "end": "2026-12-17T22:00",
+        "time": "17:00",
+        "city": "San Francisco",
+        "price": "GRATIS",
+        "free": true,
+        "url": "https://sf.funcheap.com/4th-annual-bat-show-2026-nocturnal-emissions-holiday-havoc-111-minna/",
+        "source": "FunCheap Free"
+      },
+      {
+        "title": "BROWN SUGA: A Night of Neo-Soul & R&B with DJ SM - Meski SF",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Meski",
+        "city": "San Francisco",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/brown-suga-a-night-of-neo-soul-rb-with-dj-sm-meski-sf-tickets-2005726235162",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199018078%2F2506834735111%2F1%2Foriginal.20261201-211711?w=512&auto=format%2Ccompress&q=75&sharp=10&rect=0%2C0%2C2160%2C1080&s=9071f3916166846084e8b8a922b5529a",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Cheaper Than Therapy, Stand-up Comedy: Fri, Dec 18 @ 7:45pm",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Cheaper Than Therapy",
+        "city": "San Francisco",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/cheaper-than-therapy-stand-up-comedy-fri-dec-18-745pm-tickets-1999357490074",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1090343133%2F116914461243%2F1%2Foriginal.20250807-105758?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=0da149c49a2e44708fcc86a8e287157f",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "Dance Fridays Holiday Party LIVE Salsa Dancing, Bachata, Cumbia & Lessons",
+        "date": "2026-12-18",
+        "time": "",
+        "venue": "Dance Fridays",
+        "city": "San Francisco",
+        "category": "Música",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/dance-fridays-holiday-party-live-salsa-dancing-bachata-cumbia-lessons-tickets-2001156559138",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1193627324%2F1119904840%2F1%2Foriginal.20260916-054616?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.04&fp-y=0.489&s=d3de1e47eabb514fe2ba0b0fc0071fd9",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "“Rush Hour Comedy Night” w/ SFs Best Black & Asian Comedians (The Function)",
+        "date": "2026-12-18T19:00",
+        "end": "2026-12-18T22:00",
+        "time": "19:00",
+        "city": "San Francisco",
+        "price": "GRATIS",
+        "free": true,
+        "url": "https://sf.funcheap.com/rush-hour-comedy-night-w-sfs-best-black-asian-comedians-the-function-140/",
+        "source": "FunCheap Free"
+      },
+      {
+        "title": "5th Annual Inessence Winter Showcase",
+        "date": "2026-12-19",
+        "time": "",
+        "venue": "Taube Atrium Theater",
+        "city": "San Francisco",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/5th-annual-inessence-winter-showcase-tickets-2004108840491",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1196950397%2F73682903963%2F1%2Foriginal.20261030-185743?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.848&fp-y=0.488&s=1e52dfd9d2f02ddfd7d7cb066de5144a",
+        "source": "Eventbrite"
+      },
+      {
+        "title": "BATS Improv presents: An Improvised Dickens Musical 12/5/26-12/26/26 [SHO]",
+        "date": "2026-12-19",
+        "time": "",
+        "venue": "BATS Bayfront Theatre",
+        "city": "San Francisco",
+        "category": "Teatro",
+        "free": false,
+        "url": "https://www.eventbrite.com/e/bats-improv-presents-an-improvised-dickens-musical-12526-122626-sho-tickets-1991875263533",
+        "image": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1186885751%2F2986754828146%2F1%2Foriginal.20260614-210531?crop=focalpoint&fit=crop&w=300&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=6da1bcfbb6680a01ff3453096ec076f9",
+        "source": "Eventbrite"
+      }
+    ]
+  },
+  "news": {
+    "us": [
+      {
+        "title": "Lutnick says he expects Alice Huang to be indicted ‘very soon’: Live updates",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9pR0FmNjhhdE12UW9adFYxWWUxN2F6SEIwbG5Fcl92bVVWdkNuNVl5MTNLaktQaUhsUjRrVGdJRlJqOWRsSzM0LVd2ZDRscXlJV25rOG9mcHp4bWxqVDFGZE9SdEdYNWFoLVBiRlllT2dTUFZUN1lYczVsbVNtVGM?oc=5",
+        "source": "CNBC",
+        "date": "2026-12-17T15:26:00.000Z",
+        "category": "Actualidad",
+        "lang": "en",
+        "titleEn": "Lutnick says he expects Alice Huang to be indicted ‘very soon’: Live updates",
+        "titleEs": "Lutnick dice que espera que Alice Huang sea acusada “muy pronto”: actualizaciones en vivo",
+        "translation": "ok"
+      },
+      {
+        "title": "Moderna stock soars on early bladder cancer shot results",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUkdIazljeUVvZ0N0ZTZVR0JSOHQ2b0pneG9qbjdVTHVfNmR1STR6U192N2lXN2o5Vkg1UjZxbEFOUWdIQ29YVzhzRDNRMzJkcm9mTFZlVUM1TDJZT0hDaDdsZEIydy1xNW41ekNjZzJyNEdXbHphM2RudFNGN0QxTWUtbUZWRDg3LURacXFzb3pOVlRwYktPdGFRZmpiM2l3bGQ1YnJtbGo0U0REdnV4MUFvSzBwRDQ?oc=5",
+        "source": "Yahoo Finance",
+        "date": "2026-12-17T15:09:02.000Z",
+        "category": "Economía",
+        "lang": "en",
+        "titleEn": "Moderna stock soars on early bladder cancer shot results",
+        "titleEs": "Las acciones de Moderna se disparan gracias a los resultados de la vacuna temprana contra el cáncer de vejiga",
+        "translation": "ok"
+      },
+      {
+        "title": "Stock Market Today: Dow, Nasdaq Futures Jump on Tech Optimism — Live Updates",
+        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNQ18wbzVZYkFvZGltTjN0eTRoMTlrclFwNVpIbUQ3SU5CcGkyeFM5MjA4ajgwYzRTX0J1YmVxNGM2RGd4ajllaVVyT2pSbmNLNnUxSHlMTGZtYnlVS2Vyb1hQVkRYT3Jia0xpckdGcDZObW54RVItRERBYzY0T3NCeUgxU19pNzA?oc=5",
+        "source": "WSJ",
+        "date": "2026-12-17T14:12:00.000Z",
+        "category": "Economía",
+        "lang": "en",
+        "titleEn": "Stock Market Today: Dow, Nasdaq Futures Jump on Tech Optimism — Live Updates",
+        "titleEs": "Mercado de valores hoy: Dow y Nasdaq Futures avanzan hacia el optimismo tecnológico - Actualizaciones en vivo",
+        "translation": "ok"
+      },
+      {
+        "title": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNU1ZWc3RUX1F4MFNJUjlBcFNwT3M0Sk95TEJjcWp5OVJsYXFLXzRYNWJZUWN6ZEpPVWNNeGkyNGFYVm5MZkRIanB1dTA3dDctSEM4RDRGVGZ4V0tXTmYzZXFMTlFlYXFibnJBb3FpT0ZOajdlamgyMHplZ1k5Ujd4VmhvQnZUM1NFQ1RZV18wNmZBYzNEOThXS0ZSRlVhSU9fR1hBSlRR?oc=5",
+        "source": "Ars Technica",
+        "date": "2026-12-17T14:10:45.000Z",
+        "category": "Actualidad",
+        "lang": "en",
+        "titleEn": "Hands-on with Microsoft’s faster, lighter, Rust-based Xbox PC app",
+        "titleEs": "Práctica con la aplicación para PC Xbox basada en Rust, más rápida y liviana de Microsoft",
+        "translation": "ok"
+      },
+      {
+        "title": "Luka Dončić breaks Kobe Bryant's Lakers record with 31-point first quarter, finishes with 42 in win",
+        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQUWR2bjlmNG9tU0F5WTNTMDFTQkwyNE9VbDVVdmg4TjdGS3dqWVdtd3ZTMHktWmRRcTdqY25ZNk1CNE12Q0xoYXVILWZ3ZWJZM0drU1I2bVhRbmlLYlB5VXdwMkEtc3dDUUkxM29NTTVrVkNJV1dBOEFXdE5nQ2J1NWFYZnRRVEt4cE9QVXN4Xy1UZTRvZWVmTmRPNWlheHFZdktFRWJ3cmNlWlRqNmczdUs1SmVzUDhnT1RaRUt3bjlpcjFHRm1GMmM4djZvSUpqQTFsRy11V0xyYzExb294TlVUdw?oc=5",
+        "source": "Yahoo Sports",
+        "date": "2026-12-17T13:49:35.000Z",
+        "category": "Cultura",
+        "lang": "en",
+        "titleEn": "Luka Dončić breaks Kobe Bryant's Lakers record with 31-point first quarter, finishes with 42 in win",
+        "titleEs": "Luka Dončić rompe el récord de los Lakers de Kobe Bryant con 31 puntos en el primer cuarto y termina con 42 en la victoria",
+        "translation": "ok"
+      },
+      {
+        "title": "Pennsylvania records two more measles deaths as outbreak worsens",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOTJVRGFLbUQ5UWs3aEFmUk1KSmtNQTcwWThoVlpieEFua1V2X3k5YlBuaUloV285YTNIMFMyQXR6YjNQazB0eHl3aUNpZ21za0hrRUVFcF9YOE5UamlnQWJyb3NZQWJETmpSQmtpM093UHNGcEM5cVoyREZtcnlkTg?oc=5",
+        "source": "The Guardian",
+        "date": "2026-12-17T13:45:00.000Z",
+        "category": "Actualidad",
+        "lang": "en",
+        "titleEn": "Pennsylvania records two more measles deaths as outbreak worsens",
+        "titleEs": "Pensilvania registra dos muertes más por sarampión a medida que empeora el brote",
+        "translation": "ok"
+      },
+      {
+        "title": "WHAT DO YOU THINK? Amazon-Mamdani fight pits socialism against capitalism",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZWJxcnlIc2pJYjZmT2lfalV6UjlkVDRwWGxjamNHLTN0dlZDa2R0STNRRDFDLWsyREx3cUp2d3lhNURyOHpnb1hIVE9oZWdMemJVNmYwX2kzbVVNTzZiUUpvSzJjdUtoLTROYU1OX0hFREV6ZXRBcWd6Y0FzMC1PdlNNZENnRWpMMWJCR01vWk93Yng3WWxWT0d3TkZsRzhoTGNEVFlRcXDSAa4BQVVfeXFMTjFkXzZ1NmttWXZVNkExeUY4UkZQaWNIbkRkbkpvcE5DSW9UM0RnQXlLaTB3OVV1Tk00elZrMU15d1NPb2tGMWhrVjA2R0tTUnVsemVrdHlFa1VHaDFleGxfWjZOMDNBMVhVOWdCcExNVGo4LW5EaWJsUXpSUk9yNUdqd1FUNkZ2TnM5blB0TW9FbmdzUVJhcl9WR3lfTzFrRFFmQkQwUHcxN3EyWlZn?oc=5",
+        "source": "Fox News",
+        "date": "2026-12-17T13:27:29.000Z",
+        "category": "Actualidad",
+        "lang": "en",
+        "titleEn": "WHAT DO YOU THINK? Amazon-Mamdani fight pits socialism against capitalism",
+        "titleEs": "¿QUÉ OPINAS? La lucha entre Amazon y Mamdani enfrenta al socialismo y al capitalismo",
+        "translation": "ok"
+      },
+      {
+        "title": "Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcTg1WDE5eWpPQWV4ZGpyVFdKUXlJQVB4Q0RDSmM5TmdoYmJEamhiLUtUeVRrbmNVeHZhTnBnNkJiaHZiZHRmN2VKMnh0eEtuM2UyT0ljSVpUUjV5M2NwWndidkZYdlduaDRCZ3p3REpqMXoxSmFyWHhzRUNMNXJ2T0VkdzdPZEY4c2JneVlJYXdMM0hubnpNRHRQNTFTRHFLa3p0UWFzMWdWdXM?oc=5",
+        "source": "The New York Times",
+        "date": "2026-12-17T13:18:10.000Z",
+        "category": "Política",
+        "lang": "en",
+        "titleEn": "Sara Duterte, Philippine Vice President, Is Convicted in Impeachment Vote",
+        "titleEs": "Sara Duterte, vicepresidenta filipina, condenada en votación de juicio político",
+        "translation": "ok"
+      }
+    ],
+    "mx": [
+      {
+        "title": "Free Fire | Códigos de HOY, jueves 17 de diciembre: todas las skins, recompensas gratis y diamantes",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUThtUWZnNUFKT1M3MG9RWDdUNndEaklad3RzSWc1Yml3ek93dHV2bi1NX01WVmFpRDZ5N0NVdW15T1gtMVpPQk5pT200cU40eVplVGpzb1ZqcmhGMUlvRXRVdGk1MGhVaWVzOHVwelBsYnpzRlZSdktPdXIzMS1LU1lEelVWRTVqV0x5NHpITzlTQlhaMlU3aDVjWWZUeTFwa2FfZ2o2N2E2djNQZ3FVa2ZRSXJiTWVmM0RiYXAxT3ZrVVBhazNPR2VRbFlYZEpaNXFrMmRB?oc=5",
+        "source": "TyC Sports",
+        "date": "2026-12-17T13:36:29.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "FreeFire | TODAY codes, Thursday, December 17: all skins, free rewards and diamonds",
+        "titleEs": "Free Fire | Códigos de HOY, jueves 17 de diciembre: todas las skins, recompensas gratis y diamantes",
+        "translation": "ok"
+      },
+      {
+        "title": "Se aproximan Masa de Aire Frío y Tormenta Negra a México; azotará con lluvias, heladas de -10 grados, granizadas y fuertes ráfagas de viento de hasta 100 km/h",
+        "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPZTI3aFdkSG43ZG1ydHRjNG1MdzFHUng0TnBtU29wYXlXT0ZBc05jM0ZCSFFCalRfaDdOVVR0RGx3OXFTejkweDJGTEVaalQ0UDRaWFViVFJYTFRHSmNKV2Jfa3FMSzBpckVuTGRMeWN2cEt0VzBNLWNtS1hDVmxOTVBkTGV5QUJoWUNqaVRCTXUyVWRUTGo4dnh2OTl1b05kMWxOd1hwanBEemQ1dVN4XzlyZTJrd3BGTmliV2l5TFVUb3V3MEFJeDN4U0dqcnROU1VWSklIMnZ3R1lwcThzQVpYR1R0VllLSG9pVHVFbzlkSEFiX25rcTVUeGVhZ09lS1hHb2M5VTZ2Rm1SdEtuOWgzdnc5Y1NPTHc2a0Z1aw?oc=5",
+        "source": "vanguardia.com.mx",
+        "date": "2026-12-17T12:59:36.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Cold Air Mass and Black Storm are approaching Mexico; It will hit with rain, frost of -10 degrees, hail and strong gusts of wind of up to 100 km/h",
+        "titleEs": "Se aproximan Masa de Aire Frío y Tormenta Negra a México; azotará con lluvias, heladas de -10 grados, granizadas y fuertes ráfagas de viento de hasta 100 km/h",
+        "translation": "ok"
+      },
+      {
+        "title": "Mueve el narco 12 mil mdd al año en México, advierte GAFI",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1vcXZ2S202YWV1S3lCYnpHeVplZHJTLVJqeWp3R1E1T3RjSWZCaGhSdnpTQUJnanlucUFsaTF1YThVTEJLODBhcU1BSkJpTTQ0UEpKaldELVlMOGk4c1dXb3pYYjJOZw?oc=5",
+        "source": "La Jornada",
+        "date": "2026-12-17T10:00:00.000Z",
+        "category": "Policiaca",
+        "lang": "es",
+        "titleEn": "Drug traffic moves 12 billion dollars a year in Mexico, warns FATF",
+        "titleEs": "Mueve el narco 12 mil mdd al año en México, advierte GAFI",
+        "translation": "ok"
+      },
+      {
+        "title": "Por qué Real Madrid rechazó una oferta de 80 millones de Milan por Endrick",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNd2FfeHFJazBsZ0h5bnlvbEpSaXVQS0x2a2dhQ3EzR3M2RjJoMllrUzRJNUFnWFZUWFlRWFVGTlRDUXlkWGp0aHlVYkxSWUZaQUM3dlRLWTFIaXRWVkxtVDdWU1VfWkU5eGdZel9vQmlocGRuV1ZoN1dfY3VFUEJuSzdzVDBmNUYxVV90NVRnNzdpVnFzaEdOSWMtZG5weW80RFlvd25tODJ0YW10Mmc?oc=5",
+        "source": "ESPN México",
+        "date": "2026-12-17T09:42:00.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Why Real Madrid rejected an offer of 80 million from Milan for Endrick",
+        "titleEs": "Por qué Real Madrid rechazó una oferta de 80 millones de Milan por Endrick",
+        "translation": "ok"
+      },
+      {
+        "title": "Mega Man: Dual Override confirma fecha, tamaño de descarga, ediciones con precios, nuevo tráiler, vídeo del 40º aniversario y más",
+        "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOVU82SXFVV3dKSnJmcndjZXVQOVJRV3hjZzdrN2YwVGR6QlJpdW0ycko4QVhjdTEwZG9NeEFoR1BCZ2txbFVnWVhKLTE5ZDlVSUdFUjdISm9HRTdWVThFV3pIN2wxZEdhNm5Nc3c0WXlmS2w5dGc0cjJteklPcjBlMXpNUHFRUG1PUkVPWmRJY1VfY0ZQMVEzNWlIYWlORkhHTS1LdHhnY3QxaEZzWDNNbHRaQ3dNVWxZZ1RfUW9fSW9zdjJEQkdZWWF4TkI2RWZSNy15Yy1UT3FLcVpLQjd6Mk5fbVd3aVJzUXI4WDBLbF9PdFdIbUxLdFhEUXlUUjZT?oc=5",
+        "source": "Nintenderos",
+        "date": "2026-12-17T06:47:13.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Mega Man: Dual Override confirms date, download size, editions with prices, new trailer, 40th anniversary video and more",
+        "titleEs": "Mega Man: Dual Override confirma fecha, tamaño de descarga, ediciones con precios, nuevo tráiler, vídeo del 40º aniversario y más",
+        "translation": "ok"
+      },
+      {
+        "title": "El alimento que casi todos comemos de menos, principal factor dietético de pérdida de vida saludable",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZ1VCUHZxaUhCLVl3RkxEWnFVazRvVkxETTZ3TkZfUUp2WjRYdTZiSHlrcEM5Skg3TTEyU1JsNmotQlFuU0dRSkpQSmJKbjBONF9TbnUtU3FwZFJKT0ZYdFBLSkFlMi0zbFZYOEc0Zm5MYUpPNTRQanlvOGJaSnJnSGFWZXoycFN0Xzl0RXNwejdPeWZqd2plT04tNXU4ckpZVVpvU3cxV23SAagBQVVfeXFMUE1NTVRRU19uTWRRQ2pLb0syOFNRRmd4bFpRSURzZG1oV3RNQmU5MlcwOGI4Q0k3cWRXTnB3bVNuTGRzdjVVWjM3WlhNSFlWR3gyTVgxcUx2TG5LYU04eVkyZWhGOGh1bDlkMWVVTlVDWEFYb3FxV1BlNzNxRFZ5cTJkRFBnVHlJQzdFdTJwM3BNUzZyNXpqb0RucTlwN0tJN2xNemFBNU9L?oc=5",
+        "source": "DW.com",
+        "date": "2026-12-17T06:31:58.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "The food that almost all of us eat less, the main dietary factor in the loss of a healthy life",
+        "titleEs": "El alimento que casi todos comemos de menos, principal factor dietético de pérdida de vida saludable",
+        "translation": "ok"
+      },
+      {
+        "title": "Participación en el G20, energía y bloqueo de cuentas a Samuel García, lo más destacado de La Mañanera de Shei",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeTF4Z2tCY1o0YjBKeXpsRFNtMW9pTmZvbkhBLWlaejIxckxFZUVuU3pIdXZPR0NHdzc5NUtudmRGY3kwYXJ5TjJOMHhZLVVCd3Z3RTZmMnBsTFg0UXEwWWVBNmNHekI2Q2FMcEF4MGE5TEg2TEwzZE5ocF93VDY1RVBTM3hEQ3JTWUUtUDZCUVpEWko3bWU0Z3dzWjhLdkNv0gGgAUFVX3lxTE1JV00xM19BV0h4NXdiZlBURE9WWTl0VFE5MkN6STh3SkhwLUJ3SGlxeG55LXRneWl1aFRZaUZYcUQyNHg4SlRYYTdZX2dIME1uYk9WOFdLVWR0ZXVfWWRoaXlOMW1vSlMxWmhnaENnVFdiU0taYVFDTFh0MlBMbWFWSEc1aEFWMWk0TWdGWVdQcmR6THdieGtkV3B4SWRBWjU?oc=5",
+        "source": "MILENIO",
+        "date": "2026-12-17T04:21:02.000Z",
+        "category": "Cultura",
+        "lang": "es",
+        "titleEn": "Participation in the G20, energy and blocking of accounts for Samuel García, the highlights of La Mañanera de Shei",
+        "titleEs": "Participación en el G20, energía y bloqueo de cuentas a Samuel García, lo más destacado de La Mañanera de Shei",
+        "translation": "ok"
+      },
+      {
+        "title": "Samuel García explica por qué la UIF congeló sus cuentas: ‘Un nado sincronizado perfecto para lincharme’",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOTgxYkItcURMOHFJMm1hUGVYWUYxVjM4YTBJUkJmek9zZnhBdEtHcTViWXZDTklYOWluUDBLaDNmUk0zLTJweWhzdjBBU2VxNXh1QlE4WDI4dm04aHM3ZXBFZUp6U3Z4VFRMZDJBWDNOOXNFalZkREM2Qy0wYjlJRkVNZnNqY21Kc2p3d2R2OUNFMGVpaG5HaU80c1Fzak5jdUhVMFZEVGZPbjJqbFpfQnJ0STlnV1lHeHljN0lna012VUJXd0JGYkZUMHRZbU1sZDlTZHJ3NTJfTldMYU5oVTNDNG9ZTWhR?oc=5",
+        "source": "El Financiero",
+        "date": "2026-12-17T03:01:00.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Samuel García explains why the UIF froze his accounts: 'A perfect synchronized swim to lynch me'",
+        "titleEs": "Samuel García explica por qué la UIF congeló sus cuentas: ‘Un nado sincronizado perfecto para lincharme’",
+        "translation": "ok"
+      }
+    ],
+    "es": [
+      {
+        "title": "Acciona absorbe a su filial de renovables apenas cinco años después de sacarla a bolsa",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd2s4RzNvcjJnRWE3UVlNNm1RMEhkLWZBbHF5dmY2NUR4UUstZGphaXFzLWttREZIazRNMGRicE5FMm02Rkp2Qkx0T2RoTzV6dmhITHFQNUtoMGVJLTlkY1NGeHJTRDhkbUhDdlVIbDFta3d2d29taFhOQkItSGh5ZFRuVENVektfOF8zdkg0MFkwSnNoT2tnbVAtM0U0ZmY1WWIzOXNxVG5XZ3RqMzk4T3B2UWtscW9WWVpYMzFuZDl4d9IBxwFBVV95cUxPU25xcTBYZmlaLW5KdXg1ck5KcmstM195ZVFxZVBlLU1zVFdKYmFlYXZaZ2dvSmtSeE5CMjNqY0F2bTVIdkl1S1FfTmcwNHYwLW1vT1NwVW02cFNTeEtXVWNyNFVLRGZkN3F5aWg1MFhadUw5M0V0OHNvdjhKUC0zVEFCQVVZRGVCUVhmVi1LUGlieFZWeENpdmhkV2pCNVZ0THlIMnc2Q0F3dXRCVGNUQnlLSVJibC1lZzc4dFp0SFBTUFpOcnV3?oc=5",
+        "source": "La Vanguardia",
+        "date": "2026-12-17T15:17:32.000Z",
+        "category": "Economía",
+        "lang": "es",
+        "titleEn": "Acciona absorbs its renewable subsidiary just five years after taking it public",
+        "titleEs": "Acciona absorbe a su filial de renovables apenas cinco años después de sacarla a bolsa",
+        "translation": "ok"
+      },
+      {
+        "title": "MADRID / Simon Boccanegra: la fuerza de la hipermadurez verdiana",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPcEdZRlBtM1piOFlIT1ZRN19rTzdLX3Y1YU5CZFlKVEVSVEZUamRWSWZiNEFkaXZUNXJhUmJMdmdoNXFpbE5wWlFycWVaRjJEcVh3WjZ4aWhXbzJYWUk1Q0paUFAtZGFSNGpDcmRtMmNDMFlPdzQzMzVLWDl4bElxTVQxaXBrZ0FV?oc=5",
+        "source": "Scherzo",
+        "date": "2026-12-17T15:04:15.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "MADRID / Simon Boccanegra: the strength of Verdian hypermaturity",
+        "titleEs": "MADRID / Simon Boccanegra: la fuerza de la hipermadurez verdiana",
+        "translation": "ok"
+      },
+      {
+        "title": "EEUU aprueba el primer test para detectar múltiples tipos de cáncer con una sola muestra de sangre",
+        "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQVHViTFo3RUhQc2xlN3NPd1NpZ0ctZnJCLUkzcC01Q2lxWlFpVkpkbExST1V0VE1qMlVpTUdxV0lvUkw1WjJMMUNobXg2X1dXSlRLT2VpeG9wcWhaTGNCbHRqbmdDOUNiQU9NOGJfWklYam45S1lUZnhIOURUaFpNNWFpNGlQRHBQSVZyRFZGUDk3R040Z05KVWNHTFRjVlhsVnFEWDZZVEQ0dGxmeXdvRkpYdHhiRWpHYlZRU1dwdlhvOXE0bG14dDA0V2RrbUZxTFdMV0ctVUtaSXlKUXh4R21tNk5HLUJwSzUxeFVabDBiNE3SAfMBQVVfeXFMTnE0Y1V5ekJRblNfY2pSaFhvcm5PbFdWZUVuem1tMFgtMzJBUDdYZXgwZnVOUTJHRFhoc0dGdjdwMkVOOXFWQ0xweUVQcHcxcW9sWEdDVUdUODVhNWdLdXBsUS1lZVlnZWt6Yzh3MndQQlB2YlgxRTFfS05VeFU4Q1hXRW5za0VJMHhYZjg0WGJWWmU4Q1REVUl1SndUcTR4Nnc4dFZZdEx2aVBGcmJNSE5YMjNnN2NYLTBGZklaRUtheVNNdXFNODBRWVllYlpaLTNSNTVRYUpqcXZmRWkwaF9xalVqaHdHUmJ1RWRQbnBiamc0?oc=5",
+        "source": "LaSexta",
+        "date": "2026-12-17T14:18:59.000Z",
+        "category": "Internacional",
+        "lang": "es",
+        "titleEn": "The US approves the first test to detect multiple types of cancer with a single blood sample",
+        "titleEs": "EEUU aprueba el primer test para detectar múltiples tipos de cáncer con una sola muestra de sangre",
+        "translation": "ok"
+      },
+      {
+        "title": "Bruselas multa a TikTok con 1.900 millones por ignorar el diseño adictivo de su ‘app’: “Funciona como una tragaperras”",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPOHdrZHlKOWZlTG9SWjVVT0hzWVF1RDZtaG9IY0pjcE9sS3hXTDBJRDE0OFhuTW5qUkpPSnZ1N0JVdlhWN0R1cjk4WEIwaG9VTUJWdmpSaGtERFdwTVB1bTBRTURnUkR4bklNMWtNRVNlQnBOMEx6SzU3UC1VbnYtb0g1T1g5azNzTE1QY2l3QTdmOFZ3T1E4VmxJcFAwcFhsU0ZIOU9FRHpsVjFTVXUyRmJneFhRTExmT1UwYkV3bUE0STlxM2NkSEtLemtQV0hLX2dSVExERnd5OWdYb0RIdGNhTF9aMkUzanAwTl8wSQ?oc=5",
+        "source": "EL PAÍS",
+        "date": "2026-12-17T14:02:55.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Brussels fines TikTok 1.9 billion for ignoring the addictive design of its app: “It works like a slot machine”",
+        "titleEs": "Bruselas multa a TikTok con 1.900 millones por ignorar el diseño adictivo de su ‘app’: “Funciona como una tragaperras”",
+        "translation": "ok"
+      },
+      {
+        "title": "Asencio recae de la fisura de tibia y vuelve a ser operado",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE02UnhwMnFIS0NINmdBRjhOTC03dVY5WXNTa2lGSm1CUDdpaEVUamJMMHNhYlYxWXF1bFNhRHR0SWhKSTB5MnhZRGE1RDUxRVRMVE40WTdrZVU4NTRjSDlGMkdZS1FfTC1IR1dIYXdfczdQa0HSAYcBQVVfeXFMT0dtbXJDZlcxUEZNYTh4X3JYcFpJU1pkcXNvZDRsUnJJRUhlOEp1WEU2NHhIS1hHa25vak1MdlVHTUc4TmVpa3JXUlJ1VHgtVEllYWdSSVczSEhTelBjMlNWd09zYW1ZS2VlYURyQi1TQk5Heml4X3lMTnJDVXVhdkhUZzBBTldB?oc=5",
+        "source": "Diario AS",
+        "date": "2026-12-17T13:41:11.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Asencio suffers a recurrence of his tibia fissure and undergoes surgery again",
+        "titleEs": "Asencio recae de la fisura de tibia y vuelve a ser operado",
+        "translation": "ok"
+      },
+      {
+        "title": "Descubren que Tamiflu, el popular antiviral para la gripe, no mejora la supervivencia en pacientes críticos",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONEw4N2dvWkNKdFRHbFNuSlZZVXM1UzJnYVI2SWlYem5BZXFVNWFLeV8tTXNOYVdrS29xd19BM2VZc1Zkb0VRUDJtNHVkSzVSQ0djOW5PdmJaSUFJS3VkR0tINkExOTFBMjg2RkxqblVlWHJYZnpGWHBXRmlYdkNTZ29Rbk8xbDFvaDY3eWpiR2EyRk1QZ0RSYWZJQ3BZZWhJdkgxdmRKa0ZyQ1RoaUtxSTJ4UVg5bXlKc2drYmp5Q2LSAcYBQVVfeXFMTi0yRDNya0pLSTN5X0g3ZVp3di1meUdhVzlMV3Y5NHFLTHpNY0tqZWVqbDhIZk1scXBhT2YtRU5HdkZmRlVzRkFpVVlndXNMdUExazRGajRvcU5WdUZBV0NfS2paTl9hTDRWQWdONEp2UVpmdkcxXzkwNlVhR2QtSzFVNERqVUF6by1fY2ZhS1Raam5uSVEwaklsaHdVSXFsWEJjZFFyZzV5RlpPRklWa3VYdzJoYWw4N1d3LTg3WGlYQjAyUk53?oc=5",
+        "source": "ABC",
+        "date": "2026-12-17T13:34:08.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "They discover that Tamiflu, the popular antiviral for flu, does not improve survival in critically ill patients",
+        "titleEs": "Descubren que Tamiflu, el popular antiviral para la gripe, no mejora la supervivencia en pacientes críticos",
+        "translation": "ok"
+      },
+      {
+        "title": "El BCE sube el precio del dinero al 2,75% antes de su gran renovación",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNenZOT3ppc0kwaW9RdGx6VTVWNkcyRWlaUVdkNzVnSjRqQU5zYnpwSzc0R2w4eVZkdmN1cTNrSHJET1pEY1F4djBUanJDRWpWNlpKM2lGQ2g1aFAyZHZtQVpjSS02ang1X1lOenhUZ3Vwd19QT3BpVGthcmVWelhhSHdZamc0RXoxYXN4aURDOWllSEtCT29sZ29ZX1paZXduTGgzdkhqNWlOVzhvM0lEWNIBxAFBVV95cUxNcjIzaWJfSzZzRGJZaXQxWkl3ano5aTV2ZW0xN0ljdEVrVjB3bjc0OTIxcEx3TVFHS042aTY5ekFQbG1XTVc5ZVlsOW9qdFRNQnFGdzZiVGtCaW8yeFd4RTZGUktIX0Q1YjVscFJ0dDRLekFmcGNOazR5RlJ0TUoxZzVsd3NFR3lXN3ZKNFhNTlRGNmN0MDhYU05nWF9WMVBaeUFkSnhYeXBFcG5MVDBNUG1NSDlXUGRxOVdBWEpiTHB1Vm1w?oc=5",
+        "source": "EL PAÍS",
+        "date": "2026-12-17T13:15:15.000Z",
+        "category": "Economía",
+        "lang": "es",
+        "titleEn": "The ECB raises the price of money to 2.75% before its major renewal",
+        "titleEs": "El BCE sube el precio del dinero al 2,75% antes de su gran renovación",
+        "translation": "ok"
+      },
+      {
+        "title": "Pensiones 2027: subida y revalorización",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMTQ0aE5nN21TRXV6LW9GUEhNWXF3MFV1NS1SZl8tdEdnQ0JBOFJTcnNHT0hOSkRFb2ZiRnZEamhpNEpfNWViZnEzZWpLWnJ2Mk5vMHlyMkNjbWk2WmFqeEoyR2xEc0JKVHFMUHVHQlFEbldRbk01SWZzOElIa0I3MzJjVzF2QVd2LWdCVEdKeFVrZ3FfYUhHcGJHRENVUmhLaFdrZjlaSUkzOVlHUS1wUWxPd1oyNGlPQnc?oc=5",
+        "source": "La Moncloa. Gobierno de España",
+        "date": "2026-12-17T13:11:37.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Pensions 2027: increase and revaluation",
+        "titleEs": "Pensiones 2027: subida y revalorización",
+        "translation": "ok"
+      }
+    ],
+    "intl": [
+      {
+        "title": "\"Nos despedimos de ella porque pensábamos que se moría\": la bebé española salvada gracias a unos diminutos pulmones de una donante",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xSG1iQUllMGZYNXJ2Wl9ldXgxbHpNeFFkTjJsU0pCY2pzRDk2VURRTzVDanFrbnFzZ3A0WmtGc0Y0dGFnR0U2aUxkU3RseXdWalIxYVFxWmxCakNo0gFiQVVfeXFMTW02QUlxc1VlcnZTWUdBOGhuVE1fTFpKMWM0VFBOdE1yTndoLWE1algzMEJ2N1RybG9kV2txeVZoQ0oxYjNET0psb2pIQ0FZSXNHMjFfSzVwZzhSMEVoZGY5bXc?oc=5",
+        "source": "BBC",
+        "date": "2026-12-17T10:59:56.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "\"We said goodbye to her because we thought she was dying\": the Spanish baby saved thanks to tiny lungs from a donor",
+        "titleEs": "\"Nos despedimos de ella porque pensábamos que se moría\": la bebé española salvada gracias a unos diminutos pulmones de una donante",
+        "translation": "ok"
+      },
+      {
+        "title": "2027: entre incertidumbre geopolítica y retos euromediterráneos",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV3pva1M5dWRsS3FxMWNIMjJqaGZOTDBjazM0WThZd3Nia2RydVVaNGRhdC1SYm9WOG00Sy1UQmRyck45OTVSVXVra2dlNUlvV0xJcVdpTmxrRmZoTlctSHBXNE5MbHlPTlVzeVJWZHVYc2VDLW1Ec3JucVMwVlF3QXFwcnlBZnh5bklIdUJMeFFiYlRzQWlZb3lNM1lSdjRDb0hpTHM4RVo?oc=5",
+        "source": "Política Exterior",
+        "date": "2026-12-17T13:34:25.000Z",
+        "category": "Geopolítica",
+        "lang": "es",
+        "titleEn": "2027: between geopolitical uncertainty and Euro-Mediterranean challenges",
+        "titleEs": "2027: entre incertidumbre geopolítica y retos euromediterráneos",
+        "translation": "ok"
+      },
+      {
+        "title": "Esperando el encuentro",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3VmMyLUdpcnpLY2Z4aEhaQ3ZuVjI2TUlDc3ZrYlR6REMxWlU3SWpDSk5LSEJrdXhkZ0lRQk1EbjFkd2ZKWG9rczZSQnRPRUpqd0lUYktla1FKTXNwdDNmdnYwN0YzdlpqU3FneGFWZzFBZ244d05Z?oc=5",
+        "source": "El Universal",
+        "date": "2026-12-17T10:54:51.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Waiting for the meeting",
+        "titleEs": "Esperando el encuentro",
+        "translation": "ok"
+      },
+      {
+        "title": "Tiene 98 años, hizo 25 flexiones seguidas y obtuvo un récord Guinness",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR2xodWJ5WFhiMUJKSVEwMlBZTGxKekktbVpobEFWTEhQTXVCVkNFbWdlOWdZblVnZk9oSWpyY1Y5VVdBckVmdWpNSWxkYW5hTHh0WFhDR1YwYVZ1RWdhcm1ISVFMdzdOLVlMRTZLbFowOTdNcUFBTTdwY1BPaHBONWQ3TDhYek0xbWFhVFBjRzJrMjlVaTEzTEtmNmFLOGN5ZG5CMVE0enFhX2hBVWNBeU9zcUJKQ29tbENj?oc=5",
+        "source": "La Nación",
+        "date": "2026-12-17T10:21:00.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "He is 98 years old, he did 25 push-ups in a row and obtained a Guinness record",
+        "titleEs": "Tiene 98 años, hizo 25 flexiones seguidas y obtuvo un récord Guinness",
+        "translation": "ok"
+      },
+      {
+        "title": "Libya Becomes an Arena for Geopolitical Competition",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxLW5YZlRTSFNLWFE3SXlXX2E4MEN1RnFJTlhISjZwZ0xnTUNkUzdGTUdPMk5lSG82VDZqekNsWWNxdmVRamVvV29EQXMzMEF4LWxCX2hCSTUwbjVoc1JoZzBoSVVDR0U?oc=5",
+        "source": "The Soufan Center",
+        "date": "2026-12-17T15:07:51.000Z",
+        "category": "Geopolítica",
+        "lang": "en",
+        "titleEn": "Libya Becomes an Arena for Geopolitical Competition",
+        "titleEs": "Libia se convierte en un escenario de competencia geopolítica",
+        "translation": "ok"
+      },
+      {
+        "title": "Cuatro cascos azules muertos y 12 heridos en ataque israelí \"por error\" en Siria",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaFhTb3NmVWpRTEJPSXBGUWRjSERnTDEtVkR1QndKYnNkSU8yM0xQRXBxYUdFREJGSFlOcVR2enBkSnh4Qm8yZmNaYzZleWVhRHcybS1hbC1Zd2pfYy1NSEVGcGtQbGVOT3g2ZU1fT0JRQnB1ZzFobzZPc25BR2JDU3ZSdm52OGl0R2c0akkzc1lpcjdCSGIybkJyODRTcTdpc0hR0gGjAUFVX3lxTFB6MnBkbVlEVmpxTWJBSm5jWmFCQlZxbkZFY2xTREprNndoSDdDLUJvR01IVW0yZVBFemMzcktWQTRDaGs1bEUzeTZJXzBucUtrWFJOQ3hhdHNlVHh0YzRpdXVnMnJLMVJ2cFhhWUx5SVIyYU5Lb2NGczJGZ0Fsbm5PQm9TZ01hR2xBa1czS1YyU1huMTJfNVRLRFVJMDVVb2MxWDA?oc=5",
+        "source": "DW.com",
+        "date": "2026-12-17T01:56:12.000Z",
+        "category": "Policiaca",
+        "lang": "es",
+        "titleEn": "Four peacekeepers killed and 12 injured in Israeli attack \"by mistake\" in Syria",
+        "titleEs": "Cuatro cascos azules muertos y 12 heridos en ataque israelí \"por error\" en Siria",
+        "translation": "ok"
+      },
+      {
+        "title": "“Olla a presión planetaria”: el fenómeno de El Niño más intenso se prolongará hasta marzo de 2027",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbTlQQld4a21tdEdKd3NIQjltNWpIN2UwSkQ3QzJ6dGZlb3ZmdXFqQTlZTml0MWNPT2s2aU5JRkZLeDFLQWVtMVlRejlkN1VvNlVfUU1WdDFiYldSY2JWWFUwVjlNd0VXVjl3NmpqcTJYRGF4eWdZd21NUWlYZE1RTm1wbFR1bTZSZFJvWDcxTkd0ejgxcHp5Nl9LM1ZDaXpQWGZmd2c2YWV3Tk1oWkctQVE4OEx3SXVabXYxNVRUUTV6RV9CenY3MlNncVZBV2VD?oc=5",
+        "source": "Meteored México",
+        "date": "2026-12-17T01:54:26.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "“Planetary pressure cooker”: the most intense El Niño phenomenon will last until March 2027",
+        "titleEs": "“Olla a presión planetaria”: el fenómeno de El Niño más intenso se prolongará hasta marzo de 2027",
+        "translation": "ok"
+      },
+      {
+        "title": "Geopolítica 2027: dos sucesos importantes para Chile",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWS1qMV9ZQ3Fxa01DMElmd3FUR0hCTWZ1QlN4bGZYcHZnRUFDMUo2YkJTaDlCRWZfcVpJbTVseXhfMWtxTjFtaWVoZGx0eVJsa01qYU4wZ2FnNUNjZkQzcGhHcVhPZWYzbmVNVUxRSlVKRTJISVV3S1lVTUxKQ0NUNDN1VDNJZnlLcUxLdEtDN2k0VzE2TG80OWpB0gG7AUFVX3lxTE85T2x6UXpmNEdYUDV4UXRGSlZ3T1dUNWo4cnJzTE1DeVhHeExnSklEWmNJYW85Um41MUpxc2FKWGxkTURwcERKMUtNMFdqWDI2clB5eTB3Ukx1NlBEOFE1MUNYSUtoME9MekZMaVdXNGVLOS1NZHg1cXY1UWdzNkFJc1FRS1BuUW94azNNSG9hZVRTMlVCQmdQMmwyMG44VzdEdEY1M1RzYnZicWtRQmttY3NWRE5MQnlESm8?oc=5",
+        "source": "La Tercera",
+        "date": "2026-12-17T13:10:10.000Z",
+        "category": "Geopolítica",
+        "lang": "es",
+        "titleEn": "Geopolitics 2027: two important events for Chile",
+        "titleEs": "Geopolítica 2027: dos sucesos importantes para Chile",
+        "translation": "ok"
+      },
+      {
+        "title": "“Lo hicimos mal todos en Venezuela”: Delcy Rodríguez rompe el silencio meses después del secuestro de Maduro",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQS3hvVHRrOVVTaS0wNUFhM09mWXp4U1J0MlB5QzFvcU12UEpFYXNmVnlCcUlWWktOYVRuUjNtMW1HYUxpUUVwRzhvbnRreHhPWG9QTVZLVFBLNjEtZVJhWGUzcXJzUHJtZUZKN3p1ZzhweUFzdklnQ0xGdUpGeE5zQ1BobHZ6WnB6QTNrbXI3eGtiUG5aNEM3cHpseVRVNHRnMXVkSlBkOHhpeHhtSmlOLTZneGFGazVFLWpRam9fUEl4c0g3LVVUN3BZQXlTS3BlMS1aUDMxc1ZBb3JsdXViSklVSTVZQQ?oc=5",
+        "source": "La Jornada",
+        "date": "2026-12-16T23:50:00.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "“We all did it wrong in Venezuela”: Delcy Rodríguez breaks the silence months after Maduro's kidnapping",
+        "titleEs": "“Lo hicimos mal todos en Venezuela”: Delcy Rodríguez rompe el silencio meses después del secuestro de Maduro",
+        "translation": "ok"
+      },
+      {
+        "title": "Pentágono responde sobre movimientos militares en Guantánamo: «Están preparados para cualquier misión»",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcGhkTlJNdm8tamRSd0NSbmlIaHJkb2xLZV9OM0hFeWVwanB4ZURmU2xRWHpGV1NHc1VOYlpwQ3dFZEh5STFzVkNZM0pXaW5vd3NyeXNERDdBcC1qOE1uUzhpcVpsTVg2bUVCanpIcWZUSkdOcGtEZHJtNGg5ZjE1b0drV1VFbi1jVnJhcDFuNGp2RWxTekJBYnBwZlZKbUFpaHlaeFR1NHpwZWEtMmxfdDRqcWVNcXpMVTFfcDVnTEM0d0XSAcMBQVVfeXFMTnBoZE5STXZvLWpkUndDUm5pSGhyZG9sS2VfTjNIRXllcGpweGVEZlNsUVh6RldTR3NVTmJacEN3RWRIeUkxc1ZDWTNKV2lub3dzcnlzREQ3QXAtajhNblM4aXFabE1YNm1FQmp6SHFmVEpHTnBrRGRybTRoOWYxNW9Ha1dVRW4tY1ZyYXAxbjRqdkVsU3pCQWJwcGZWSm1BaWh5WnhUdTR6cGVhLTJsX3Q0anFlTXF6TFUxX3A1Z0xDNHdF?oc=5",
+        "source": "CiberCuba",
+        "date": "2026-12-16T23:41:24.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Pentagon responds to military movements in Guantanamo: \"They are prepared for any mission\"",
+        "titleEs": "Pentágono responde sobre movimientos militares en Guantánamo: «Están preparados para cualquier misión»",
+        "translation": "ok"
+      }
+    ],
+    "mty": [
+      {
+        "title": "El Monterrey de la española Lucía García recibe al América de la brasileña Geyse",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORWRIM1dOOGRzUW0td0xXc3dPR1Rib3BqV3FHMEp6LTF4UHptUVRmZDRHRUdGN09ucTY0RXFfVXhFckdmZ2l0LTQ0Q0EybnhtM0hxVVVHT095Qncwalg3RTJOQVVUN1RERnFlNnhEMng1UGczRjlucnVtdno0Sy1ZVlpRSjdlWUpvWnpvRXh3OW1ONzBxOWtqRnI5RjVubFhoVmk3aWZkc0p5MGdUQWQw?oc=5",
+        "source": "Yahoo",
+        "date": "2026-12-17T15:18:21.000Z",
+        "category": "Local",
+        "lang": "es",
+        "titleEn": "The Monterrey of the Spanish Lucía García receives the América of the Brazilian Geyse",
+        "titleEs": "El Monterrey de la española Lucía García recibe al América de la brasileña Geyse",
+        "translation": "ok"
+      },
+      {
+        "title": "Clima en Monterrey, Nuevo León: Frente Frío 13 Traerá Probabilidad de Lluvia",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdnJ5RU0xSkRlRXFtYUNJUUYwVWhOaXZQTUNxTGNMWFRPbzlXZ2NtUHVBQnR6bnYybTI2NTNSWmtVRXJDRmdnSnNId3JvYVg1SVNBV2swN041RWF3UklFSEZ2Qm9FeVZnNGxfUXVtSmstZmpYTmduZWVSRThtSXhSMXRNQ1dFUGRNbEtEblNTUGJfdWF2NGk0S1Z5blVrY3R4ZnJzMERqYmwxSkNFRFlBXzF2cmRKSmQ4ZDhINzQtc0M2YXBXNzFkTWdmckVQRnhqS0xsUkU2WXRET0o5QUtmUGh0bTZrTXAxczQ3MmY4c0dZRVZGVlE?oc=5",
+        "source": "N+",
+        "date": "2026-12-17T15:15:54.000Z",
+        "category": "Local",
+        "lang": "es",
+        "titleEn": "Weather in Monterrey, Nuevo León: Cold Front 13 Will Bring Chance of Rain",
+        "titleEs": "Clima en Monterrey, Nuevo León: Frente Frío 13 Traerá Probabilidad de Lluvia",
+        "translation": "ok"
+      },
+      {
+        "title": "\"Exhortamos a mantenerse alerta\": Grupo Bronco SE PRONUNCIA tras ataque a su autobús en Monterrey",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQb0dmNWU4c1EwQ2FiZnJkemhkaXlWMGV6VTByT3dtbE1yLS1FS2FmUEUydXF0aEUteHJNcXBsajRCLXVTN1psN1RNckRmbVloZ1Y1MVpNZDZrcGRXckJONlVMQlhGSUhMQm10YnlpcnUxTVJRM21XclNfcTRZLTdLTHVmMU5kRU85NHpfMnQyLVJnZEliX3MyQWQweDlmUExZMkHSAaIBQVVfeXFMT0hOTzVOVEJaT0VqREU2aUJKX0xZTEN1WDlDNndPTUtyczJTOVJZN1lvVS1nWkZwUHJkWURpOEhLcU1BZnlWYXN5UU5Qdmo0cFJwWU0zc2lqdmRLQjFnNDJ1ZWNRX1pFWmtqYXFwaDhGTDJleXJFZVZFYWZuc0hzWlgzR2lDdldCUzhvV3Z6UjdlRWRnb21HTG03YVptSmUzZFVR?oc=5",
+        "source": "MILENIO",
+        "date": "2026-12-17T15:08:00.000Z",
+        "category": "Policiaca",
+        "lang": "es",
+        "titleEn": "\"We urge you to remain alert\": Grupo Bronco SPEAKS OUT after an attack on its bus in Monterrey",
+        "titleEs": "\"Exhortamos a mantenerse alerta\": Grupo Bronco SE PRONUNCIA tras ataque a su autobús en Monterrey",
+        "translation": "ok"
+      },
+      {
+        "title": "¿Qué pasó con Bronco? Así fue el ATAQUE con piedras al autobús del grupo en Monterrey",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZHphUWJucDRLVk9hZjBtd3JfVmFhWVlUdDAtRG1YTDRwWWk4NUk4TlhUWkRmWjB5X21yVFVCWGFubWFydTBhYXhJa0RRbksyOFN5czRqNS15bVNRSGxvR0VaTUFqc1BtS2RrZGF3UFl5ck5pUU1FS0FBblRXZzJ1WGVTal9rX3d4X1hqajFwcjM3Zkg4M01HY214a255NXV4Tlg3YXNIN3PSAagBQVVfeXFMTVFJNThKZjNhY1ZmOGs0TC1aQ21NR1ZYeDIxdHpnZFlkZEwySk5uNnJzcFA4Unp6b1BnbjRjbFkySEVhYTd1VTBkWU9sS0xweWtTMzVWVnU1NkR3VnBQb0IyNjYtTFVDZkxjc0czOVN1eXNlcjBXMHplUjRxU3dzRTVMeWl6cHozeEQxODloRVdqZ0lXT1ZBenl0a0Z4cEl3RkE5aUczZlRH?oc=5",
+        "source": "MILENIO",
+        "date": "2026-12-17T15:06:00.000Z",
+        "category": "Policiaca",
+        "lang": "es",
+        "titleEn": "What happened to Bronco? This was the ATTACK with stones on the group's bus in Monterrey",
+        "titleEs": "¿Qué pasó con Bronco? Así fue el ATAQUE con piedras al autobús del grupo en Monterrey",
+        "translation": "ok"
+      },
+      {
+        "title": "Chocan dos autos al esquivar camioneta en Monterrey; investigan presunta privación de la libertad",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQTlqT1haX3hsekdlOUlXZ3V5RDAzUklWbUF0TENxN2Q3cEF0QTJUOWdyM1JVWnJLcTJGVTQwYjVfQ0E3QjFPWXlMQmYyUEtUQ3FCa0VyaGg4ZzZjUndIbDVod203M0RzX3BKaFFfVVVxREUwSDBpU0ViX2V6Zi1wYjg4TUdVVlNpcEFlNGRROXl1YWpIX2ZaVUpYQ0rSAZwBQVVfeXFMT1J1R0hvNk81WHlqQnBmejN6aXljNHpncGFpZ29jdkRQT2l2bEtjRV9CeTE2YnVtV1lNMWMtVkN4WjE2TEtrYnhZNmhPLWR1T1llaklBZ3hGYzhJUHgtLVJaTjdyTHVqRnR2MEhsMHBPd3prQXlmWEhtbTYyN3A4dWV3VGNhQUM4dVF1ZE81cURhRFpHNmpYZ3FhaU9i?oc=5",
+        "source": "MILENIO",
+        "date": "2026-12-17T14:48:00.000Z",
+        "category": "Local",
+        "lang": "es",
+        "titleEn": "Two cars collide while avoiding a truck in Monterrey; They investigate alleged deprivation of liberty",
+        "titleEs": "Chocan dos autos al esquivar camioneta en Monterrey; investigan presunta privación de la libertad",
+        "translation": "ok"
+      },
+      {
+        "title": "En Monterrey, atacan a pedradas el autobús de Bronco",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxONzhpTzhtVWhLRGZCY0lkR1pqUDVmeVpjTUgweEhfSkItb0RVZG1sZTJXNk1tNnB2REhfZjFwNDdOMnczSEZfNEx4UXNrbG4tbFk3WkstcVBhU2pJeGl1LVloZlB3NXozNmg5T21sMWtKZUpWMWtzYThWQVJsMjhMenNEUUtaTFNrcDBOb1RaVUVXVlgtNldlWldJd2RsZnhSVFpjRA?oc=5",
+        "source": "NVI Noticias",
+        "date": "2026-12-17T14:44:57.000Z",
+        "category": "Local",
+        "lang": "es",
+        "titleEn": "In Monterrey, the Bronco bus is attacked with stones",
+        "titleEs": "En Monterrey, atacan a pedradas el autobús de Bronco",
+        "translation": "ok"
+      },
+      {
+        "title": "Se quema casa abandonada en el Centro",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1POWpWYTBvcXcycU45MzBXVjUySkxmZFRPMl9zSzMxXzhRMV9RcTRneEFPNFhpQ2dIU3Q4d1lzSjI3WllYalhvRWJXdHoyRmg4OHFJeGt1T096dFA5NU1YR2Fha1VESldWaFdGdlF0S3NqNnhlakdrT2tEdw?oc=5",
+        "source": "El Norte",
+        "date": "2026-12-17T14:35:28.000Z",
+        "category": "Actualidad",
+        "lang": "es",
+        "titleEn": "Abandoned house burns in the Center",
+        "titleEs": "Se quema casa abandonada en el Centro",
+        "translation": "ok"
+      },
+      {
+        "title": "Detienen a pareja por robo de celular en el Centro",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQR1lWU3RXNHp4S0JlZUpMN0VyUkg2OXRnS2lld3Q1Uld0TmNaZGRvbE5DMGlKeVNkWlVfZWFTdlQ3Q2ZGcFhTZHkwZmoyQzlpWmlQYVZ4UlZ0N0JMQzcxa2Eyb1lBZWVSRVhxeFpveFNXRlEwNzNDSUJKd2xyenh6SWVUQnoxdjI5SlFnRg?oc=5",
+        "source": "El Norte",
+        "date": "2026-12-17T14:35:28.000Z",
+        "category": "Policiaca",
+        "lang": "es",
+        "titleEn": "Couple arrested for cell phone theft in the Center",
+        "titleEs": "Detienen a pareja por robo de celular en el Centro",
+        "translation": "ok"
+      }
+    ]
+  },
+  "revista": {
+    "us": [
+      {
+        "title": "Prince Harry, Meghan Markle absent from King Charles' Christmas lunch",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNm5PMENhbXdMMGE5d3NDdUFpU2hMbWtXR3pabmFGN3JqRnhtR2pidVdnUXZreDRjSkRXbVBUOEJWeS1NcDhWSkVMRUdNTXdqZ2tSNDhCNXAzLVpZeHdYd0JhMmoxMUUzMXU3RDVMdnFtTUFydGlUX19qQUFjYjVYMGpxUDhsblNOcHhhalZSWUp4TnN2RnBfdzM4bE9sOWR5ckctM3hkM0JONnfSAbABQVVfeXFMTzZCZk5CNF9FMWtFSm4xbU1vV0FRLWdCRUpKc0lIY0tmNFRveW04RHBYa2JoeEw0M0ZOVjJLNXFhYWpSZmI3S3VWTkJTVVhqYnVsSlg2a2dvbGtBMGVjbWhjNkhEODUwSU1CdTdlYThrajJJdTQ3bVFxS3BpR2xFc0FyUUVpVlZjNk5uT3c3VTQyU1VGTmF5UFRBSGhMX3RnaVlJNTVzZTVfV1QyS25aZWs?oc=5",
+        "source": "ABC News - Breaking News, Latest News and Videos",
+        "date": "2026-12-17T11:48:26.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "Prince Harry, Meghan Markle absent from King Charles' Christmas lunch",
+        "titleEs": "El príncipe Harry y Meghan Markle estuvieron ausentes del almuerzo de Navidad del rey Carlos",
+        "translation": "ok"
+      },
+      {
+        "title": "‘Spring Awakening’ Review: A Revival That’s More Elegy Than Rebellion",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE94QWxoY0tLbkNyX2ZxLVZUUmlFWHEtYnVTbFlBVWVIRW54LUE1cHRyQ1p2OFd3M1VOSXJxNF9RU1VGWEI3R0RJM2FndmY3Si1ZRGdmS3lzYkJRYjFXYmF1RVJrX0tOcGdVY3dURTdQQ0o2bnpWTGlQYUpHSQ?oc=5",
+        "source": "The New York Times",
+        "date": "2026-12-17T10:02:07.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "‘Spring Awakening’ Review: A Revival That’s More Elegy Than Rebellion",
+        "titleEs": "Reseña de 'Spring Awakening': un renacimiento que es más elegía que rebelión",
+        "translation": "ok"
+      },
+      {
+        "title": "She Made $120 Million on OnlyFans. Will A.I. Take Her Job?",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZE16XzEzekFYcmZMbmR6STh0NVBjdkUwVmxsdG9QWERMSGl2NWFWeHZEVFU5RF9OOTUzbjl1T2tiSGxTLXNpWDI5ck5jX0VFZjFJcXJMRXlXQ0tEVmFSeGxXNGhfWF9NN1k3TXV0ZG5Kbm9JY3Z6OU5ZdjhLQWNKYlpNUQ?oc=5",
+        "source": "The New York Times",
+        "date": "2026-12-17T10:01:23.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "She Made $120 Million on OnlyFans. Will A.I. Take Her Job?",
+        "titleEs": "Ganó 120 millones de dólares con Onlyfans. ¿La I.A. ¿Aceptar su trabajo?",
+        "translation": "ok"
+      },
+      {
+        "title": "A Closer Look at Robin Williams’s Dance Number in ‘The Birdcage,’ 30 Years On",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTGR0YnYxczlTRVFDSF81cGdlNHU3NVhhTFhiamZSNWpIbUpqam5YY2pXTDRCaFdnQUg1S0ZDNGc5dXAzNE13OXFhdTZzUjk1RGpKU0tUS2J2WjlOenF0bGpqWWJnTlhKYXdpdXRwNDBjZ3FWR0RCQnFPcmFzZzBYendkNWdkc2dIWGN0WE92cGRvR2dt?oc=5",
+        "source": "The New York Times",
+        "date": "2026-12-17T10:00:08.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "A Closer Look at Robin Williams’s Dance Number in ‘The Birdcage,’ 30 Years On",
+        "titleEs": "Una mirada más cercana al número de baile de Robin Williams en 'The Birdcage', 30 años después",
+        "translation": "ok"
+      },
+      {
+        "title": "The best movies and TV of the year, picked for you by NPR critics",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9IZ2h3b1dqM2I5QUQwVzdjN2lHRk9peWkyUmxVZWFZOG5wN0doNXlpdDFJcHgwdm9NVG9ZWk9mcWdud21vaGZCS1drYkgzWmQ0SVpBSlJQTXNuR0phUmJ6dUdFTVR3ejNRQUpBRUN6SzZFdw?oc=5",
+        "source": "NPR",
+        "date": "2026-12-17T10:00:00.000Z",
+        "category": "Cine y TV",
+        "lang": "en",
+        "titleEn": "The best movies and TV of the year, picked for you by NPR critics",
+        "titleEs": "Las mejores películas y programas de televisión del año, seleccionados para usted por los críticos de NPR",
+        "translation": "ok"
+      },
+      {
+        "title": "‘Dune: Part Three’ Spicing Up $17M+ U.S. Previews – Box Office Update",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE15OV9feERKMk91MTlxaWQ4cUl3TDhiU2JXcmxLcXdsS3dlYnloajROTnBudlpid1pIZEdhN0ZaWDN5SllQY3dCOHQ4Vm9oN1Y1TGl4a1l1N3F4ZnM5YjJIYnlPZVltZDJlSmYtazRyRnRMQUpWSVE?oc=5",
+        "source": "Deadline",
+        "date": "2026-12-17T09:46:00.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "‘Dune: Part Three’ Spicing Up $17M+ U.S. Previews – Box Office Update",
+        "titleEs": "'Dune: Part Three' aumenta los avances de más de 17 millones de dólares en EE. UU. - Actualización de taquilla",
+        "translation": "ok"
+      },
+      {
+        "title": "The Ultimate Best Books of 2026 List",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBUcHNOUFNBZG0tSHJ1N0x4UEVXN2x6X3lQUkd3TTdMRG5kYmdqVjN4Wm1aWmZzZ0k5bXU0Nkd1QzJKb0VjMzZBSHBEWEVmY2JidVMzalJLa2doRFY5aVYtTG5HeFpaNDg?oc=5",
+        "source": "Literary Hub",
+        "date": "2026-12-17T09:22:46.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "The Ultimate Best Books of 2026 List",
+        "titleEs": "Lista definitiva de los mejores libros de 2026",
+        "translation": "ok"
+      },
+      {
+        "title": "Khloé Kardashian’s Good American ordered to pay $9M to ex-employee",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNLXVkWGhMRzBHNXJlRlVUeXUyOU82RGRSazFvVWhFWGY2ZkxBUmVqXzJaV01zcTBkTGhOWHZsWndzcDRJNjJBVVFaVW9aRy1reV9LRWEydVE2WnJkLWU2b2V4OHdSZXQzelpoSC1Va0ZxaTladGtVVS10bmJaZDliakl2eXF4ZkFEdWk0Q2JKTVhXY29ycWZndF9kYnNsRDU1Q3ktbmJXU3NUbFNEWEowVWpCUGVQSlFkTDFjWGRGTW5kVGJSaVpiOXFZMF82cDQ?oc=5",
+        "source": "Page Six",
+        "date": "2026-12-17T06:29:00.000Z",
+        "category": "Espectáculos",
+        "lang": "en",
+        "titleEn": "Khloé Kardashian’s Good American ordered to pay $9M to ex-employee",
+        "titleEs": "Good American de Khloé Kardashian condenada a pagar 9 millones de dólares a un exempleado",
+        "translation": "ok"
+      }
+    ],
+    "mx": [
+      {
+        "title": "GTA 6: Todas las misiones del Capítulo 4 y cómo completarlas",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQ0ZMVjBHNDFRS3JJWFRTNDFzTGthY1B5bDNwUFBhTjJYLTRQN1IwWUlhUnNmVzVnVy1xenBDY0ZHY0xKWlRVQ25Ec3VTVFNxU2s2N2wwYzh3TjRGQmE1NmxHRE9jQ2t0WHhRYVZrSFV3RHNLVDROcm9OenJzSXdGZnZHRWRKeVdBZDZGS3NFcEVMNmZnSTNYcE1JbXZKQdIBowFBVV95cUxPdkxCdVd0X1E3UjM4V2hSa3dsSnh2VkZ6SGdjeENOZ0JldEROYkVra3dfOFA4RnJhbzRFT0NkNE9aZXZfY2twd21KcG85ZFZ0d01uZzZjaXFhS1QtLTR5T2tOSDdZTmJfcjlhWGRDNmZSbE5iMzFuTHBibXpfM0s1N216dzhSNU5Gb3Eya2dpdmpuNTV3cEtsWDZOQ29YaHBqX1dV?oc=5",
+        "source": "Vandal",
+        "date": "2026-12-17T10:40:17.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "GTA 6: All Chapter 4 missions and how to complete them",
+        "titleEs": "GTA 6: Todas las misiones del Capítulo 4 y cómo completarlas",
+        "translation": "ok"
+      },
+      {
+        "title": "La Granja VIP: ¡Tú decides! Ya puedes votar por los Premios Granjeros 2026",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbzFoLWFONmJHZWlXeGRJS1lja2lnTmhVa3Y5bGR6NU1qbE51Skp3V1diVUZaMlRtdDVrY0dJQy04RzVNd0VBWEM5RkRpVTRPOVB5NGdKSVJPVXFVVnlaZlJrRW1KS2JZNy1tVjFEU3lnRU1zSGVlV2ZlX1NsZmYzRXhITnVDcnhKc21iSTlIT2lmLVRsZkNKcjZNRUdkdXJKRFNTQ0NoWG9SeEk?oc=5",
+        "source": "TV Azteca",
+        "date": "2026-12-17T03:57:42.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "The VIP Farm: You decide! You can now vote for the 2026 Farmer Awards",
+        "titleEs": "La Granja VIP: ¡Tú decides! Ya puedes votar por los Premios Granjeros 2026",
+        "translation": "ok"
+      },
+      {
+        "title": "Horóscopo de hoy, Jueves 17 de diciembre, la predicción gratis del horóscopo diario",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSjlETUd3c3NRcDdCMjZXa0dxclc5S3BNWnpNRDN5Z2tDZnBsVEJBR2dsYWgwMEdVZkVfang2czdlb0p5SjVOV3diYVZ4cGJLbzJqQ1ByeEN3S18xQmdPWktkS2lvZWFVRERHMXJPU1M0NjF2cnAxRlNSWG5YeVRTUGl1c1lJMEo3WUxEX1FBQ1NETURIUl9UTkYtSk8wNWtTTmFkbElUV2tUTVNXa1RJ?oc=5",
+        "source": "Lecturas",
+        "date": "2026-12-17T02:00:13.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Today's horoscope, Thursday, December 17, the free prediction of the daily horoscope",
+        "titleEs": "Horóscopo de hoy, Jueves 17 de diciembre, la predicción gratis del horóscopo diario",
+        "translation": "ok"
+      },
+      {
+        "title": "\"Me voy a ir sobre su hija\": Cynthia Klitbo filtra inquietante audio de un productor tras denunciar presunto f",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWXBkTDZaZzZRdlVOMWZvRU1TdUJSX1Z4cmxsSW13am9TQVQwSE41M3RLTEpHOW1laWg1eVA0eUFJVUdxN1ZGXzdyclBOWDFEMUVrd3R3Z0ZoUHhMLTMzbzY2cE5UY1FMRW1MUnh2NEFyME9meXA4T2JGOWYzWmR3aXN4NnczbXRla3VvbXJreGdJczFRYnRvWUQ3akw5Y3ZHZmFXRm5RU1BKaE44TTlvedIBsAFBVV95cUxOaDdES3lMaFcyMmRjM1dPQVdBdnZqVl9oYWNsM1pKZWVmODRzXzhMRTE0ZDNGWlQ2NklXYk04VzFiRXBLWXh3ZkZLeHJNZGRfVGtyTmpnX3FheDNCOTg3R2VzLXBzLUl2eHhsb25zNDhWRUstUXBQVUloR1R6TWVLS0JBeDE5RGxWLXVzdm5ZcFVTdmE0WERTUGgxek5WLTRFMzBoQVJXakxTVU9RakpYWQ?oc=5",
+        "source": "MILENIO",
+        "date": "2026-12-17T00:34:00.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "\"I'm going to go after your daughter\": Cynthia Klitbo leaks disturbing audio from a producer after denouncing alleged f",
+        "titleEs": "\"Me voy a ir sobre su hija\": Cynthia Klitbo filtra inquietante audio de un productor tras denunciar presunto f",
+        "translation": "ok"
+      },
+      {
+        "title": "Vuelve 'Harry Potter' a hechizar, ¡pese a las protestas!",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ3l4YXpYMDlYVkdrRWEzTXIzXzFOaGszQWtOYl85WDB0MzB2V0U4QkJaOTBRYkZRTENjbWhVaW50NW5qak1QemFySnVNbTRDcjdtLXhHc1VCY2EtZzlJeGgxUW14RVlxNEVTMUFYQ2JHM0tCZGJiUkw0RzkzMkhmcnhQRXdYdGRNSFZ2OFFn?oc=5",
+        "source": "Reforma",
+        "date": "2026-12-17T00:21:50.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "'Harry Potter' returns to enchant, despite protests!",
+        "titleEs": "Vuelve 'Harry Potter' a hechizar, ¡pese a las protestas!",
+        "translation": "ok"
+      },
+      {
+        "title": "Laura Zapata presenta demanda contra Kunno: “Con el abogado que nunca pierde nada”",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZGlVT2RObzJNcDlQWHRGMkxTSHhTNl9UTjVMN05VRVlhUklsRWJzQlJ3WUNCdklPYUdPQnByeUpXZVpLeXd1OERHWWlzNGh3VGEzVk15a0hnRVNGRUZPUkwyOTJqbURJQnFTbFQ0X1pBdUpPU3dZM3JWcENyekZueURqYVFvVmVMRW80SFdPOEJYRXFnc2RUN0QzRS12aEw2MVpFMDVSYUF3N0F5dkJ3MEIxamFZX0hycHc?oc=5",
+        "source": "UnoTV",
+        "date": "2026-12-17T00:09:45.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Laura Zapata files a lawsuit against Kunno: “With the lawyer who never loses anything”",
+        "titleEs": "Laura Zapata presenta demanda contra Kunno: “Con el abogado que nunca pierde nada”",
+        "translation": "ok"
+      },
+      {
+        "title": "La Granja VIP el Robo por el Millón de Pesos: Ver EN VIVO y GRATIS de la transmisión de quién ganó el concurso HOY miércoles 16 de diciembre de 2026",
+        "url": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZ3g4dVZFLXhDelczVVhjYzNFX01NSFpsdEhSdFBiOXhuNTh1b1JheXZIcGI3WXZMNlZ6SlBTQTZoYklxVGJONTFTbGxFRV93bVBTaW92MUF4ZFp0ZWJCZ1BiSDNsWGQyMG5LcmE2emVkR1YxNmZ2QW1peDRfNzRNRVhsbklyNG82M2ljaWwtdnFyb0NQamM2ZEFVYWlaWW9sTHkyTDhqdlBOZHRxR2xvbjc0U2ZkdkhFMHVDbkhURlhWMFN5N25VaElLaG1vX0NnNVg1REVmRllmY01yRU5zeGlXdG1BbE4wVUtkaUhNajN3V0YwZlFHeF9tZWZ6b25kSWMtOC14Y0s4OWZQanpZZmNmWV8tZG5fbmNZMm9zR1piQ3FmY1BhQXpmU01SY2ZLUzFQdWtvaTRuSGlhempDRTZURXZodGlNREdpSzdBZUlMa19yM2RjQ05nUnRucG1fcXM5dEpDamU0UjFUZkoyZnp1eWxNYzJ2UFBGbS1lY9IBkwNBVV95cUxQUFR6VVotbWIyNVVGbXgxZlFKeHl1TkJDRmxWTF85amNINm5qbGdqVkJ6YllYRFFiWERwLUJwZDhObUxFNUNDdlQxU01ycnJlelJncHVxU1NIWnVsd2FsRHY2My1LUFZOZUpadE15M1VMYnhYQ05GdlJmM0RPYzJxYTZfeldnek5LX1ZRTzVHTXplRDc4SHZWQzJwZUVmQ01VWFNOa2Y3Z0toMGYxY0VlQkxrcm4xTXVReHhOd2tiZE1CbHhERFdlMksxQUo5aUhjNW1PdVE4bVJSNkZUaHZ0SXZ4M01nZnlKWVJFeWpudFdQdUl0TmVMWnVYZ2xHVVZUb0s0bDNZTzNmR0hfLTFLaTA2QnllY0szUXJPRmVKWEc2RDJKR1Fsall1UGFUQ2I3NHBEdVFoS0VFcmgwcXpYenpNTUw1TWQzRkdvUHd4SFQ2Y1AwMWtwaTVxdUpmaFdpUXdLWTdJWFkway1VRlUwelE2d0pJd2s2bWg1bXhzWlNkZmNyZEpmQVpOWVJHNG9DVDhF?oc=5",
+        "source": "TV Azteca",
+        "date": "2026-12-16T23:49:42.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "La Granja VIP the Theft for a Million Pesos: Watch LIVE and FREE of the broadcast of who won the contest TODAY, Wednesday, December 16, 2026",
+        "titleEs": "La Granja VIP el Robo por el Millón de Pesos: Ver EN VIVO y GRATIS de la transmisión de quién ganó el concurso HOY miércoles 16 de diciembre de 2026",
+        "translation": "ok"
+      },
+      {
+        "title": "¡A bailar! Revelaron la cartelera para el Carnaval de Mazatlán",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNeXJEWHI0Vk9iTGtBcWpUcGhwNDYxeUozSDJ0R0pTMEtFczJCRkszZk95dU1FOFVhbURvSjNOS3ZIV01xUVNpVF94Njc5VFYtYjBkVnFlVUNKeTcyUUcyZFpjaVI4eDRPQjhSUkNlRDBVbWdiX1ZUZmUwR0NNUkN0cFZNUDk3aU9EMjJnQXVfaDJTN0NNR0RLOFlhSXlUbmF2TkEtajdUMU5rdUhoelJkcGttYUo1YWR2V25wZVZ5eU9wZmJjZjBsenh1dw?oc=5",
+        "source": "Tiempo La Noticia Digital",
+        "date": "2026-12-16T22:24:00.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Let's dance! They revealed the billboard for the Mazatlán Carnival",
+        "titleEs": "¡A bailar! Revelaron la cartelera para el Carnaval de Mazatlán",
+        "translation": "ok"
+      }
+    ],
+    "latam": [
+      {
+        "title": "Meghan Markle y el príncipe Harry quedan fuera de otra celebración navideña de la familia real",
+        "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQbi0zQ0I3WXJsWHN0S0pVV281NHloeS1rbUNkcUs1Mk1QbktvR0E5Y2t6d1pDRTNkckNpMkhabXNyOEFFYk5mTzFBWDIxVnEyR1NQUmJWRF9vOG9ZMHdMaXFVYlpOaVVVdW92M1lpZDJxY3VhZnp1RzdhdlJiaXB5dG1wQ1d2SEF1S0lCd2JadHdhSXVtQXBrYXA5NUxpN0JYeDBXYzhGeGV0eVBYRE45X2hNU0ZCLVoyZmwwTkRmTVNIT3pUc1l6MHlESGJDYnl5c3V3ZG5SWHRFajJB?oc=5",
+        "source": "Primera Hora",
+        "date": "2026-12-17T11:27:11.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Meghan Markle and Prince Harry are left out of another royal family Christmas celebration",
+        "titleEs": "Meghan Markle y el príncipe Harry quedan fuera de otra celebración navideña de la familia real",
+        "translation": "ok"
+      },
+      {
+        "title": "Robert Downey Jr. revela cómo tuvo que cambiar su actuación durante el rodaje de ‘Vengadores: Doomsday’: “Copié al cien por cien el acento de este tipo”",
+        "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOM0toNUxDRDhyM0lqNDZGUlFZZ2xhSzEyZkRmeVcxcllzd1NMTllrZml2ZUN4cTRGWjlvckpYTEpuMW9uX0ViaDY3U1JtMXZqeFdNdkw5OWpxSlRPU2pGRlFjaS1PeDZXeUJRTlVhTGRTbmYyZXpjMUlmRGJCVlQxSWNSVG9GbkhjbXRTNFN1Z1hVMkhfMFNxUlpxeldBUjNhN05pN201enhJOW4wNkRYOVg0ZGFqeUF0RzIwOEs3VG1iSTBOb0xlc1lTNTZHejlsRjZVMDRKVzduR0pETGE0RjNHQjJ0dWszRWx6TFRoWTlHU2FjVExsc3ZsYlhwVk8tcnJHTmR1ZldSTGI2cFhydGZuaEVjMW9YOXlhTVNkTEdkUdIBvAJBVV95cUxOOXdoWUZlOTJxMElOaGgzN1l5NTFabHFMMzdlY1dndVI3VEczRDBGdS16NUg1UFdSTDd2MnF6MnI2RXRmUndaa0k5bndPNGdSSl9fU0NVSU9MVk5UcXpuSno3WDhzOXNrNFNTaGI2VG14TVFSNGhtMUZuV19OMkFwUGk1aU02QURRMU1sSko3Yno5V3ZOeGk1OGg5X1B1WkN6amx1aWNPNmQ3STRGRi13TVZZck5SaUEyWHdiY042ZnJIcldtMTBQclpSenJTRWg5Ym94N2VwVE83ZHZQQlJuVldXYWxpb05EUXFPakhNTV8tVXR0MVdVeVQ5TFpaSEFGZmFzMmlFWjNfeVhmUVpCblFmbGhKMnBjTENob0hzc3FsdHpmQm0wTmZBVlVlYkVSWkU0emYzOVRDdTN6?oc=5",
+        "source": "Infobae",
+        "date": "2026-12-17T06:49:00.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Robert Downey Jr. reveals how he had to change his performance during the filming of 'Avengers: Doomsday': \"I copied this guy's accent one hundred percent\"",
+        "titleEs": "Robert Downey Jr. revela cómo tuvo que cambiar su actuación durante el rodaje de ‘Vengadores: Doomsday’: “Copié al cien por cien el acento de este tipo”",
+        "translation": "ok"
+      },
+      {
+        "title": "Karen Martínez habló sin filtros de la infidelidad que le perdonó a Juanes: “Nadie sabe lo que pasa en la casa del otro”",
+        "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQbGc3MVRoS1dETkdJZ0gzdms0TUo3YXB4dzdId25pUGdiRUo5Vm9DYmw2anV6eTJiRUpkdXNsRXRMM0R5WTBuY0tkZDhMZUJiQnpLVE5GZEEzZGJMNFJTNjlzX08weEV2cE1aLWQ0b0NaamtNQUMyRGV0dzJtdmIwc1ZwNXE0akcyUEhhNDhJSW1LamcybjJSRy1RVlMzR05RbVVpWG52ZEF6bUoyZWNUUDdVZDQtVmZsc2d3OXR2alM0blVUdEZ6c1c2VDFWcFNhbEV1bk8wQjVYWEhkTlp2a0VwSm5VNG1tYjBTeFdPN1BEMHNiN0HSAfsBQVVfeXFMT3l0LVN0VXdKcFg0Wlh2TVk5QmlwNEZoWDMyV2FBeXMyeFhfcUVDaGRMY1piSGJfYXkwcHZNTVdrUHJKZ3RhT3dsSkZWdGhYeHE3cnhBc0VBejNaZUdwRVBiU0UxNE9mNUVsdkRoOVI1YkV1U1Y5ejRUQjEwbS1PMUZVZndCSkZfdU1tM2FWRE9qbmJsRG81UGMxakVkMFJrbDJlZnVIam9YUFFBS1dybS1TX2M5OTNINTZZbEU3V1Z2bnJucWNKN1l6dnV6THUzQXFIdUZXR2FxaHBZV0I1Y1d2Q2FGNmllVlV1MW5RSWVseEl0dmxicWRBeEE?oc=5",
+        "source": "Revista Semana",
+        "date": "2026-12-17T03:10:37.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Karen Martínez spoke without filters about the infidelity that she forgave Juanes: “No one knows what happens in the other's house”",
+        "titleEs": "Karen Martínez habló sin filtros de la infidelidad que le perdonó a Juanes: “Nadie sabe lo que pasa en la casa del otro”",
+        "translation": "ok"
+      },
+      {
+        "title": "Jennifer Barreto: la niña que nació para ser Miss Universe",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaGIwdWxsTG5WV2NVcHFCVnEyWER2T3NScGEzSHZEWVlMTTUxX0cyV2h2dVZxa2ZNbjFpNTVUQ3FRX2JXOUNRSm5saHM1dm0yVWkwX3YyWW5EZTUwNG9TUzFnSDNMZ0xDRFVQY2ZsRWNQVXJmVjliUEdMMG1oQnJMcTJIWGNGcm9JNlIyTU1RUV9JODhJT3lkSGw2dHU0akRVcHcyZjRFYWR0b1dBV25lbDR4dmFEdFM5NUhyQmZPV1FkOXV0RVJaS0F3?oc=5",
+        "source": "Primera Hora",
+        "date": "2026-12-17T03:06:08.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Jennifer Barreto: the girl who was born to be Miss Universe",
+        "titleEs": "Jennifer Barreto: la niña que nació para ser Miss Universe",
+        "translation": "ok"
+      },
+      {
+        "title": "Mamá de Carolina Cruz comparte emotiva publicación tras encuentro familiar con sus hijos y exesposo: “Pase lo que pase”",
+        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPSVdOa09xU1lpOEpjMmgzWFBSSTBhSFc4bGhGSGZOTk8zOUNDWmdlYWQwdVB4Y1doU3NXUldMdlZCREhFMVFxSzd6ZF94eElLSV8zR1djenlvOFBabVhDLWthUkhyUHhGTFFoRFRoRUJtdlZ5OWg1YU9YTnRnZnZqR2czM09zdjFidTlJRlFkX1F4UlZ2MUx1U2hkSkRYcDhtTkpGUTF1cVJETUNWYmxUQnhoUVlZN2J2S3RfRTNBa0NwX3RWaGN3ZnNPcXFoMWxjNmtBTURxbWJMS1JodXZUMVZLX3pUUGh6TTRxRGxQTjZ5NWY2QVloOVY0UGrSAYICQVVfeXFMTWtjanEzVFJteGdoX3ZQWF9Yc3pUMFpzOXkxazMxQlQ1WC1BZl9xREZUVXgtQ0pIM19pREVwbjNxNnBWYjdTaEJWQzNXaWlnNU1vV1E1ejBveFN5aXFvcjdJZzhSb3JYeHhwc2lyZlNzNThnVzVYd01nUld5cnBNVEtYTU0tbmEyTTNuUldMY0V1eVVxVFJ4Y3kzOUhON1NHMnV5MDlmWDlUM2NvREozYlN2c0V6RlRlNFZ5Rl8tZ3pkaXVMQnR4NVo0U1NSR3R0aURTN0Q3RVN4MTFZZFllSDZKMm5Ucy0yUXFLWVV6SnVnT1p2LWhfSDZpZ1J6WjdvOWFn?oc=5",
+        "source": "El País",
+        "date": "2026-12-17T02:53:15.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Carolina Cruz's mother shares emotional publication after family meeting with her children and ex-husband: “No matter what happens”",
+        "titleEs": "Mamá de Carolina Cruz comparte emotiva publicación tras encuentro familiar con sus hijos y exesposo: “Pase lo que pase”",
+        "translation": "ok"
+      },
+      {
+        "title": "Suspenden venta de entradas para conciertos de Shakira en país sudamericano tras ruptura de productoras y dudas por el permiso del estadio",
+        "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNR0RoOERVaFJKdDkwN1JVbW01U0dJOHZsa3FlU1BCUGdIUWF1elRQNHYwejBldXFxaWt5VjczaTdJT3FETWk0YmhsLTRSVnZqMjc5NDdMYlVCWWNnS1EzQnNfRHFIMjFQNTcza0tFbHBVbWxmZkhlZzdOM2E4WXRGZ1hHTGk1aEJkMm15aUJLd3FKNk5MTjl4YWVYWkRaZkN6bDVxS1lNZmZWYjhXWHVzckUyNFBvUE1RTVVpd1g2MWlNekNUNjBuNGpVUzc3VTAxM0pFZ3NzVzZtdHdjSEZkYy02eGhwSkN0d09PUnNyeUVmcWVtX3FqSlpocUhWeE1IbmhnX0pUT3ZxY0xBTXBUVEFxSzc3ODZnOEEwdNIBnAJBVV95cUxOa3BFQXlEOVZlMzBHUUU4NWQzZzBDcFppRDh0bG9tc2YxejUwT3kxa0c2V2I4SDZMdkVtQzlCcVU2QTM0c2kwQWpLNTdNSmlHMzdUR3RIQjB6N3lSZmtHaUZnMEg5OC0wNzI2VFhFS3k5SzBhQTNYNTlsRkZJbUJYcWhVTnk5NF9XRE9VWGt2cXNUQU9rNkdVM216LXIxaTFwQjA0NjhBb0ZyYkI3ZkZrYUhYWGlsRWpNdjlDSFRKcHRWZFRRaXY4QUMxR0ctaXlZSXVGVFRwTVZhc0VlQWljdkhCb3RyLTNxOVA0T2tOcENWR2gteWgtdExsa3I0UzNKTFB5LW9FRElrbG13cEZoY0tqRk8tdlcwS19KRA?oc=5",
+        "source": "NTN24",
+        "date": "2026-12-17T01:05:14.000Z",
+        "category": "Música",
+        "lang": "es",
+        "titleEn": "Sales of tickets for Shakira concerts in South American country suspended after production companies break up and doubts over the stadium permit",
+        "titleEs": "Suspenden venta de entradas para conciertos de Shakira en país sudamericano tras ruptura de productoras y dudas por el permiso del estadio",
+        "translation": "ok"
+      },
+      {
+        "title": "HBO lanzó un inesperado pedido a los fans de ‘Harry Potter’ antes de la premiere de la serie en Londres",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOS1NwN0RxQ3RseHBpam8xXy1XSXdidV9DQnVoVEQ4bkNhc1FIZ0VPNW93TEhLRndLbXd1S3BSY0ZCeWJKRFRKbGJmcHRBV3d5d3gzNGlKbFBlUUczanBGd3p3eDBFMUlORXltVTRPbTVQNVluN1ktQ2NfS3RqVkdFSFFOcTNkZTRUSTFIVGR5UzFZMWVkWlVvOXlLMzlBYVhZc2E5MHR5YWdFRTNyNUF3WXJQWjNWazNWOWFQdmhSRDdSb1VOQ3VzaElBWEpuZEVBUkROT2JBUUJobFNya0VJWlFMTVhINUVj0gGDAkFVX3lxTE9abFFXdDJJcUFBc2tpWUJHVm5YQTRnelNpMHFLQjFFd3VxUmJsZ0h1c0dsVVNXM3Y2VWtWMEhOZ3FsY0RxcFFuZTNmdFVvNHEtVW1Uel9GMTAycTdlenROaGpWWTV3VHIzQ1lGeUV4V2VNdEJ0bE9OajNJLWZaRUUtZGhiX1c4SW5fbFhpVzlrejZLN3l4QnN4SlU3NUhRRGx4ejBSeFhkbUx4d25kSWNfVHB6azY4SnN0ZHA3QVBqUWZ0RnV4UTR0TGtUWTVMcHJ1QmRROGtFUGFqd2V6Ql9uR1FDdmFMMDBsbVJiekNScjZ6SkpJZkQ0UThGbk91RXJsZ2s?oc=5",
+        "source": "Infobae",
+        "date": "2026-12-16T22:01:00.000Z",
+        "category": "Cine y TV",
+        "lang": "es",
+        "titleEn": "HBO launched an unexpected request to 'Harry Potter' fans before the series' premiere in London",
+        "titleEs": "HBO lanzó un inesperado pedido a los fans de ‘Harry Potter’ antes de la premiere de la serie en Londres",
+        "translation": "ok"
+      },
+      {
+        "title": "Horóscopo para jueves 17 de diciembre de Las Estrellas de Walter Mercado",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNYlBBRW9TaVNhdWVjRjMzTGNHX1BodndwSDg4c25DdmFaSGNFV0pWdHlRUTllOFBJWFp4dTctcjZlaGZGNmpGSVRTQ2VLUDFzaEk2Mkx2NzA4aUxMZGsyT1JTWTYxUGN6blFPa2h1bWl5akFaYk9sSlV5c015RnZocV9BRWJ4REh4QWfSAYoBQVVfeXFMTmV5NFZPNFd0eVJObDR4WmVoLURndzVsY0Jjb1ViWExtMTVZeElRZjdPeWZia2ZwNUo2V3NfN196M1pDemVjR3lkejFLV2t0R3hNQU02VDBoTUtWUkp2STRCeTJmRncwREo3ZzVteEczRnlXNU9qWE15RGhQV1NMYVNYWnJXZ3ZwVnZB?oc=5",
+        "source": "El Nuevo Herald",
+        "date": "2026-12-16T21:30:00.000Z",
+        "category": "Espectáculos",
+        "lang": "es",
+        "titleEn": "Horoscope for Thursday, December 17, from Las Estrellas by Walter Mercado",
+        "titleEs": "Horóscopo para jueves 17 de diciembre de Las Estrellas de Walter Mercado",
+        "translation": "ok"
+      }
+    ]
+  },
+  "efemerides": [
+    {
+      "year": 1993,
+      "text": "Se estrena en Washington D. C. la película La lista de Schindler, dirigida por Steven Spielberg.",
+      "type": "Evento",
+      "bio": "El estreno o presentación es la primera exhibición de una obra ante el público general. Se utiliza el término preestreno para los espectáculos o proyecciones que se realizan ante un público restringido con anterioridad al estreno oficial. S",
+      "url": "https://es.wikipedia.org/wiki/Estreno"
+    },
+    {
+      "year": 1939,
+      "text": "El Ejército Rojo invade Finlandia, dando inicio a la Guerra de Invierno (en la imagen, tropas finlandesas).",
+      "type": "Evento",
+      "bio": "El Ejército Rojo de Obreros y Campesinos fue la denominación oficial del ejército y de la fuerza aérea de la República Socialista Federativa Soviética de Rusia (RSFS) y, después de 1922, de la Unión Soviética. El Ejército se estableció inme",
+      "url": "https://es.wikipedia.org/wiki/Ej%C3%A9rcito_Rojo"
+    },
+    {
+      "year": 1936,
+      "text": "The Crystal Palace, construido para la Exposición Universal de 1851 en Londres, es destruido por el fuego.",
+      "type": "Evento",
+      "bio": "The Crystal Palace fue una edificación de hierro fundido y cristal construida en el Hyde Park, en Londres (Inglaterra), con motivo de la Gran Exposición mundial de 1851. Su planta, formada por la nave principal y unas galerías longitudinale",
+      "url": "https://es.wikipedia.org/wiki/The_Crystal_Palace"
+    },
+    {
+      "year": 1900,
+      "text": "Muere Oscar Wilde, escritor, poeta y dramaturgo británico-irlandés.",
+      "type": "Evento",
+      "bio": "Oscar Fingal O'Flahertie Wills Wilde, conocido como Oscar Wilde, fue un escritor, poeta y dramaturgo británico de origen irlandés.",
+      "url": "https://es.wikipedia.org/wiki/Oscar_Wilde"
+    },
+    {
+      "year": 1835,
+      "text": "Nace Mark Twain, novelista y cuentista estadounidense.",
+      "type": "Nacimiento",
+      "bio": "Samuel Langhorne Clemens, más conocido por su seudónimo Mark Twain, fue un escritor, orador y humorista estadounidense. Escribió obras de gran éxito y fama mundial como El príncipe y el mendigo o Un yanqui en la corte del Rey Arturo, pero e",
+      "url": "https://es.wikipedia.org/wiki/Mark_Twain"
+    },
+    {
+      "year": 1782,
+      "text": "Representantes de Estados Unidos y el Reino de Gran Bretaña acuerdan en París los preliminares del posterior Tratado de Paz firmado el 3 de septiembre de 1783.",
+      "type": "Evento",
+      "bio": "Estados Unidos, oficialmente Estados Unidos de América, es una federación constituida en una república constitucional compuesta por cincuenta estados y un distrito federal. Su capital es Washington D. C. y su ciudad más poblada es Nueva Yor",
+      "url": "https://es.wikipedia.org/wiki/Estados_Unidos"
+    }
+  ],
+  "efemeridesDate": "2026-12-17"
+}

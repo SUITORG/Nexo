@@ -1,0 +1,51 @@
+# GuiaTotal/registro/suitorgpviaje.yaml
+proyecto: "SuitOrgPViaje"
+ruta: "SuitOrgPViaje/"
+etapa: "construccion"
+creado: "2026-11-12"
+actualizado: "2026-11-12"
+
+validacion:
+  problema: "Planear viajes multi-destino (sin regresar al origen si no se quiere) requiere abrir muchas pestañas para estimar vuelos, gasto diario y comparar rutas."
+  hipotesis: "Un planeador informativo con estimados por distancia y opciones por destino (tours, por mi cuenta, alimentos, hospedaje, transporte) permite decidir la ruta y el presupuesto en minutos."
+  metrica_exito: "Uso interno: armar y comparar 2 rutas de viaje en <5 min sin salir de la herramienta (logrado en smoke 2026-11-12)."
+  evidencia: "Solicitud directa del usuario 2026-11-12 (sin analista-proy — herramienta interna, no hubo investigación de mercado)."
+  decision: "continuar"
+  motivo: "Herramienta interna solicitada explícitamente; construida, probada y documentada el mismo día."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "No aplica por ahora: herramienta interna informativa sin venta. Si se decide comercializar → correr panel-juzgador + micro-app-saas completo."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: null
+  brief_en_logo_url: false
+
+producto:
+  formato: "herramienta-interna"
+  monetizacion: "ahorro-interno"
+  ruta_cobro: "no aplica — uso propio/familiar; ahorro de horas de investigación por viaje"
+  gate_cobro: "APTO (interno)"
+
+taxonomia:
+  industria: "Hoteles y Turismo"
+  nicho: "Agencias de Viajes"
+  especializacion: "Planeación informativa de itinerarios multi-destino (herramienta interna)"
+
+documentos:
+  analista_proy: false
+  taxonomia: true
+  contrato: true
+  identidad: false
+  manuales: true
+  brief_cliente: false
+  prompt_origen: true
+  checklist_lanzamiento: true
+  arquitectura_docs: false
+
+puerto: null
+
+proximo_paso: "Usar el módulo desde MASTER (pestaña Proximo Viaje). Completado 2026-11-12: export de comparación + FX auto Frankfurter con override manual. Abierto: refrescar rangos del catálogo DEST cuando se desvíen (GuiaTotal/PENDIENTES.md)."

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Códigos IA · Varios</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;--line:#243044;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--accent:#d6a85f;--accent2:#f0c987;--blue:#67e8f9;--green:#22c55e;--purple:#c4b5fd}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(900px 500px at 12% -10%,rgba(214,168,95,.10),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(99,102,241,.10),transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:28px 22px 60px}
+.wrap{max-width:1060px;margin:0 auto}
+.crumb{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+.crumb a{color:var(--text3);text-decoration:none}.crumb a:hover{color:var(--accent2)}
+h1{font-size:clamp(31px,5vw,50px);letter-spacing:-.045em;line-height:1;font-weight:800}
+h1 span{color:var(--accent2)}
+.lead{max-width:760px;color:var(--text2);font-size:13.5px;line-height:1.65;margin-top:12px}
+.lead b{color:var(--text)}
+.note{margin-top:12px;border:1px solid rgba(214,168,95,.28);background:rgba(214,168,95,.07);border-radius:9px;padding:8px 10px;font-size:11.5px;color:var(--text2);line-height:1.5}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.search{flex:1;min-width:210px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:8px 10px;font-size:12.5px;outline:none;font-family:inherit}
+.search:focus{border-color:rgba(214,168,95,.65)}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg2);color:var(--text2);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:rgba(214,168,95,.5);color:var(--text)}
+.chip.active{background:rgba(214,168,95,.14);border-color:rgba(214,168,95,.55);color:var(--accent2)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 9px;font-size:11px;color:var(--text3)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmd{border:1px solid var(--line);border-radius:10px;background:linear-gradient(160deg,rgba(26,35,50,.85),rgba(17,24,39,.9));padding:12px 13px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cmd-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.badge{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:3px 6px;border:1px solid var(--line);color:var(--text2);background:rgba(148,163,184,.06)}
+.badge.tool{color:var(--accent2);border-color:rgba(214,168,95,.28);background:rgba(214,168,95,.07)}
+.badge.kind{color:var(--blue);border-color:rgba(103,232,249,.25);background:rgba(103,232,249,.06)}
+.badge.kind.prompt{color:var(--purple);border-color:rgba(196,181,253,.25);background:rgba(196,181,253,.06)}
+.badge.type{color:#86efac;border-color:rgba(34,197,94,.22);background:rgba(34,197,94,.06)}
+pre{background:#090e18;border:1px solid #1e293b;border-radius:7px;padding:9px 10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font:11.5px/1.55 Consolas,'JetBrains Mono',monospace;color:#dbeafe;min-height:44px}
+.desc{font-size:12px;color:var(--text2);line-height:1.5}
+.cmd-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
+.src-note{font-size:10.5px;color:var(--text3);line-height:1.4;max-width:75%}
+.src-note a{color:var(--text2)}
+.copy{border:1px solid rgba(214,168,95,.38);background:rgba(214,168,95,.1);color:var(--accent2);border-radius:6px;padding:5px 8px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.copy:hover{background:rgba(214,168,95,.18)}
+.copy.done{border-color:rgba(34,197,94,.45);color:#86efac;background:rgba(34,197,94,.1)}
+.empty{padding:28px 8px;text-align:center;color:var(--text3);font-size:12.5px;grid-column:1/-1}
+.footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;font-size:10.5px;color:var(--text3);line-height:1.6}
+.footer a{color:var(--text2)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}body{padding:20px 14px 42px}.src-note{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../index.html">MASTER / Varios</a> / Códigos IA</div>
+  <h1>Códigos<span> IA.</span></h1>
+  <p class="lead">Comandos oficiales y prompts listos para <b>copiar y pegar</b> en herramientas de imagen y video. Cada ficha indica si es un comando real o un prompt.</p>
+  <div class="note" id="topNote">Cargando biblioteca…</div>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Buscar por herramienta, foto, video…" aria-label="Buscar comandos">
+    <div class="filters" id="filters" role="group" aria-label="Filtros">
+      <button class="chip active" type="button" data-filter="all">Todos</button>
+      <button class="chip" type="button" data-filter="Midjourney">Midjourney</button>
+      <button class="chip" type="button" data-filter="ChatGPT">ChatGPT</button>
+      <button class="chip" type="button" data-filter="Gemini">Gemini / Veo</button>
+      <button class="chip" type="button" data-filter="Foto">Foto</button>
+      <button class="chip" type="button" data-filter="Video">Video</button>
+    </div>
+  </div>
+
+  <div class="meta"><span id="count">—</span><span>Sin API · se copia al portapapeles</span></div>
+  <div class="grid" id="list"><div class="empty">Cargando…</div></div>
+
+  <div class="footer">
+    <div><b>Importante:</b> los comandos con <code>/</code> son de la herramienta indicada. ChatGPT y Gemini no tienen comandos de barra oficiales para generar imagen/video: usa sus prompts tal cual. Las capturas y resultados dependen del modelo y del plan.</div>
+    <div style="margin-top:5px"><a href="../index.html">← Volver a Varios</a></div>
+  </div>
+</div>
+
+<script>
+const state = { filter: 'all', query: '', items: [], note: '' };
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const topNote = document.getElementById('topNote');
+const search = document.getElementById('search');
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function matches(item){
+  if(state.filter !== 'all'){
+    const f = state.filter;
+    if(f === 'Foto' || f === 'Video'){
+      if(item.type !== f) return false;
+    } else if(item.tool !== f){
+      return false;
+    }
+  }
+  const q = state.query.trim().toLowerCase();
+  if(!q) return true;
+  return [item.tool, item.kind, item.type, item.text, item.desc, item.note].join(' ').toLowerCase().includes(q);
+}
+function card(item){
+  const kindClass = item.kind === 'Prompt' ? ' prompt' : '';
+  return '<article class="cmd">' +
+    '<div class="cmd-top"><span class="badge tool">' + esc(item.tool) + '</span><span class="badge kind' + kindClass + '">' + esc(item.kind) + '</span><span class="badge type">' + esc(item.type) + '</span></div>' +
+    '<pre><code>' + esc(item.text) + '</code></pre>' +
+    '<div class="desc">' + esc(item.desc) + '</div>' +
+    '<div class="cmd-foot"><div class="src-note">' + esc(item.note || '') + (item.source ? ' <a href="' + esc(item.source) + '" target="_blank" rel="noopener">Docs</a>' : '') + '</div><button class="copy" type="button" data-copy="' + esc(item.id) + '">Copiar</button></div>' +
+  '</article>';
+}
+function render(){
+  const items = state.items.filter(matches);
+  count.textContent = items.length + (items.length === 1 ? ' resultado' : ' resultados');
+  list.innerHTML = items.length ? items.map(card).join('') : '<div class="empty">No hay coincidencias. Prueba otro filtro o borra la búsqueda.</div>';
+}
+async function load(){
+  try{
+    const r = await fetch('comandos-ia.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('No se pudo cargar comandos-ia.json');
+    const data = await r.json();
+    state.items = Array.isArray(data.items) ? data.items : [];
+    state.note = data.nota || '';
+    topNote.textContent = state.note;
+    render();
+  }catch(e){
+    topNote.textContent = 'No se pudo cargar la biblioteca: ' + e.message;
+    list.innerHTML = '<div class="empty">Revisa que comandos-ia.json esté junto a esta página.</div>';
+  }
+}
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+document.addEventListener('click', async (e) => {
+  const chip = e.target.closest('[data-filter]');
+  if(chip){
+    state.filter = chip.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('active', x === chip));
+    render(); return;
+  }
+  const copy = e.target.closest('[data-copy]');
+  if(copy){
+    const item = state.items.find(x => x.id === copy.dataset.copy);
+    if(!item) return;
+    try{
+      if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(item.text);
+      else fallbackCopy(item.text);
+      copy.textContent = 'Copiado'; copy.classList.add('done');
+      setTimeout(() => { copy.textContent = 'Copiar'; copy.classList.remove('done'); }, 1400);
+    }catch(err){
+      fallbackCopy(item.text);
+      copy.textContent = 'Copiado'; copy.classList.add('done');
+      setTimeout(() => { copy.textContent = 'Copiar'; copy.classList.remove('done'); }, 1400);
+    }
+  }
+});
+search.addEventListener('input', () => { state.query = search.value; render(); });
+load();
+</script>
+</body>
+</html>

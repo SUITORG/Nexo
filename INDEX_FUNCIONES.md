@@ -1,5 +1,5 @@
 # Índice de Funciones — SuitOrg
-**Generado:** 2026-11-04 | **Total archivos:** 1651 JS/GS
+**Generado:** 2026-11-12 | **Total archivos:** 1657 JS/GS
 
 ## `.agents/skills/mojibake/mojibake.js`
 
@@ -10040,6 +10040,38 @@
 | 614 | `fetchQuoteV8` |
 | 710 | `pollEventLog` |
 
+## `shared/suit-token.js`
+
+| Línea | Función |
+|-------|---------|
+| 15 | `loadToken` |
+| 26 | `safeEqual` |
+| 32 | `isLocal` |
+| 37 | `sameOrigin` |
+| 47 | `guard` |
+| 56 | `mount` |
+
+## `SuitAddCrediPatro/app.js`
+
+| Línea | Función |
+|-------|---------|
+| 170 | `norm` |
+| 174 | `escapeHtml` |
+| 177 | `fmtMXN` |
+| 182 | `leerPerfil` |
+| 197 | `scorePrograma` |
+| 242 | `diagnostico` |
+| 258 | `renderRecomendaciones` |
+| 278 | `prosPerfil` |
+| 291 | `contrasPerfil` |
+| 314 | `preguntasEntrevista` |
+| 331 | `renderArgumentario` |
+| 378 | `analizar` |
+| 391 | `ok` |
+| 398 | `fallbackCopy` |
+| 406 | `limpiar` |
+| 410 | `init` |
+
 ## `SuitAI/handlers/api.js`
 
 | Línea | Función |
@@ -10303,11 +10335,11 @@
 
 | Línea | Función |
 |-------|---------|
-| 22 | `validarGiro` |
-| 31 | `cotizadorAuth` |
-| 42 | `fetchEmpresaDesdeGas` |
-| 58 | `verificarEmpresa` |
-| 291 | `generarIdProceso` |
+| 23 | `validarGiro` |
+| 32 | `cotizadorAuth` |
+| 43 | `fetchEmpresaDesdeGas` |
+| 59 | `verificarEmpresa` |
+| 292 | `generarIdProceso` |
 
 ## `SuitCotizador/test-connection.js`
 
@@ -10554,21 +10586,55 @@
 | 902 | `domain` |
 | 903 | `version` |
 
+## `SuitEntretenimiento/scripts/refresh.js`
+
+| Línea | Función |
+|-------|---------|
+| 50 | `pad` |
+| 51 | `fmtDate` |
+| 52 | `fmtTime` |
+| 54 | `readJson` |
+| 58 | `writeJson` |
+| 65 | `decodeEntities` |
+| 81 | `stripTags` |
+| 85 | `clean` |
+| 89 | `absoluteUrl` |
+| 93 | `fetchText` |
+| 105 | `parseGoogleTrends` |
+| 115 | `parseTrends24` |
+| 127 | `parseJsonLdScripts` |
+| 137 | `parseRottenTomatoes` |
+| 157 | `eventbriteEvents` |
+| 183 | `arenaMonterreyEvents` |
+| 208 | `concerts50Events` |
+| 229 | `funcheapEvents` |
+| 312 | `funcheapSourceName` |
+| 321 | `dedupe` |
+| 331 | `sortByDate` |
+| 335 | `safe` |
+| 344 | `main` |
+| 379 | `ok` |
+| 380 | `val` |
+| 411 | `isConcert` |
+
 ## `SuitGmail/server.js`
 
 | Línea | Función |
 |-------|---------|
-| 19 | `load` |
-| 20 | `save` |
-| 25 | `accessToken` |
-| 44 | `clasificar` |
-| 54 | `rojo` |
-| 55 | `verde` |
-| 62 | `asunto` |
-| 65 | `snippet` |
-| 70 | `resumen` |
-| 104 | `cors` |
-| 105 | `json` |
+| 20 | `load` |
+| 21 | `save` |
+| 27 | `cuentas` |
+| 36 | `accessToken` |
+| 55 | `perfilEmail` |
+| 65 | `clasificar` |
+| 75 | `rojo` |
+| 76 | `verde` |
+| 83 | `asunto` |
+| 86 | `snippet` |
+| 91 | `resumenCuenta` |
+| 122 | `resumen` |
+| 141 | `cors` |
+| 142 | `json` |
 
 ## `SuitIdeasSaaS/serve-panel.js`
 
@@ -10585,6 +10651,43 @@
 | 138 | `leerBody` |
 | 148 | `json` |
 | 149 | `err` |
+
+## `SuitOrgPViaje/app.js`
+
+| Línea | Función |
+|-------|---------|
+| 133 | `norm` |
+| 136 | `usd` |
+| 137 | `usdMxn` |
+| 138 | `rng` |
+| 140 | `haversine` |
+| 146 | `estVuelo` |
+| 155 | `saveViajes` |
+| 159 | `ruta` |
+| 165 | `segmentos` |
+| 177 | `destData` |
+| 181 | `diasDe` |
+| 185 | `totales` |
+| 191 | `cat` |
+| 192 | `catHi` |
+| 201 | `renderChips` |
+| 212 | `renderVuelos` |
+| 225 | `renderDestinos` |
+| 244 | `renderResumen` |
+| 255 | `renderComparar` |
+| 287 | `textoComparar` |
+| 298 | `copiar` |
+| 299 | `ok` |
+| 305 | `fallbackCopy` |
+| 313 | `cargarFX` |
+| 332 | `totalesDe` |
+| 354 | `escapeHtml` |
+| 358 | `render` |
+| 366 | `agregarDestino` |
+| 375 | `guardarViaje` |
+| 378 | `nombre` |
+| 388 | `nuevoViaje` |
+| 394 | `init` |
 
 ## `SuitOSCore/ai-router/circuitBreaker.js`
 
@@ -12184,6 +12287,13 @@
 | 28 | `walk` |
 | 42 | `main` |
 
+### `scripts/gastos-update.js`
+
+| Línea | Función |
+|-------|---------|
+| 9 | `stats` |
+| 16 | `num` |
+
 ### `scripts/gen-mapa-info.js`
 
 | Línea | Función |
@@ -12212,6 +12322,12 @@
 | 33 | `scanFiles` |
 | 47 | `extractFunctions` |
 | 106 | `buildIndex` |
+
+### `scripts/google-saldo.js`
+
+| Línea | Función |
+|-------|---------|
+| 47 | `norm` |
 
 ### `scripts/install-skill.js`
 

@@ -1,0 +1,49 @@
+# GuiaTotal/registro/suitaislador.yaml
+proyecto: "SuitAislador"
+ruta: "SuitAislador/"
+etapa: "construccion"
+creado: "2026-11-24"
+actualizado: "2026-11-24"
+
+validacion:
+  problema: "Los proyectos comparten Supabase y no existe un tablero único para planear su separación sin apagar el entorno actual."
+  hipotesis: "Un roadmap por sistema, con estados y notas, permite aislar PROD conservando TEST y reduce el riesgo de mezclar datos."
+  metrica_exito: "Un sistema se registra, completa su roadmap de 14 pasos y exporta un respaldo antes de tocar la base de PROD."
+  evidencia: "MVP local probado en SuitAislador; VALIDACION.md en PASA."
+  decision: "continuar"
+  motivo: "App local funcional; siguiente paso es usarla con SuitServiHogar y registrar el entorno PROD."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "Pendiente: usar el tablero en un aislamiento real y validar exportación/importación."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: "localStorage"
+  brief_en_logo_url: false
+
+producto:
+  formato: "herramienta-interna"
+  monetizacion: null
+  ruta_cobro: null
+  gate_cobro: "POR CONFIRMAR"
+
+taxonomia:
+  industria: "POR CONFIRMAR"
+  nicho: "operaciones y aislamiento de entornos"
+  especializacion: "roadmap de separación Supabase"
+
+documentos:
+  analista_proy: false
+  taxonomia: false
+  contrato: true
+  identidad: false
+  manuales: false
+  manual_tecnico: false
+  prompt_origen: false
+  checklist_lanzamiento: false
+  arquitectura_docs: false
+
+proximo_paso: "Usar SuitAislador con SuitServiHogar: registrar el Supabase PROD, respaldar, validar exportación/importación y avanzar el roadmap sin apagar TEST."

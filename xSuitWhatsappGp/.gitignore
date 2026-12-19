@@ -1,0 +1,6 @@
+node_modules/
+auth/
+logs/
+data/
+media/*
+!media/LEEME.txt

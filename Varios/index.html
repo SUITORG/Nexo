@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varios &middot; LibrosSuit, Album y C&oacute;digos IA</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#111827; --bg3:#1a2332; --line:#243044;
+  --text:#e2e8f0; --text2:#94a3b8; --text3:#64748b;
+  --paper:#f1e4c8; --paper2:#e8d6b4; --ink:#2b2118; --ink2:#594838;
+  --accent:#d6a85f; --accent2:#f0c987; --green:#22c55e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:
+  radial-gradient(900px 500px at 10% -10%, rgba(214,168,95,.10), transparent 60%),
+  radial-gradient(800px 500px at 100% 0%, rgba(99,102,241,.10), transparent 55%),
+  var(--bg);
+  color:var(--text);font-family:Inter,system-ui,sans-serif;padding:28px 22px 60px}
+.wrap{max-width:1100px;margin:0 auto}
+.crumb{font-size:11px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;line-height:1;font-weight:800}
+h1 span{color:var(--accent2)}
+.lead{max-width:640px;color:var(--text2);font-size:14px;line-height:1.65;margin-top:12px}
+.library{margin-top:34px}
+.library-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.library-head h2{font-size:18px;letter-spacing:-.02em}
+.library-head p{font-size:12px;color:var(--text2);margin-top:4px}
+.badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);border:1px solid rgba(214,168,95,.35);background:rgba(214,168,95,.08);padding:5px 9px;border-radius:999px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.book{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;background:linear-gradient(150deg,var(--paper),var(--paper2));border:1px solid #c5ab7c;border-radius:14px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.26);transition:transform .18s ease, box-shadow .18s ease}
+.book:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.36)}
+.cover{height:260px;background:radial-gradient(circle at 50% 35%,#2a1d13,#120d09 72%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cover img{width:100%;height:100%;object-fit:contain;display:block;padding:8px}
+.cover.fallback::before{content:"La palabra\\A en disputa";white-space:pre;text-align:center;color:#f1e4c8;font:700 22px/1.15 Georgia,serif;letter-spacing:.01em}
+.cover .vol{position:absolute;left:10px;bottom:10px;background:rgba(10,14,23,.78);color:#f0c987;border:1px solid rgba(240,201,135,.35);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:4px}
+.book-body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;color:var(--ink);flex:1}
+.book-body .kicker{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#7a5d3c}
+.book-body h3{font:700 24px/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.book-body .sub{font:14px/1.5 Georgia,serif;color:var(--ink2);min-height:42px}
+.book-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(89,72,56,.22);padding-top:10px;margin-top:auto;font-size:11px;color:#6d573f}
+.open{font-weight:800;color:#5a3d20;white-space:nowrap}
+.open::after{content:" →"}
+.loading{color:var(--text2);font-size:13px;padding:24px 0}
+.note{margin-top:22px;color:var(--text3);font-size:12px;line-height:1.6}
+.album-feature{display:grid;grid-template-columns:230px 1fr;gap:0;text-decoration:none;color:inherit;background:linear-gradient(120deg,#1b2630,#111827 55%,#20170f);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .18s ease,border-color .18s ease}
+.album-feature:hover{transform:translateY(-3px);border-color:rgba(214,168,95,.55)}
+.album-art{min-height:190px;background:radial-gradient(circle at 30% 25%,rgba(214,168,95,.45),transparent 32%),radial-gradient(circle at 75% 70%,rgba(59,130,246,.35),transparent 38%),linear-gradient(145deg,#2b1c12,#101a28);position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:10px;transform:rotate(-1deg) scale(1.03)}
+.album-art i{display:block;border-radius:3px;background:linear-gradient(135deg,rgba(241,228,200,.25),rgba(241,228,200,.04));border:1px solid rgba(241,228,200,.18)}
+.album-art i:nth-child(2){background:linear-gradient(135deg,rgba(143,59,46,.5),rgba(20,30,45,.2))}
+.album-art i:nth-child(3){background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(15,23,42,.25))}
+.album-art i:nth-child(4){background:linear-gradient(135deg,rgba(214,168,95,.3),rgba(35,22,14,.3))}
+.album-copy{padding:20px 22px;display:flex;flex-direction:column;gap:7px;justify-content:center;min-width:0}
+.album-copy .kicker{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.album-copy h3{font:700 27px/1.08 Georgia,serif;color:#f2e4c8;letter-spacing:-.02em}
+.album-copy p{font-size:12.5px;color:var(--text2);line-height:1.55;max-width:560px}
+.album-copy .open{color:var(--accent2);font-size:12px;font-weight:800;margin-top:4px}
+.album-copy .open::after{content:" \2192"}
+@media(max-width:640px){.album-feature{grid-template-columns:1fr}.album-art{min-height:150px}.album-copy{padding:15px 16px}.album-copy h3{font-size:23px}}
+@media(max-width:640px){body{padding:20px 14px 40px}.cover{height:220px}.book-body h3{font-size:21px}.books{grid-template-columns:1fr}}
+
+.code-art{min-height:190px;background:radial-gradient(circle at 22% 20%,rgba(103,232,249,.22),transparent 38%),radial-gradient(circle at 82% 80%,rgba(196,181,253,.18),transparent 42%),linear-gradient(145deg,#101827,#151225);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.code-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,232,240,.16);border-radius:7px;background:rgba(10,14,23,.55);color:#dbeafe;font:700 12px/1 Consolas,'JetBrains Mono',monospace;padding:10px 6px;text-align:center;min-width:0}
+.code-art span:nth-child(2){color:#f0c987;border-color:rgba(214,168,95,.35)}
+.code-art span:nth-child(3){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+.code-art span:nth-child(4){color:#86efac;border-color:rgba(34,197,94,.28)}
+
+.diag-art{min-height:190px;background:radial-gradient(circle at 22% 20%,rgba(52,211,153,.22),transparent 38%),radial-gradient(circle at 82% 80%,rgba(96,165,250,.18),transparent 42%),linear-gradient(145deg,#0f1d24,#111827);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.diag-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,232,240,.16);border-radius:7px;background:rgba(10,14,23,.55);color:#bbf7d0;font:800 11px/1.2 Inter,system-ui,sans-serif;padding:10px 6px;text-align:center;min-width:0}
+.diag-art span:nth-child(2){color:#93c5fd;border-color:rgba(96,165,250,.3)}
+.diag-art span:nth-child(3){color:#f0c987;border-color:rgba(214,168,95,.35)}
+.diag-art span:nth-child(4){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+
+.diag-art{min-height:190px;background:radial-gradient(circle at 22% 20%,rgba(52,211,153,.22),transparent 38%),radial-gradient(circle at 82% 80%,rgba(96,165,250,.18),transparent 42%),linear-gradient(145deg,#0f1d24,#111827);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.diag-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,232,240,.16);border-radius:7px;background:rgba(10,14,23,.55);color:#bbf7d0;font:800 11px/1.2 Inter,system-ui,sans-serif;padding:10px 6px;text-align:center;min-width:0}
+.diag-art span:nth-child(2){color:#93c5fd;border-color:rgba(96,165,250,.3)}
+.diag-art span:nth-child(3){color:#f0c987;border-color:rgba(214,168,95,.35)}
+.diag-art span:nth-child(4){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+.servihogar-art{min-height:190px;background:radial-gradient(circle at 20% 15%,rgba(251,146,60,.22),transparent 40%),radial-gradient(circle at 85% 80%,rgba(45,212,191,.16),transparent 44%),linear-gradient(145deg,#211711,#111827);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.servihogar-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,232,240,.16);border-radius:7px;background:rgba(10,14,23,.55);color:#fed7aa;font:800 11px/1.2 Inter,system-ui,sans-serif;padding:10px 6px;text-align:center;min-width:0}
+.servihogar-art span:nth-child(2){color:#5eead4;border-color:rgba(45,212,191,.3)}
+.servihogar-art span:nth-child(3){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+.servihogar-art span:nth-child(4){color:#f0c987;border-color:rgba(214,168,95,.35)}
+.varios-divider{border-top:1px solid var(--line);margin:24px 0 0}
+
+.aislador-art{min-height:190px;background:radial-gradient(circle at 25% 20%,rgba(45,212,191,.2),transparent 38%),radial-gradient(circle at 80% 80%,rgba(129,140,248,.2),transparent 45%),linear-gradient(145deg,#0b1a22,#111827);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.aislador-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.18);border-radius:7px;background:rgba(10,14,23,.62);color:#99f6e4;font:800 11px/1.2 Inter,system-ui,sans-serif;padding:10px 6px;text-align:center}
+.aislador-art span:nth-child(2){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+.aislador-art span:nth-child(3){color:#f0c987;border-color:rgba(214,168,95,.3)}
+.aislador-art span:nth-child(4){color:#93c5fd;border-color:rgba(96,165,250,.3)}
+.fotosclass-art{min-height:190px;background:radial-gradient(circle at 22% 18%,rgba(34,211,238,.2),transparent 38%),radial-gradient(circle at 82% 82%,rgba(167,139,250,.18),transparent 42%),linear-gradient(145deg,#0c1b25,#111827);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:16px;align-content:center}
+.fotosclass-art span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(34,211,238,.24);border-radius:7px;background:rgba(10,14,23,.62);color:#a5f3fc;font:800 11px/1.2 Inter,system-ui,sans-serif;padding:10px 6px;text-align:center;min-width:0}
+.fotosclass-art span:nth-child(2){color:#c4b5fd;border-color:rgba(196,181,253,.3)}
+.fotosclass-art span:nth-child(3){color:#f0c987;border-color:rgba(214,168,95,.3)}
+.fotosclass-art span:nth-child(4){color:#86efac;border-color:rgba(134,239,172,.3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb">MASTER / Varios</div>
+  <h1>Varios<span>.</span></h1>
+  <p class="lead">Un espacio para lo que no pertenece al flujo diario: libros, documentos y herramientas de consulta. Aqu&iacute; viven <b>LibrosSuit</b>, <b>Album</b>, <b>C&oacute;digos IA</b>, <b>SuitDiagNegocio</b>, <b>SuitServiHogar</b>, <b>SuitAislador</b> y <b>SuitFotosClass</b>.</p>
+
+  <section class="library" aria-labelledby="libros-title">
+    <div class="library-head">
+      <div>
+        <h2 id="libros-title">LibrosSuit</h2>
+        <p>Tu biblioteca personal, en formato de lectura y papel viejo.</p>
+      </div>
+      <span class="badge" id="bookCount">Cargando…</span>
+    </div>
+    <div class="books" id="books"><div class="loading">Abriendo el catálogo…</div></div>
+  </section>
+
+  <section class="library" aria-labelledby="album-title">
+    <div class="library-head">
+      <div>
+        <h2 id="album-title">Álbum</h2>
+        <p>Tu proyecto de fotos, en modo lectura. Sin editar ni ordenar.</p>
+      </div>
+      <span class="badge" id="albumBadge">Solo lectura</span>
+    </div>
+    <a class="album-feature" href="Album/index.html">
+      <div class="album-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="album-copy">
+        <div class="kicker">Fotografía · proyecto separado</div>
+        <h3>Álbum</h3>
+        <p>Consulta las carpetas de tu proyecto de fotos. Esta vista no abre, edita ni ordena fotos.</p>
+        <span class="open">Ver carpetas</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="library" aria-labelledby="codigos-title">
+    <div class="library-head">
+      <div>
+        <h2 id="codigos-title">C&oacute;digos IA</h2>
+        <p>Comandos oficiales y prompts de foto/video, listos para copiar.</p>
+      </div>
+      <span class="badge">Para copiar y pegar</span>
+    </div>
+    <a class="album-feature code-feature" href="CodigosIA/index.html">
+      <div class="code-art" aria-hidden="true"><span>/imagine</span><span>/blend</span><span>prompt</span><span>copiar</span></div>
+      <div class="album-copy">
+        <div class="kicker">Foto &middot; video &middot; prompts &middot; comandos</div>
+        <h3>C&oacute;digos IA</h3>
+        <p>Consulta comandos reales de Midjourney y prompts listos para ChatGPT, Gemini y Veo. Cada ficha tiene una descripci&oacute;n breve y bot&oacute;n para copiar.</p>
+        <span class="open">Abrir biblioteca</span>
+      </div>
+    </a>
+  </section>
+
+  
+  <section class="library" aria-labelledby="diag-title">
+    <div class="library-head">
+      <div>
+        <h2 id="diag-title">SuitDiagNegocio</h2>
+        <p>Diagn&oacute;stico operativo para tu negocio. Proyecto independiente del resto de Varios.</p>
+      </div>
+      <span class="badge">Servicio local :3022</span>
+    </div>
+    <a class="album-feature diag-feature" href="http://127.0.0.1:3022/">
+      <div class="diag-art" aria-hidden="true"><span>Diagn&oacute;stico</span><span>Preguntas</span><span>Informe</span><span>Plan</span></div>
+      <div class="album-copy">
+        <div class="kicker">Negocio &middot; operaci&oacute;n &middot; medici&oacute;n</div>
+        <h3>SuitDiagNegocio</h3>
+        <p>Cuestionario por rol, respuestas del equipo e informe operativo. No usa los libros, las fotos ni los comandos de IA de esta secci&oacute;n.</p>
+        <span class="open">Abrir diagn&oacute;stico</span>
+      </div>
+    </a>
+  </section>
+
+
+  <div class="varios-divider"></div>
+  <section class="library" aria-labelledby="servihogar-title">
+    <div class="library-head">
+      <div>
+        <h2 id="servihogar-title">SuitServiHogar</h2>
+        <p>Marketplace de servicios para el hogar en Reynosa. Proyecto independiente del resto de Varios.</p>
+      </div>
+      <span class="badge">Servicio local :3000</span>
+    </div>
+    <a class="album-feature" href="http://127.0.0.1:3000/">
+      <div class="servihogar-art" aria-hidden="true"><span>Hogar</span><span>Técnicos</span><span>Escrow</span><span>PIN</span></div>
+      <div class="album-copy">
+        <div class="kicker">Servicios &middot; confianza &middot; pago protegido</div>
+        <h3>SuitServiHogar</h3>
+        <p>Conecta familias con técnicos verificados, pago en escrow y confirmación con PIN. No usa los libros, las fotos ni los diagnósticos de esta sección.</p>
+        <span class="open">Abrir marketplace</span>
+      </div>
+    </a>
+  </section>
+
+
+  <div class="varios-divider"></div>
+  <section class="library" aria-labelledby="aislador-title">
+    <div class="library-head">
+      <div>
+        <h2 id="aislador-title">SuitAislador</h2>
+        <p>Tablero para separar sistemas y entornos sin apagar el sandbox.</p>
+      </div>
+      <span class="badge">Herramienta interna</span>
+    </div>
+    <a class="album-feature" href="../SuitAislador/index.html">
+      <div class="aislador-art" aria-hidden="true"><span>TEST</span><span>PROD</span><span>Roadmap</span><span>Backup</span></div>
+      <div class="album-copy">
+        <div class="kicker">Entornos &middot; aislamiento &middot; roadmap</div>
+        <h3>SuitAislador</h3>
+        <p>Registra cada sistema, marca sus 14 pasos y conserva TEST mientras preparas un Supabase independiente para PROD.</p>
+        <span class="open">Abrir aislador</span>
+      </div>
+    </a>
+  </section>
+
+  <div class="varios-divider"></div>
+  <section class="library" aria-labelledby="fotosclass-title">
+    <div class="library-head">
+      <div>
+        <h2 id="fotosclass-title">SuitFotosClass</h2>
+        <p>Clasificador de fotos y videos por bloques. No es Album: no edita ni ordena autom&aacute;ticamente; mueve con confirmaci&oacute;n.</p>
+      </div>
+      <span class="badge">Servicio local :3030</span>
+    </div>
+    <a class="album-feature" href="http://127.0.0.1:3030/">
+      <div class="fotosclass-art" aria-hidden="true"><span>Bloque 01</span><span>Miniaturas</span><span>Fotos</span><span>Videos</span></div>
+      <div class="album-copy">
+        <div class="kicker">Fotos &middot; videos &middot; bloques &middot; clasificaci&oacute;n</div>
+        <h3>SuitFotosClass</h3>
+        <p>Carga bloques de 10, 100 o 500 archivos desde fotosO, revisa miniaturas con barra de avance y mueve lo seleccionado sin borrar ni sobrescribir.</p>
+        <span class="open">Abrir clasificador</span>
+      </div>
+    </a>
+  </section>
+
+<p class="note">Aquí se irán agregando otras secciones de Varios cuando las necesites.</p>
+</div>
+
+<script>
+const box = document.getElementById('books');
+const count = document.getElementById('bookCount');
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function bookHref(id){ return 'LibrosSuit/reader.html?book=' + encodeURIComponent(id); }
+function coverSrc(path){ return 'LibrosSuit/' + String(path || '').split('/').map(encodeURIComponent).join('/'); }
+
+async function load(){
+  try{
+    const res = await fetch('LibrosSuit/books.json', {cache:'no-store'});
+    if(!res.ok) throw new Error('No se pudo abrir books.json');
+    const data = await res.json();
+    const books = Array.isArray(data.books) ? data.books : [];
+    count.textContent = books.length + (books.length === 1 ? ' volumen' : ' volúmenes');
+    if(!books.length){ box.innerHTML = '<div class="loading">Todavía no hay libros en el catálogo.</div>'; return; }
+    box.innerHTML = books.map(b => {
+      const n = (b.files || []).length;
+      const img = coverSrc(b.cover);
+      return '<a class="book" href="' + esc(bookHref(b.id)) + '">' +
+        '<div class="cover"><img src="' + esc(img) + '" alt="Portada de ' + esc(b.title) + '" onerror="this.parentNode.classList.add(&#39;fallback&#39;);this.remove();"><span class="vol">' + esc(b.volume) + '</span></div>' +
+        '<div class="book-body">' +
+          '<div class="kicker">LibrosSuit · ' + esc(b.volume) + '</div>' +
+          '<h3>' + esc(b.title) + '</h3>' +
+          '<div class="sub">' + esc(b.subtitle || '') + '</div>' +
+          '<div class="book-meta"><span>' + n + ' secciones</span><span class="open">Leer</span></div>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+  }catch(e){
+    count.textContent = 'Sin catálogo';
+    box.innerHTML = '<div class="loading">No se pudo cargar el catálogo: ' + esc(e.message) + '</div>';
+  }
+}
+fetch('Album/summary.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d)return;var b=document.getElementById('albumBadge');if(b)b.textContent=(d.totalAlbums||0)+' \u00e1lbumes \u00b7 '+(d.totalPhotos||0).toLocaleString('es-MX')+' fotos';}).catch(function(){});
+load();
+</script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const express = require('express');
 const api = require('./handlers/api');
 
@@ -22,8 +24,13 @@ app.post('/api/ai/models/refresh', api.refreshModels);
 app.post('/api/ai/chat', api.chat);
 app.get('/api/ai/circuit', api.circuitStatus);
 
-app.listen(PORT, () => {
-  console.log(`SuitAI running on port ${PORT}`);
-});
+// Solo escucha cuando se corre standalone (node SuitAI/index.js).
+// Cuando server-minimal.js lo require, se monta en 3001 — un listen(3010)
+// acá reventaba con EADDRINUSE si otra app ocupaba 3010 (SuitServiHogar).
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`SuitAI running on port ${PORT}`);
+  });
+}
 
 module.exports = app;

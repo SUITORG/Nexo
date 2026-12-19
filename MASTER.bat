@@ -22,12 +22,27 @@ if errorlevel 1 (
     exit /b 1
 )
 
+rem Control de servidores (:8140) - panel del MASTER
+netstat -aon | findstr :8140 | findstr LISTENING >nul
+if not errorlevel 1 goto ctl_listo
+echo Iniciando control de servidores (:8140)...
+start "SuitOS-Control-server" /min cmd /c "cd /d %~dp0 && set SUIT_CONTROL_PORT=8140 && node server-manager.js >> server-manager.log 2>&1"
+set /a CTL_ESPERA=0
+:ctl_esperar
+set /a CTL_ESPERA+=1
+timeout /t 1 /nobreak >nul
+netstat -aon | findstr :8140 | findstr LISTENING >nul
+if not errorlevel 1 goto ctl_listo
+if %CTL_ESPERA% lss 10 goto ctl_esperar
+echo *** Aviso: control de servidores ^(:8140^) no respondio ***
+:ctl_listo
+
 rem SuitMarket (sidecar :3020) — solo si NO esta corriendo; nunca lo mata
 rem (matarlo perderia las cache del dia y el hilo de alertas post-cierre)
 netstat -aon | findstr :3020 | findstr LISTENING >nul
 if not errorlevel 1 goto sm_ya
 echo Iniciando SuitMarket (sidecar :3020)...
-start "SuitMarket-server" /min cmd /c "python SuitMarket\api\server.py"
+start "SuitMarket-server" /min cmd /c "cd /d %~dp0 && set PORT=3020 && python SuitMarket\api\server.py"
 set /a ESP3020=0
 :sm_esperar
 set /a ESP3020+=1
@@ -103,6 +118,29 @@ echo SuitGmail listo en :3021
 
 rem Gastos de herramientas (opencode stats -> SuitMisCtas/gastos.json) — mejor esfuerzo
 node scripts\gastos-update.js >nul 2>&1
+
+rem Entretenimiento - cache diario (solo si tiene mas de 24 h)
+node SuitEntretenimiento\scripts\refresh.js
+
+rem SuitAI + Diccionario (chips de IA)
+netstat -aon | findstr :3010 | findstr LISTENING >nul
+if not errorlevel 1 goto ai_listo
+echo Iniciando SuitAI (:3010)...
+start "SuitAI-server" /min cmd /c "cd /d %~dp0 && set PORT=3010 && node SuitAI\index.js >> SuitAI\server.log 2>&1"
+:ai_listo
+netstat -aon | findstr :3013 | findstr LISTENING >nul
+if not errorlevel 1 goto dict_listo
+echo Iniciando Diccionario (:3013)...
+start "SuitMiDBdic-server" /min cmd /c "cd /d %~dp0 && set PORT=3013 && node SuitMiDBdic\index.js >> SuitMiDBdic\server.log 2>&1"
+set /a DICT_ESPERA=0
+:dict_esperar
+set /a DICT_ESPERA+=1
+timeout /t 1 /nobreak >nul
+netstat -aon | findstr :3013 | findstr LISTENING >nul
+if not errorlevel 1 goto dict_listo
+if %DICT_ESPERA% lss 10 goto dict_esperar
+echo *** Aviso: Diccionario ^(:3013^) no respondio - la pestana Diccionario estara caida ***
+:dict_listo
 
 rem %RANDOM% rompe la caché del navegador: sin esto Chrome servía un MASTER.html
 rem guardado, y al no cargar el nuevo tampoco se aplicaba el cache-busting de los

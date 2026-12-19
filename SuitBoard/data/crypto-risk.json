@@ -1,0 +1,637 @@
+{
+  "updated": "2026-11-20T03:01:22.596Z",
+  "note": "Señales de riesgo, no una garantía. Activos nativos no tienen contrato de token.",
+  "tokens": {
+    "BTC": {
+      "level": "na",
+      "color": "#94a3b8",
+      "label": "Nativo · no aplica",
+      "short": "Activo nativo; el detector es para tokens con contrato.",
+      "answers": {
+        "canSell": {
+          "state": "na",
+          "text": "No aplica: activo nativo sin contrato."
+        },
+        "contract": {
+          "state": "na",
+          "text": "No aplica: no hay contrato de token."
+        },
+        "holders": {
+          "state": "na",
+          "text": "No aplica al detector de tokens."
+        },
+        "liquidity": {
+          "state": "na",
+          "text": "No aplica al detector de tokens."
+        },
+        "behind": {
+          "state": "na",
+          "text": "Activo nativo; no hay creador de contrato."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "Activo nativo sin nombre de token."
+        },
+        "address": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "Activo nativo sin contrato."
+        },
+        "sources": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "No hay fuentes de token."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Activo nativo de la red.",
+        "earns": "No aplica: no es un token con contrato.",
+        "token": "No aplica: no hay contrato de token.",
+        "takeaway": "No hay ficha de token para este activo."
+      }
+    },
+    "SOL": {
+      "level": "na",
+      "color": "#94a3b8",
+      "label": "Nativo · no aplica",
+      "short": "Activo nativo; el detector es para tokens con contrato.",
+      "answers": {
+        "canSell": {
+          "state": "na",
+          "text": "No aplica: activo nativo sin contrato."
+        },
+        "contract": {
+          "state": "na",
+          "text": "No aplica: no hay contrato de token."
+        },
+        "holders": {
+          "state": "na",
+          "text": "No aplica al detector de tokens."
+        },
+        "liquidity": {
+          "state": "na",
+          "text": "No aplica al detector de tokens."
+        },
+        "behind": {
+          "state": "na",
+          "text": "Activo nativo; no hay creador de contrato."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "Activo nativo sin nombre de token."
+        },
+        "address": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "Activo nativo sin contrato."
+        },
+        "sources": {
+          "state": "na",
+          "short": "No aplica",
+          "text": "No hay fuentes de token."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Activo nativo de la red.",
+        "earns": "No aplica: no es un token con contrato.",
+        "token": "No aplica: no hay contrato de token.",
+        "takeaway": "No hay ficha de token para este activo."
+      }
+    },
+    "JUP": {
+      "level": "red",
+      "color": "#ef4444",
+      "label": "Rojo · señales críticas",
+      "short": "Riesgo: Mutable metadata · La metadata puede modificarse",
+      "reasons": [
+        "Riesgo: Mutable metadata",
+        "La metadata puede modificarse",
+        "Top 10 concentra 64.6%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "GoPlus",
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sí, sin bloqueo detectado (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: actualizar metadata."
+        },
+        "holders": {
+          "state": "bad",
+          "text": "Top 10: 64.6% · 825,718 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$4,027,272 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "3 fuentes",
+          "text": "Mint coincide en GoPlus + RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "ok",
+          "short": "2/2",
+          "text": "2 fuentes de seguridad: GoPlus + RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Agregador de intercambios de Solana.",
+        "earns": "Comisiones por operaciones y productos del ecosistema.",
+        "token": "Gobernanza y recompensas de Jupiter.",
+        "takeaway": "Agregador grande; el token no es una acción."
+      },
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "name": "Jupiter",
+      "scannedAt": "2026-11-20T03:01:17.127Z"
+    },
+    "RAY": {
+      "level": "red",
+      "color": "#ef4444",
+      "label": "Rojo · señales críticas",
+      "short": "Riesgo: Top 10 holders high ownership · Riesgo: Single holder ownership",
+      "reasons": [
+        "Riesgo: Top 10 holders high ownership",
+        "Riesgo: Single holder ownership",
+        "Riesgo: Mutable metadata",
+        "La metadata puede modificarse",
+        "Top 10 concentra 82.7%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "GoPlus",
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sí, sin bloqueo detectado (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: actualizar metadata."
+        },
+        "holders": {
+          "state": "bad",
+          "text": "Top 10: 82.7% · 265,507 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$14,434,543 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "3 fuentes",
+          "text": "Mint coincide en GoPlus + RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "ok",
+          "short": "2/2",
+          "text": "2 fuentes de seguridad: GoPlus + RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "DEX y creador de mercado automatizado en Solana.",
+        "earns": "Comisiones de trading que pagan los usuarios.",
+        "token": "Gobernanza y staking en Raydium.",
+        "takeaway": "Depende del volumen y de la liquidez."
+      },
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "name": "Raydium",
+      "scannedAt": "2026-11-20T03:01:17.884Z"
+    },
+    "JTO": {
+      "level": "amber",
+      "color": "#f59e0b",
+      "label": "Ámbar · revisar",
+      "short": "Riesgo: Single holder ownership · Riesgo: Mutable metadata",
+      "reasons": [
+        "Riesgo: Single holder ownership",
+        "Riesgo: Mutable metadata",
+        "No comprobable: falta GoPlus",
+        "Top 10 concentra 48.8%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sin bloqueo detectado en RugCheck (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: actualizar metadata."
+        },
+        "holders": {
+          "state": "warn",
+          "text": "Top 10: 48.8% · 255,875 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$1,015,075 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "2 fuentes",
+          "text": "Mint coincide en RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "warn",
+          "short": "1/2",
+          "text": "Solo 1 fuente de seguridad: RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Protocolo de staking líquido y MEV en Solana.",
+        "earns": "Comisiones de staking y MEV.",
+        "token": "Gobernanza de Jito; no es el saldo de staking.",
+        "takeaway": "No confundas el token con el staking."
+      },
+      "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "name": "Jito",
+      "scannedAt": "2026-11-20T03:01:18.447Z"
+    },
+    "BONK": {
+      "level": "amber",
+      "color": "#f59e0b",
+      "label": "Ámbar · revisar",
+      "short": "Riesgo: Mutable metadata · No comprobable: falta GoPlus",
+      "reasons": [
+        "Riesgo: Mutable metadata",
+        "No comprobable: falta GoPlus",
+        "Top 10 concentra 36.1%"
+      ],
+      "sources": [
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sin bloqueo detectado en RugCheck (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: actualizar metadata."
+        },
+        "holders": {
+          "state": "warn",
+          "text": "Top 10: 36.1% · 2,113,622 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$839,975 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "Creador: 9AhK…sbkw; historial no verificado."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "2 fuentes",
+          "text": "Mint coincide en RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "warn",
+          "short": "1/2",
+          "text": "Solo 1 fuente de seguridad: RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Memecoin de la comunidad de Solana.",
+        "earns": "No tiene un modelo de ingresos claro.",
+        "token": "Comunidad, propinas y recompensas.",
+        "takeaway": "Es una memecoin; depende del sentimiento."
+      },
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "name": "Bonk",
+      "scannedAt": "2026-11-20T03:01:19.417Z"
+    },
+    "ORCA": {
+      "level": "red",
+      "color": "#ef4444",
+      "label": "Rojo · señales críticas",
+      "short": "Riesgo: Mint Authority still enabled · Riesgo: High holder concentration",
+      "reasons": [
+        "Riesgo: Mint Authority still enabled",
+        "Riesgo: High holder concentration",
+        "Riesgo: Mutable metadata",
+        "No comprobable: falta GoPlus",
+        "Top 10 concentra 62.5%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sin bloqueo detectado en RugCheck (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: acuñar tokens, actualizar metadata."
+        },
+        "holders": {
+          "state": "bad",
+          "text": "Top 10: 62.5% · 302,483 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$1,925,871 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "2 fuentes",
+          "text": "Mint coincide en RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "warn",
+          "short": "1/2",
+          "text": "Solo 1 fuente de seguridad: RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "DEX de liquidez concentrada en Solana.",
+        "earns": "Comisiones de trading.",
+        "token": "Gobernanza e incentivos de Orca.",
+        "takeaway": "Revisa liquidez y concentración de holders."
+      },
+      "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "name": "Orca",
+      "scannedAt": "2026-11-20T03:01:20.003Z"
+    },
+    "PYTH": {
+      "level": "amber",
+      "color": "#f59e0b",
+      "label": "Ámbar · revisar",
+      "short": "No comprobable: faltan fuentes de seguridad · No comprobable: falta GoPlus",
+      "reasons": [
+        "No comprobable: faltan fuentes de seguridad",
+        "No comprobable: falta GoPlus",
+        "No comprobable: falta RugCheck",
+        "No comprobable: falta liquidez",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "unknown",
+          "text": "No comprobable: falta GoPlus"
+        },
+        "contract": {
+          "state": "unknown",
+          "text": "No comprobable: faltan fuentes."
+        },
+        "holders": {
+          "state": "unknown",
+          "text": "No comprobable: falta GoPlus."
+        },
+        "liquidity": {
+          "state": "unknown",
+          "text": "No comprobable: falta DexScreener."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "unknown",
+          "short": "No comprobable",
+          "text": "No comprobable: las fuentes no dieron un nombre útil."
+        },
+        "address": {
+          "state": "unknown",
+          "short": "No comprobable",
+          "text": "No comprobable."
+        },
+        "sources": {
+          "state": "unknown",
+          "short": "0/2",
+          "text": "Sin fuentes de seguridad."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Red de oráculos de precios.",
+        "earns": "Servicios de datos y oráculos; modelo no comprobable con estas fuentes.",
+        "token": "Gobernanza y staking.",
+        "takeaway": "Depende de la adopción de sus datos."
+      },
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU8zFqFqW6Gd4Y1D",
+      "name": "Pyth Network",
+      "scannedAt": "2026-11-20T03:01:20.568Z"
+    },
+    "WIF": {
+      "level": "amber",
+      "color": "#f59e0b",
+      "label": "Ámbar · revisar",
+      "short": "No comprobable: falta GoPlus · Top 10 concentra 42.8%",
+      "reasons": [
+        "No comprobable: falta GoPlus",
+        "Top 10 concentra 42.8%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "ok",
+          "text": "Sin bloqueo detectado en RugCheck (no es garantía)."
+        },
+        "contract": {
+          "state": "warn",
+          "text": "Poderes activos: actualizar metadata."
+        },
+        "holders": {
+          "state": "warn",
+          "text": "Top 10: 42.8% · 822,248 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$4,020,812 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "2 fuentes",
+          "text": "Mint coincide en RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "warn",
+          "short": "1/2",
+          "text": "Solo 1 fuente de seguridad: RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Memecoin de Solana.",
+        "earns": "No tiene ingresos; depende de la comunidad.",
+        "token": "Cultura y comunidad.",
+        "takeaway": "Memecoin: riesgo alto y precio volátil."
+      },
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "name": "dogwifhat",
+      "scannedAt": "2026-11-20T03:01:21.475Z"
+    },
+    "RENDER": {
+      "level": "amber",
+      "color": "#f59e0b",
+      "label": "Ámbar · revisar",
+      "short": "Riesgo: Mint Authority still enabled · Riesgo: Freeze Authority still enabled",
+      "reasons": [
+        "Riesgo: Mint Authority still enabled",
+        "Riesgo: Freeze Authority still enabled",
+        "Riesgo: Mutable metadata",
+        "No comprobable: falta GoPlus",
+        "Top 10 concentra 47.0%",
+        "Historial del creador no comprobable"
+      ],
+      "sources": [
+        "RugCheck",
+        "DexScreener"
+      ],
+      "answers": {
+        "canSell": {
+          "state": "warn",
+          "text": "Revisar: el contrato puede congelar cuentas (RugCheck)."
+        },
+        "contract": {
+          "state": "bad",
+          "text": "Poderes activos: acuñar tokens, congelar cuentas, actualizar metadata."
+        },
+        "holders": {
+          "state": "warn",
+          "text": "Top 10: 47.0% · 364,206 holders."
+        },
+        "liquidity": {
+          "state": "ok",
+          "text": "$565,012 en pares de liquidez."
+        },
+        "behind": {
+          "state": "unknown",
+          "text": "No comprobable con estas fuentes."
+        }
+      },
+      "verification": {
+        "name": {
+          "state": "ok",
+          "short": "Coincide",
+          "text": "Coincide en RugCheck + DexScreener."
+        },
+        "address": {
+          "state": "ok",
+          "short": "2 fuentes",
+          "text": "Mint coincide en RugCheck + DexScreener."
+        },
+        "sources": {
+          "state": "warn",
+          "short": "1/2",
+          "text": "Solo 1 fuente de seguridad: RugCheck."
+        },
+        "contradictions": []
+      },
+      "brief": {
+        "what": "Red descentralizada de renderizado con GPU.",
+        "earns": "Pagos por trabajos de renderizado.",
+        "token": "Pago por servicios y gobernanza.",
+        "takeaway": "Depende de la demanda de GPU."
+      },
+      "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "name": "Render",
+      "scannedAt": "2026-11-20T03:01:22.288Z"
+    }
+  }
+}

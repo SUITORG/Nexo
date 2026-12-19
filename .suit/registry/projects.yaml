@@ -541,6 +541,38 @@ projects:
     environment:
       TYPE: static
     notes: "Sin puerto (file://). Datos solo en el navegador del usuario — respaldo vía Exportar JSON. Pendiente: agregar pestaña a MASTER.html cuando el usuario lo pida. La hoja origen es privada; no re-leer sin permiso."
+  suitaddcredipatro:
+    name: "SuitAddCrediPatro — Buscador informativo de créditos y patrocinios"
+    path: SuitAddCrediPatro/
+    description: "Herramienta personal en HTML vanilla (index.html + app.js, sin servidor, localStorage): cuestionario del negocio (giro, zona, antigüedad, situación fiscal, monto, destino del recurso, urgencia) → diagnóstico del problema de financiamiento, ranking de dónde acercarse (gobierno estatal/federal, banca, fundaciones, plataformas, cámaras) con contactos reales verificados 2026-11 (Impulso NL/FOCRECE, NAFIN, FIFOMI, fundaciones) y escrito de pros y contras + argumentario de entrevista copiable. Meramente informativo: no tramita ni promete aprobación. Estilo RUCP oscuro. Pestaña «Credito/Patrocinio» en MASTER.html."
+    type: static
+    skills:
+      - javascript
+    context:
+      - SuitAddCrediPatro/index.html
+      - SuitAddCrediPatro/app.js
+    frontend:
+      public: false
+      staff: false
+    environment:
+      TYPE: static
+    notes: "Sin puerto (se sirve vía MASTER.html en :8137 o file://). Catálogo estático editable fechado 2026-11: revisar vigencia de programas cada ~3 meses (MANUAL_TECNICO §5). Perfil solo en localStorage del usuario."
+  suit-p-viaje:
+    name: "SuitOrgPViaje — Planeador informativo de viajes"
+    path: SuitOrgPViaje/
+    description: "Planeador de viajes meramente informativo en HTML vanilla (index.html + app.js, sin servidor, localStorage): itinerario multi-destino sin obligación de regresar al origen (toggle), estimados de vuelo por distancia haversine con catálogo de 22 aeropuertos, y opciones por destino (tours, por mi cuenta, alimentos, hospedaje, transporte) con rangos USD/MXN aproximados. Catálogo de 14 destinos + fallback genérico. Comparación lado a lado de viajes guardados. Precios de referencia estáticos, sin APIs de booking. Estilo RUCP oscuro. Pestaña «Proximo Viaje» en MASTER.html."
+    type: static
+    skills:
+      - javascript
+    context:
+      - SuitOrgPViaje/index.html
+      - SuitOrgPViaje/app.js
+    frontend:
+      public: false
+      staff: false
+    environment:
+      TYPE: static
+    notes: "Sin puerto (se sirve vía MASTER.html en :8137 o file://). Precios aproximados de referencia, no en tiempo real. Viajes guardados solo en localStorage del usuario."
   suit-compromisos:
     name: "SuitCompromisos — Compromisos y pendientes personales"
     path: SuitCompromisos/
@@ -621,12 +653,12 @@ projects:
         - PUT /api/config/:key
         - GET /api/config/category/:cat
     environment:
-      PORT: 3010
+      PORT: 3023
       TYPE: marketplace
     servers:
       - name: servihogar-api
         path: SuitServiHogar/server.js
-        port: 3010
+        port: 3023
         type: express
     notes: "Proyecto aislado con React 19. No se integra al SPA principal SuitOrg. Comunicación vía URLs externas o APIs compartidas (Supabase, Stripe). Mantenido independientemente."
 
@@ -914,3 +946,83 @@ projects:
         port: 3021
         type: http
     notes: "Requiere cliente OAuth Desktop + Gmail API habilitada en la consola GCP del proyecto (el SA de calendario no sirve para Gmail personal). Setup: pegar client_id/secret en config.json y entrar una vez a /auth."
+
+  suit-diag-negocio:
+    name: "SuitDiagNegocio - Diagnostico operativo para PyMEs"
+    path: SuitDiagNegocio/
+    description: "App web del kit de diagnostico: cada rol responde su area (24 campos), el motor determinista consolida respuestas y marca por confirmar lo que no coincide, genera informe HTML de 4 fases + roadmap a 3 meses y lo envia por correo. Captacion inbound con formulario publico y bandeja de solicitudes reservada al operador."
+    type: service
+    skills:
+      - javascript
+      - multi-tenant
+      - sql
+    context:
+      - SuitDiagNegocio/README.md
+      - SuitDiagNegocio/server.js
+      - SuitDiagNegocio/motor.js
+      - SuitDiagNegocio/cuestionario.js
+      - SuitDiagNegocio/informe.mjs
+      - SuitDiagNegocio/db/schema.sql
+    frontend:
+      public: true
+      public_route: "#/ (portada con formulario de solicitud) y #/entrar"
+      public_gate: "ninguno"
+      staff: true
+      staff_route: "#/panel, #/cuestionario, #/informe, #/leads"
+      staff_gate: "sesion + membresia; equipo e informe solo admin/direccion; #/leads solo la cuenta de LEADS_OWNER_EMAIL"
+      api_endpoints:
+        - "POST /api/auth/register"
+        - "POST /api/company"
+        - "POST /api/join"
+        - "GET /api/company/members"
+        - "POST /api/company/report"
+        - "POST /api/company/report/:id/send"
+        - "POST /api/leads"
+        - "GET /api/leads"
+        - "PATCH /api/leads/:id"
+        - "POST /api/leads/:id/convert"
+    environment:
+      PORT: 3022
+      TYPE: service
+      DB: "SUPABASE compartido (tablas dn_*)"
+    servers:
+      - name: diag
+        path: SuitDiagNegocio/server.js
+        port: 3022
+        type: express
+    tables:
+      - dn_companies
+      - dn_members
+      - dn_answers
+      - dn_reports
+      - dn_deliveries
+      - dn_leads
+    notes: "Auth reutilizable vive en SuitAcceso/ (raiz del repo), no dentro del modulo. Toma SUPABASE_* del .env raiz; SMTP_* para enviar el informe y LEADS_OWNER_EMAIL para la bandeja de solicitudes (sin ellas esos endpoints responden 503). Plan F0-F5 cerrado (ADR-064 motor generico, ADR-065 solicitudes inbound). Lanzador: abrir.bat."
+
+  suit-aislador:
+    path: SuitAislador/
+    context:
+      - SuitAislador/README.md
+      - SuitAislador/docs/CONTRATO.md
+    environment:
+      TYPE: static
+      DB: localStorage
+    servers: []
+    notes: "Tablero local de aislamiento de entornos. Sin backend ni credenciales; datos en localStorage y exportaci?n JSON."
+
+
+  suit-fotos-class:
+    path: "../SuitFotosClass/"
+    context:
+      - "../SuitFotosClass/README.md"
+      - "../SuitFotosClass/docs/CONTRATO.md"
+    environment:
+      PORT: 3030
+      TYPE: service
+      DB: "sistema de archivos + sesion en memoria"
+    servers:
+      - name: fotosclass
+        path: "../SuitFotosClass/server.py"
+        port: 3030
+        type: python
+    notes: "Clasificador local de fotos/videos por bloques. Solo mueve; duplicados a _duplicados; fuente obligatoria Downloads/fotosO. Integrado visualmente en Varios; no modifica otras herramientas."

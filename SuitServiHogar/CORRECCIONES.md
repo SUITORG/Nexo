@@ -14,3 +14,10 @@ Lee este archivo antes de validar. Cada entrada debe convertirse en una prueba.
 - Arreglo aplicado: `const role = req.body?.role;` al inicio del handler (server.js).
 - Regla preventiva: al extender un handler existente, leer primero las variables ya declaradas en su scope; el error solo aparece en runtime (node no lo detecta en `--check` porque es un ReferenceError, no de sintaxis).
 - Prueba que lo cubre: V9 en VALIDACION.md (e2e flujo-dev completo, 3 contextos).
+
+
+## 2026-11-24 ? Choque de puerto 3010 resuelto
+
+**S?ntoma:** el frontend abr?a pero el backend no pod?a arrancar y el proxy `/api` apuntaba a `:3010`, ocupado por SuitAI.
+
+**Correcci?n:** backend movido a `:3023`; Vite proxy, `start.bat`, `qa.bat`, `playwright.config.ts`, README y documentaci?n actualizados. Backend y frontend verificados.

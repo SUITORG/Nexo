@@ -1,0 +1,105 @@
+PROMPT PARA CREAR EL PROYECTO QUE HACE DIAGNÓSTICOS:
+
+Vamos a crear desde cero, en esta carpeta vacía, un proyecto de Claude Code que
+hace el Diagnóstico Inicial de una empresa pequeña o mediana, tal y como lo
+hacemos en Divisual. Lo estoy construyendo en directo con público: avanza sin
+pedirme confirmación en cada paso y dime en una línea qué haces en cada momento.
+
+## Cómo funciona el servicio
+El cliente rellena un cuestionario (un HTML que se le envía y que devuelve un
+archivo .json con sus respuestas). Con esas respuestas se hacen cuatro fases,
+siempre en este orden, y se le entrega un informe. El diagnóstico no implementa
+nada: no toca sistemas ni configura herramientas. Vende orden, criterio y un plan.
+
+1. Mapa de procesos. Se dibuja en BPMN 2.0 cómo trabaja hoy la empresa en sus
+   cuatro áreas: marketing, ventas, delivery (entrega y servicio; el kit lo llama
+   fulfillment) y administración. Un carril por rol y un SOP por proceso. Aquí
+   todavía no se habla de IA ni de soluciones.
+2. Mejoras y oportunidades. Con los procesos claros: pasos que sobran, cuellos de
+   botella y oportunidades de optimizar las herramientas que ya tienen,
+   automatizar o usar IA (IA solo donde tenga sentido). Primero optimizar, después
+   automatizar. Cada oportunidad dice a qué paso de qué proceso afecta, qué ahorra
+   y lo difícil que es.
+3. Ciberseguridad. Dos partes: el estado de seguridad de la empresa (lo que
+   contestó en el cuestionario) y la revisión de cada oportunidad de la fase 2 por
+   accesos y permisos, datos y trazabilidad, dependencias técnicas y humanas, y
+   riesgos reales. Si una oportunidad no es segura, no se propone, o se dice qué
+   hay que arreglar antes.
+4. Roadmap de implementación. Ordena lo que ha pasado la fase 3 por impacto frente
+   a riesgo, en mes 1, mes 2 y mes 3. Cada mes lleva: qué se implementa, qué
+   resultado deja y qué se necesita del cliente (accesos, datos, validaciones), y
+   el porqué de ese orden. La seguridad básica va antes que cualquier
+   automatización.
+
+## Lo que ya existe y debes reutilizar
+En ~/Desktop/kit-diagnostico-procesos/ hay un kit mío que ya hace la fase 1
+completa y funciona. Léelo antes de escribir nada (CLAUDE.md, README.md y
+.claude/skills/diagnostico-procesos/) y copia a esta carpeta lo que sirva, sin
+reescribirlo:
+- formulario/ y plantillas/: el cuestionario del cliente y las plantillas del
+  informe, con el visor de BPMN (no lo modifiques).
+- herramientas/: scripts de Node sin dependencias que convierten las respuestas en
+  fichas de proceso, dibujan los BPMN, escriben los SOP y montan el informe. Se
+  lanzan desde la raíz del proyecto.
+- marca/: el nombre, el logo y los colores que salen en el informe.
+- ejemplos/negocio-de-practica/: una empresa de reformas ficticia con el
+  cuestionario ya contestado por dos personas. Es nuestro cliente de prueba.
+- La skill de la fase 1 y sus referencias. referencias/fases-siguientes.md explica
+  qué datos recoge ya el cuestionario para las fases 2, 3 y 4 y propone un método
+  para cada una. Úsalo como base con una diferencia: el roadmap va por meses 1, 2
+  y 3 como he descrito arriba, no por las etapas de ese documento.
+No modifiques nada dentro del kit original.
+
+## Lo que hay que construir
+- CLAUDE.md: qué es el proyecto, las cuatro fases, las reglas, y que «haz el
+  diagnóstico de <cliente>» recorra las cuatro fases en orden.
+- Una skill por fase en .claude/skills/ (la 1 es la del kit, adaptada) y un comando
+  /diagnostico <cliente> que las encadena.
+- Las fases 2, 3 y 4 guardan su resultado como datos (.json) en
+  workspace/<cliente>/ y la fase siguiente lo lee de ahí.
+- Un informe final único, workspace/<cliente>/diagnostico-completo.html, con la
+  marca. Es lo que ve el cliente: tiene que entenderse de un vistazo y poder
+  explorarse, no ser un documento de texto con tablas. Un solo archivo, sin
+  internet.
+  - Arriba, un resumen con las cifras clave (procesos, oportunidades, riesgos) y
+    un menú fijo para saltar entre las cuatro fases.
+  - Fase 1: el mapa general y cada proceso con su diagrama BPMN interactivo
+    (zoom y arrastre), como ya hace el informe del kit.
+  - Fase 2: una matriz de impacto frente a dificultad con cada oportunidad como
+    un punto; al pulsarlo se abre su ficha (a qué paso afecta, qué ahorra y con
+    qué cuenta). Filtro por área.
+  - Fase 3: un semáforo del estado de seguridad por bloque, y cada oportunidad
+    con su veredicto: apta, apta con condiciones o no se propone, con el motivo.
+  - Fase 4: una línea de tiempo con mes 1, mes 2 y mes 3; cada mes es una tarjeta
+    que se despliega con qué se implementa, qué resultado deja y qué se necesita
+    del cliente.
+  - Lo que esté «por confirmar» se ve distinto en todo el informe, con el mismo
+    color.
+  - Al imprimir en PDF sale todo desplegado.
+- .claude/settings.json permitiendo node.
+
+## Reglas del diagnóstico (ponlas también en CLAUDE.md)
+- No se inventa nada: ni pasos, ni tiempos, ni costes, ni ahorros. Lo que falta se
+  marca como «por confirmar» y se pregunta al cliente. Los ahorros solo salen de
+  tiempos y frecuencias que declaró el cliente, con la cuenta a la vista.
+- Si dos personas contestan distinto a la misma pregunta, no se elige una: se
+  marca «por confirmar» y se enseñan las dos respuestas.
+- A las personas se las nombra por su rol. Si en las respuestas aparecen datos
+  personales, datos de clientes o contraseñas, se para y se avisa.
+- Sin precios ni tarifas en el informe.
+- Todo en español claro, sin jerga.
+
+## Orden de trabajo
+1. Lee el kit, copia la base y comprueba que funciona aquí con
+   node herramientas/doctor.mjs.
+2. Antes de repartir trabajo, fija qué archivo escribe cada fase y con qué campos,
+   porque cada fase lee el de la anterior. Después lanza subagentes en paralelo
+   para escribir las skills de las fases 2, 3 y 4 mientras tú preparas CLAUDE.md,
+   el comando y la plantilla del informe final.
+3. Pruébalo de verdad con el cliente de práctica: copia sus respuestas a
+   entrada/practica-reformas-aranda/ y haz el diagnóstico completo, las cuatro
+   fases en orden. No abras SOLUCIONES.md.
+4. Abre el informe final y cuéntame en cinco líneas qué ha salido y qué ha quedado
+   sin comprobar.
+
+

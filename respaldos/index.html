@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respaldos de datos locales · SuitOS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#0a0e17;color:#e2e8f0;padding:18px;max-width:1240px;margin:0 auto}
+h1{font-size:1.25rem;letter-spacing:-.2px}
+h2{font-size:.95rem;margin:16px 0 8px;color:#a5b4fc}
+.sub{color:#94a3b8;font-size:.75rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{background:#111827;border:1px solid #243044;border-radius:12px;padding:12px}
+.card b{display:block;font-size:1.05rem;margin-top:3px}
+.card span{font-size:.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
+.status{display:flex;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid #22c55e;background:rgba(255,255,255,.03)}
+.dot{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.status b{font-size:1rem;color:#22c55e}
+.status small{display:block;color:#94a3b8;margin-top:2px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.7rem;word-break:break-all}
+.tblwrap{overflow-x:auto;border:1px solid #243044;border-radius:10px;background:#111827}
+table{width:100%;border-collapse:collapse;font-size:.74rem}
+th{text-align:left;padding:8px 10px;color:#94a3b8;font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #243044;background:#0f172a}
+td{padding:8px 10px;border-bottom:1px solid #1e293b;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.num{text-align:right;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.68rem;color:#93c5fd}
+.ok{color:#4ade80;font-weight:700}.bad{color:#fca5a5;font-weight:700}.err{color:#fca5a5}
+.note{color:#94a3b8;font-size:.7rem;line-height:1.45;margin-top:8px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<h1>Respaldos de datos locales</h1>
+<div class="sub">SuitOS · snapshot automático de datos capturados en localStorage + respaldos de SuitCompromisos · 2026-12-18 20:30:20</div>
+<div class="status"><span class="dot"></span><div><b>OK</b><small>Último respaldo completado correctamente · 18702 ms · último OK: 2026-12-18 20:30:20</small></div></div>
+<div class="grid">
+  <div class="card"><span>Próximo respaldo</span><b id="nextRun">—</b></div>
+  <div class="card"><span>Orígenes revisados</span><b>8</b></div>
+  <div class="card"><span>Llaves respaldadas</span><b>89</b></div>
+  <div class="card"><span>Carpeta del snapshot</span><b class="mono">C:\Respaldos\DatosLocales\snapshots\20261218-203002</b></div>
+</div>
+<h2>Datos respaldados</h2>
+<div class="tblwrap"><table><thead><tr><th>Aplicación</th><th>Llave</th><th>Origen</th><th>Contenido</th><th class="num">Peso</th></tr></thead><tbody><tr>
+        <td>Otro dato capturado</td>
+        <td><code>cvlo-open-cfg-ruta</code></td>
+        <td><code>http://127.0.0.1:3015</code></td>
+        <td>texto · 58 bytes</td>
+        <td class="num">58 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>cvlo-open-ia</code></td>
+        <td><code>http://127.0.0.1:3015</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">37 B</td>
+      </tr><tr>
+        <td>Próximo Viaje · tipo de cambio</td>
+        <td><code>pv_fx_usdmxn</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>texto · 7 bytes</td>
+        <td class="num">7 B</td>
+      </tr><tr>
+        <td>Entretenimiento · días en EE.UU.</td>
+        <td><code>suit_us_days_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>inicio 2024-08-14 · meta 5 años · 9 viajes</td>
+        <td class="num">893 B</td>
+      </tr><tr>
+        <td>SuitBoard · llave Twelve Data</td>
+        <td><code>suitboard_td_key</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>texto · 32 bytes</td>
+        <td class="num">32 B</td>
+      </tr><tr>
+        <td>SuitCompromisos · eliminados pendientes</td>
+        <td><code>suitcompromisos_deleted_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>0 eliminados pendientes</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>SuitCompromisos · compromisos y pendientes</td>
+        <td><code>suitcompromisos_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>8 compromisos/entradas</td>
+        <td class="num">2225 B</td>
+      </tr><tr>
+        <td>Entretenimiento · práctica de inglés</td>
+        <td><code>suitEnglishLab.v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>día 2026-12-18 · 0/0</td>
+        <td class="num">311 B</td>
+      </tr><tr>
+        <td>Entretenimiento · memoria en inglés</td>
+        <td><code>suitEnglishMemory.v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 8 claves</td>
+        <td class="num">767 B</td>
+      </tr><tr>
+        <td>SuitMisCtas · movimientos de cuentas</td>
+        <td><code>suitmisctas_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>184 movimientos · 2026-05-20 a 2026-12-26 · saldo $118,924.65</td>
+        <td class="num">66586 B</td>
+      </tr><tr>
+        <td>Entretenimiento · plan numérico</td>
+        <td><code>suitNumPlan.basic</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">79 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>entretenimiento_compromisos_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 4 claves</td>
+        <td class="num">444 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>mascara_co</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>texto · 7 bytes</td>
+        <td class="num">7 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitboard_binance_phases_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 4 claves</td>
+        <td class="num">24402 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitboard_liquidity_90d_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">5867 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitboard_us_phases_v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">101778 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitConcentracion.v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 6 claves</td>
+        <td class="num">297 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitEn…s:v1</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 4 claves</td>
+        <td class="num">1021 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitEnt:weather:v1:monterrey</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">400 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitEnt:weather:v1:oakland</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">393 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitEnt:weather:v1:reynosa</code></td>
+        <td><code>http://127.0.0.1:8137</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">402 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>evasol_ai_model</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 16 bytes</td>
+        <td class="num">16 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>fx_rate</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 2 bytes</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>fx_ts</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 13 bytes</td>
+        <td class="num">13 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.editor.marksv2</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 0 claves</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.editor.timelineFlex.top-to-bottom</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 18 bytes</td>
+        <td class="num">18 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.lastCrashBecauseOfHooks</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 13 bytes</td>
+        <td class="num">13 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.mute</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 5 bytes</td>
+        <td class="num">5 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.playbackrate</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 1 bytes</td>
+        <td class="num">1 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.previewSize</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">89 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.sidebarPanel</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 12 bytes</td>
+        <td class="num">12 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.time-all</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 5 claves</td>
+        <td class="num">90 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.zoom-map</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 0 claves</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>sb-egyxgnlnzanxpqyuvmsg-auth-token</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 7 claves</td>
+        <td class="num">3571 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_APE</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_EVASOL</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_PAPER</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_PFM</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">53 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_ROBERTO_V</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_SIRIS</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_TOPLUXF</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_log_history</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>array · 50 elementos</td>
+        <td class="num">1918 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_status_cache</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>objeto JSON · 1 claves</td>
+        <td class="num">53 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_visitor_id</code></td>
+        <td><code>http://localhost:3000</code></td>
+        <td>texto · 14 bytes</td>
+        <td class="num">14 B</td>
+      </tr><tr>
+        <td>SuitMisCtas · movimientos de cuentas</td>
+        <td><code>suitmisctas_v1</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>44 movimientos · 2026-05-20 a 2026-10-26 · saldo $118,924.65</td>
+        <td class="num">13451 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>evasol_ai_model</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>texto · 16 bytes</td>
+        <td class="num">16 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.editor.marksv2</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 0 claves</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.playbackrate</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>texto · 1 bytes</td>
+        <td class="num">1 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.sidebarPanel</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>texto · 12 bytes</td>
+        <td class="num">12 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.time-all</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 1 claves</td>
+        <td class="num">15 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>remotion.zoom-map</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 0 claves</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_APE</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_EVASOL</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_HMP</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_LABARIES</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_PFM</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">53 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_PRPT</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_SIRIS</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">50 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_lead_vec_VISIT-7D73ZZ0Y</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 27 claves</td>
+        <td class="num">499 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_log_history</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>array · 50 elementos</td>
+        <td class="num">1617 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_APE</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">111 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_EVASOL</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">111 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_HMP</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">112 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_LABARIES</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">3666 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_PAPER</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">93 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_PFM</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">105 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_PRPT</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">29 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_ROBERTO_V</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">104 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_ROOMMATENL</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">111 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_SIRIS</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">111 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_SUITORG</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">104 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_TOPLUXF</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">114 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_visitor_id</code></td>
+        <td><code>http://localhost:3001</code></td>
+        <td>texto · 14 bytes</td>
+        <td class="num">14 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_cart_PFM</code></td>
+        <td><code>http://localhost:8085</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">53 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_log_history</code></td>
+        <td><code>http://localhost:8085</code></td>
+        <td>array · 50 elementos</td>
+        <td class="num">2130 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_status_cache</code></td>
+        <td><code>http://localhost:8085</code></td>
+        <td>objeto JSON · 8 claves</td>
+        <td class="num">417 B</td>
+      </tr><tr>
+        <td>SuitCompromisos · eliminados pendientes</td>
+        <td><code>suitcompromisos_deleted_v1</code></td>
+        <td><code>file://</code></td>
+        <td>0 eliminados pendientes</td>
+        <td class="num">2 B</td>
+      </tr><tr>
+        <td>SuitCompromisos · compromisos y pendientes</td>
+        <td><code>suitcompromisos_v1</code></td>
+        <td><code>file://</code></td>
+        <td>2 compromisos/entradas</td>
+        <td class="num">554 B</td>
+      </tr><tr>
+        <td>SuitMisCtas · movimientos de cuentas</td>
+        <td><code>suitmisctas_v1</code></td>
+        <td><code>file://</code></td>
+        <td>1 movimientos · 2026-10-20 a 2026-10-20 · saldo $118,924.65</td>
+        <td class="num">3121 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>AF_SESSION</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 13 bytes</td>
+        <td class="num">13 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>mapa-visual-view</code></td>
+        <td><code>file://</code></td>
+        <td>objeto JSON · 3 claves</td>
+        <td class="num">73 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>mascara_co</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 8 bytes</td>
+        <td class="num">8 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>panel-modo</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 4 bytes</td>
+        <td class="num">4 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>sa-user-id</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 92 bytes</td>
+        <td class="num">92 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>sa-user-id-v2</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 79 bytes</td>
+        <td class="num">79 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>sa-user-id-v3</code></td>
+        <td><code>file://</code></td>
+        <td>texto · 52 bytes</td>
+        <td class="num">52 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_log_history</code></td>
+        <td><code>file://</code></td>
+        <td>array · 31 elementos</td>
+        <td class="num">1024 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suit_theme_cache_ROBERTO_V</code></td>
+        <td><code>file://</code></td>
+        <td>objeto JSON · 2 claves</td>
+        <td class="num">104 B</td>
+      </tr><tr>
+        <td>Otro dato capturado</td>
+        <td><code>suitboard_binance_phases_v1</code></td>
+        <td><code>file://</code></td>
+        <td>objeto JSON · 4 claves</td>
+        <td class="num">24378 B</td>
+      </tr></tbody></table></div>
+<h2>Historial de corridas · datos locales</h2>
+<div class="tblwrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Snapshot</th><th class="num">Llaves</th><th>Detalle</th></tr></thead><tbody><tr>
+    <td>2026-12-18 20:30:20</td>
+    <td class="ok">OK</td>
+    <td>20261218-203002</td>
+    <td class="num">89</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-18 14:30:26</td>
+    <td class="ok">OK</td>
+    <td>20261218-143003</td>
+    <td class="num">89</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-18 08:30:21</td>
+    <td class="ok">OK</td>
+    <td>20261218-083002</td>
+    <td class="num">89</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 20:30:20</td>
+    <td class="ok">OK</td>
+    <td>20261217-203001</td>
+    <td class="num">88</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 14:30:20</td>
+    <td class="ok">OK</td>
+    <td>20261217-143001</td>
+    <td class="num">89</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 10:59:04</td>
+    <td class="ok">OK</td>
+    <td>20261217-105846</td>
+    <td class="num">83</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 10:58:15</td>
+    <td class="ok">OK</td>
+    <td>20261217-105757</td>
+    <td class="num">83</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 10:56:50</td>
+    <td class="ok">OK</td>
+    <td>20261217-105632</td>
+    <td class="num">83</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 10:47:52</td>
+    <td class="ok">OK</td>
+    <td>20261217-104734</td>
+    <td class="num">83</td>
+    <td>respaldo completo</td>
+  </tr><tr>
+    <td>2026-12-17 10:46:46</td>
+    <td class="ok">OK</td>
+    <td>20261217-104627</td>
+    <td class="num">83</td>
+    <td>respaldo completo</td>
+  </tr></tbody></table></div>
+<h2>Respaldos del proyecto (ZIP en C:\Respaldos)</h2>
+<div class="tblwrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Archivo</th><th>Detalle</th></tr></thead><tbody><tr>
+    <td>18/12/2026 20:00:37.34</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261218_200002.zip</td>
+    <td class="num">40313 bytes</td>
+  </tr><tr>
+    <td>18/12/2026 14:00:53.57</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261218_140003.zip</td>
+    <td class="num">5415 bytes</td>
+  </tr><tr>
+    <td>18/12/2026  8:01:48.33</td>
+    <td class="ok">OK [FULL]</td>
+    <td>SuitOrg_20261218_080001.zip</td>
+    <td class="num">1417504568 bytes</td>
+  </tr><tr>
+    <td>17/12/2026 20:00:49.00</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261217_200004.zip</td>
+    <td class="num">203992 bytes</td>
+  </tr><tr>
+    <td>17/12/2026 14:00:44.12</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261217_140002.zip</td>
+    <td class="num">54493 bytes</td>
+  </tr><tr>
+    <td>17/12/2026  8:02:05.83</td>
+    <td class="ok">OK [FULL]</td>
+    <td>SuitOrg_20261217_080002.zip</td>
+    <td class="num">1417521099 bytes</td>
+  </tr><tr>
+    <td>16/12/2026 20:00:53.37</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261216_200002.zip</td>
+    <td class="num">251819 bytes</td>
+  </tr><tr>
+    <td>16/12/2026 14:01:08.91</td>
+    <td class="bad">FAIL</td>
+    <td>7z codigo 7 al comprimir [INC]</td>
+    <td class="num"></td>
+  </tr><tr>
+    <td>16/12/2026  7:31:21.96</td>
+    <td class="ok">OK [FULL]</td>
+    <td>SuitOrg_20261216_072932.zip</td>
+    <td class="num">1417499116 bytes</td>
+  </tr><tr>
+    <td>15/12/2026 13:03:29.63</td>
+    <td class="ok">OK [FULL]</td>
+    <td>SuitOrg_20261215_130004.zip</td>
+    <td class="num">1417421809 bytes</td>
+  </tr><tr>
+    <td>13/12/2026 20:01:27.72</td>
+    <td class="ok">OK [FULL]</td>
+    <td>SuitOrg_20261213_200003.zip</td>
+    <td class="num">1417033394 bytes</td>
+  </tr><tr>
+    <td>10/12/2026 20:01:30.92</td>
+    <td class="ok">OK [INC]</td>
+    <td>SuitOrg_INC_20261210_200003.zip</td>
+    <td class="num">1547 bytes</td>
+  </tr></tbody></table></div>
+<p class="note">Programado: 08:30 · 14:30 · 20:30 (hora local). Los respaldos de archivos del proyecto siguen en <span class="mono">C:\Respaldos\SuitOrg_*.zip</span>; esta página cubre datos capturados en el navegador. Copia espejo: <span class="mono">G:\My Drive\Respaldos\DatosLocales</span> (sin llaves sensibles).</p>
+<script>
+function nextRun(){
+  const times=["08:30","14:30","20:30"];
+  const now=new Date();
+  let best=null;
+  for(const t of times){
+    const [h,m]=t.split(':').map(Number);
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0);
+    if(d<=now) d.setDate(d.getDate()+1);
+    if(!best||d<best) best=d;
+  }
+  const el=document.getElementById('nextRun');
+  if(el&&best) el.textContent=best.toLocaleString('es-MX',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+}
+nextRun();
+</script>
+</body>
+</html>

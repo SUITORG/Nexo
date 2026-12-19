@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Inicial Empresarial — Reformas Integrales Aranda</title>
+<style>
+  :root {
+    --primary: #1e293b;
+    --primary-light: #334155;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --tbd-bg: #fef3c7;
+    --tbd-border: #d97706;
+    --tbd-text: #92400e;
+    --green-bg: #dcfce7;
+    --green-text: #166534;
+    --red-bg: #fee2e2;
+    --red-text: #991b1b;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; padding-top: 64px; }
+  
+  /* Barra de navegación fija */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; height: 64px; background: var(--primary);
+    color: #fff; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; z-index: 1000; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  nav .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; }
+  nav .links { display: flex; gap: 1.25rem; }
+  nav a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 0.4rem 0.6rem; border-radius: 4px; }
+  nav a:hover { background: var(--primary-light); color: #fff; }
+  nav button.print-btn {
+    background: var(--accent); color: #fff; border: none; padding: 0.45rem 0.9rem;
+    border-radius: 5px; font-weight: 600; cursor: pointer; font-size: 0.85rem;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem; }
+  
+  /* Etiqueta unificada "Por confirmar" */
+  .tbd {
+    display: inline-block; background: var(--tbd-bg); color: var(--tbd-text);
+    border: 1px solid var(--tbd-border); padding: 0.15rem 0.5rem; border-radius: 4px;
+    font-size: 0.82rem; font-weight: 600;
+  }
+  .tbd-box {
+    background: var(--tbd-bg); border-left: 4px solid var(--tbd-border); color: var(--tbd-text);
+    padding: 0.75rem 1rem; border-radius: 4px; margin-top: 0.5rem; font-size: 0.88rem;
+  }
+
+  /* Resumen Ejecutivo */
+  .hero { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; margin-bottom: 2.5rem; }
+  .hero-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+  .hero h1 { margin: 0; font-size: 1.65rem; color: var(--primary); }
+  .hero .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem; }
+  .kpi .num { font-size: 1.85rem; font-weight: 700; color: var(--primary); }
+  .kpi .label { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+
+  section { margin-bottom: 3rem; scroll-margin-top: 80px; }
+  .sec-title { font-size: 1.35rem; color: var(--primary); margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.6rem; }
+  .sec-desc { color: var(--muted); font-size: 0.95rem; margin-top: 0; margin-bottom: 1.5rem; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.25rem; }
+
+  /* Fase 1: Visor BPMN Interactivo */
+  .bpmn-controls { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .bpmn-controls button {
+    background: #fff; border: 1px solid var(--border); padding: 0.35rem 0.75rem; border-radius: 5px;
+    cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--primary);
+  }
+  .bpmn-controls button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .bpmn-viewport {
+    width: 100%; height: 320px; border: 1px solid var(--border); border-radius: 6px;
+    overflow: hidden; background: #fcfcfd; position: relative; cursor: grab;
+  }
+  .bpmn-viewport:active { cursor: grabbing; }
+  details.sop { margin-top: 0.75rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; background: #fff; }
+  details.sop summary { font-weight: 600; cursor: pointer; color: var(--primary); }
+
+  /* Fase 2: Matriz Impacto vs Dificultad */
+  .matrix-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+  .matrix-box {
+    position: relative; width: 100%; height: 340px; background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem;
+  }
+  .matrix-grid {
+    width: 100%; height: 100%; border-left: 2px solid var(--primary); border-bottom: 2px solid var(--primary);
+    position: relative; background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px), linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+    background-size: 25% 25%;
+  }
+  .axis-y { position: absolute; left: -34px; top: 50%; transform: rotate(-90deg) translateX(50%); font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+  .axis-x { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+  .dot {
+    position: absolute; width: 32px; height: 32px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center;
+    transform: translate(-50%, 50%); cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2); border: 2px solid #fff;
+    transition: transform 0.15s;
+  }
+  .dot:hover, .dot.selected { transform: translate(-50%, 50%) scale(1.2); background: var(--primary); z-index: 10; }
+  .filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-bar button {
+    border: 1px solid var(--border); background: #fff; padding: 0.35rem 0.75rem; border-radius: 20px;
+    font-size: 0.82rem; cursor: pointer; font-weight: 500;
+  }
+  .filter-bar button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Fase 3: Semáforo Ciberseguridad */
+  .traffic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .traffic-item { border: 1px solid var(--border); border-radius: 8px; padding: 1rem; background: #fff; display: flex; align-items: flex-start; gap: 0.75rem; }
+  .light { width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+  .light.red { background: #dc2626; }
+  .light.amber { background: #d97706; }
+  .light.green { background: #16a34a; }
+  .badge { padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 700; display: inline-block; }
+  .badge.green { background: var(--green-bg); color: var(--green-text); }
+  .badge.amber { background: var(--tbd-bg); color: var(--tbd-text); }
+  .badge.red { background: var(--red-bg); color: var(--red-text); }
+
+  /* Fase 4: Roadmap Meses */
+  details.month-card {
+    background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--accent);
+    border-radius: 8px; margin-bottom: 1rem; padding: 1.15rem 1.5rem;
+  }
+  details.month-card summary { font-size: 1.1rem; font-weight: 700; color: var(--primary); cursor: pointer; }
+  .month-body { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+
+  @media (max-width: 768px) {
+    .matrix-layout, .month-body { grid-template-columns: 1fr; }
+    nav .links { display: none; }
+  }
+  @media print {
+    body { padding-top: 0; background: #fff; }
+    nav { display: none; }
+    details { display: block; }
+    details > * { display: block !important; }
+    .card, .hero, details.month-card { break-inside: avoid; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">DIAGNÓSTICO INICIAL · REFORMAS INTEGRALES ARANDA</div>
+  <div class="links">
+    <a href="#resumen">Resumen</a>
+    <a href="#fase1">1. Procesos</a>
+    <a href="#fase2">2. Oportunidades</a>
+    <a href="#fase3">3. Seguridad</a>
+    <a href="#fase4">4. Roadmap</a>
+  </div>
+  <button class="print-btn" onclick="window.print()">Imprimir / PDF</button>
+</nav>
+
+<div class="container">
+
+  <!-- RESUMEN EJECUTIVO -->
+  <div id="resumen" class="hero">
+    <div class="hero-header">
+      <div>
+        <h1>Diagnóstico Operativo y Plan de Acción</h1>
+        <div class="subtitle">Empresa: <strong>Reformas Integrales Aranda</strong> · Sector: Construcción y Reformas · Plantilla: 14 empleados</div>
+      </div>
+      <div>
+        <span class="tbd">4 puntos «Por confirmar» detectados</span>
+      </div>
+    </div>
+    <p style="margin-top:0; color:var(--primary-light);">
+      Este diagnóstico ordena la operativa actual en cuatro áreas clave, identifica cuellos de botella reales y establece una hoja de ruta segura a tres meses. No se aplican soluciones técnicas sin resolver primero el orden operativo y el control de accesos.
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="num">4</div><div class="label">Procesos Mapeados</div></div>
+      <div class="kpi"><div class="num">4</div><div class="label">Oportunidades Detectadas</div></div>
+      <div class="kpi"><div class="num">3</div><div class="label">Riesgos Críticos Seguridad</div></div>
+      <div class="kpi"><div class="num">3 Meses</div><div class="label">Horizonte de Ejecución</div></div>
+    </div>
+  </div>
+
+  <!-- FASE 1: MAPA DE PROCESOS -->
+  <section id="fase1">
+    <h2 class="sec-title">Fase 1 · Mapa de Procesos Actuales (BPMN 2.0 y SOP)</h2>
+    <p class="sec-desc">Representación fiel de cómo opera hoy la empresa por roles, sin intervención de IA ni supuestos.</p>
+
+    <div class="card">
+      <div class="bpmn-controls">
+        <span style="font-size:0.85rem; font-weight:600; color:var(--muted);">Seleccionar área:</span>
+        <button class="active" onclick="renderBpmn('marketing', this)">Marketing</button>
+        <button onclick="renderBpmn('ventas', this)">Ventas</button>
+        <button onclick="renderBpmn('delivery', this)">Delivery / Obra</button>
+        <button onclick="renderBpmn('administracion', this)">Administración</button>
+        <span style="margin-left:auto; font-size:0.8rem; color:var(--muted);">Usa la rueda del ratón para zoom o arrastra el diagrama</span>
+      </div>
+
+      <div id="bpmnViewport" class="bpmn-viewport">
+        <svg id="bpmnSvg" width="100%" height="100%" viewBox="0 0 900 300"></svg>
+      </div>
+
+      <div id="sopContainer"></div>
+    </div>
+  </section>
+
+  <!-- FASE 2: MEJORAS Y OPORTUNIDADES -->
+  <section id="fase2">
+    <h2 class="sec-title">Fase 2 · Mejoras y Oportunidades</h2>
+    <p class="sec-desc">Optimización previa antes de automatizar. Pulsa sobre cualquier punto de la matriz para inspeccionar su ficha y cálculo de ahorro.</p>
+
+    <div class="filter-bar">
+      <button class="active" onclick="filterOpps('all', this)">Todas las áreas</button>
+      <button onclick="filterOpps('marketing', this)">Marketing</button>
+      <button onclick="filterOpps('ventas', this)">Ventas</button>
+      <button onclick="filterOpps('delivery', this)">Delivery</button>
+      <button onclick="filterOpps('administracion', this)">Administración</button>
+    </div>
+
+    <div class="matrix-layout">
+      <div class="matrix-box">
+        <span class="axis-y">IMPACTO OPERATIVO ↑</span>
+        <div id="matrixGrid" class="matrix-grid"></div>
+        <span class="axis-x">DIFICULTAD DE IMPLANTACIÓN →</span>
+      </div>
+
+      <div id="oppDetail" class="card" style="margin-bottom:0;">
+        <div style="color:var(--muted); font-size:0.9rem;">Selecciona un punto (OPP-01 a OPP-04) en la matriz para ver el detalle del proceso afectado y la fórmula de ahorro.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FASE 3: CIBERSEGURIDAD -->
+  <section id="fase3">
+    <h2 class="sec-title">Fase 3 · Auditoría de Ciberseguridad y Viabilidad</h2>
+    <p class="sec-desc">Estado declarado de protección y filtro de seguridad aplicado a cada oportunidad antes de pasar al plan de acción.</p>
+
+    <div class="traffic-grid">
+      <div class="traffic-item">
+        <div class="light red"></div>
+        <div>
+          <strong>Gestión de Contraseñas</strong>
+          <div class="tbd-box">Por confirmar (divergencia): Dirección indica «compartidas sin control»; Jefe de Obra indica «navegador/Excel».</div>
+        </div>
+      </div>
+      <div class="traffic-item">
+        <div class="light red"></div>
+        <div>
+          <strong>Doble Factor (2FA)</strong>
+          <div class="tbd-box">Por confirmar (divergencia): Dirección indica «parcial»; Jefe de Obra indica «no se utiliza».</div>
+        </div>
+      </div>
+      <div class="traffic-item">
+        <div class="light red"></div>
+        <div>
+          <strong>Copias de Seguridad</strong>
+          <div class="tbd-box">Por confirmar (divergencia): Dirección indica «manual en disco»; Jefe de Obra indica «no hay».</div>
+        </div>
+      </div>
+      <div class="traffic-item">
+        <div class="light red"></div>
+        <div>
+          <strong>Protocolo de Bajas</strong>
+          <div style="font-size:0.88rem; color:var(--red-text); margin-top:0.35rem; font-weight:600;">No existe protocolo de revocación al salir personal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0; font-size:1.05rem;">Veredicto de Seguridad por Oportunidad</h3>
+      <div id="secVerdicts"></div>
+    </div>
+  </section>
+
+  <!-- FASE 4: ROADMAP DE IMPLEMENTACIÓN -->
+  <section id="fase4">
+    <h2 class="sec-title">Fase 4 · Roadmap de Implementación (Mes 1 a Mes 3)</h2>
+    <p class="sec-desc">Secuencia ordenada por impacto frente a riesgo. La seguridad básica y el orden documental preceden a cualquier automatización.</p>
+
+    <details class="month-card" open>
+      <summary>Mes 1 · Cimientos de Seguridad y Orden Operativo Básico</summary>
+      <div class="month-body">
+        <div>
+          <strong>Qué se implementa:</strong>
+          <ul>
+            <li>Despliegue de gestor de contraseñas corporativo y activación de 2FA en correo y carpetas compartidas.</li>
+            <li>Protocolo formal de altas/bajas y verificación de copias de seguridad automáticas.</li>
+            <li>Implantación de checklist estándar de toma de medidas en obra (<strong>OPP-02</strong>).</li>
+          </ul>
+          <strong>Por qué este orden:</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">No se puede centralizar información en la nube ni automatizar flujos mientras existan contraseñas compartidas y falta de backups verificados.</p>
+        </div>
+        <div>
+          <strong>Resultado esperado:</strong>
+          <p style="font-size:0.9rem;">Cuentas críticas protegidas, trazabilidad por rol y eliminación de segundas visitas por mediciones incompletas.</p>
+          <strong>Qué se necesita del cliente:</strong>
+          <ul>
+            <li>Inventario de cuentas y correos corporativos activos.</li>
+            <li>Validación conjunta (Dirección + Jefe de Obra) de la plantilla de medición.</li>
+            <li><span class="tbd">Por confirmar:</span> Aclarar tiempo real por presupuesto (120 vs. 180 min).</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="month-card">
+      <summary>Mes 2 · Centralización Comercial y Digitalización en Campo</summary>
+      <div class="month-body">
+        <div>
+          <strong>Qué se implementa:</strong>
+          <ul>
+            <li>Registro único de leads web/teléfono con estados de seguimiento (<strong>OPP-01</strong>).</li>
+            <li>Canal móvil estructurado para entrega digital de albaranes por código de obra (<strong>OPP-03</strong>).</li>
+          </ul>
+          <strong>Por qué este orden:</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">Una vez asegurados los permisos y respaldos en el Mes 1, es seguro capturar datos de clientes y documentos de obra de forma centralizada.</p>
+        </div>
+        <div>
+          <strong>Resultado esperado:</strong>
+          <p style="font-size:0.9rem;">Cero contactos comerciales olvidados y recepción inmediata de albaranes en Administración sin esperar al viernes.</p>
+          <strong>Qué se necesita del cliente:</strong>
+          <ul>
+            <li>Acceso al formulario web actual para conectar el registro.</li>
+            <li>1 hora de validación operativa con Recepción, Comercial y Jefe de Obra.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details class="month-card">
+      <summary>Mes 3 · Consolidación y Preparación para Automatización Contable</summary>
+      <div class="month-body">
+        <div>
+          <strong>Qué se implementa:</strong>
+          <ul>
+            <li>Auditoría de adopción del flujo digital de albaranes y tiempos comerciales.</li>
+            <li>Reevaluación de seguridad para habilitar lectura asistida de facturas/albaranes (<strong>OPP-04</strong>).</li>
+          </ul>
+          <strong>Por qué este orden:</strong>
+          <p style="font-size:0.9rem; color:var(--muted);">La lectura automática solo aporta valor real cuando los albaranes ya entran digitalizados y ordenados desde el Mes 2.</p>
+        </div>
+        <div>
+          <strong>Resultado esperado:</strong>
+          <p style="font-size:0.9rem;">Control mensual de conversión de presupuestos y base documental lista para automatizar el volcado contable con seguridad.</p>
+          <strong>Qué se necesita del cliente:</strong>
+          <ul>
+            <li>Revisión de métricas del Mes 2 con Dirección y Administración.</li>
+            <li><span class="tbd">Por confirmar:</span> Formato de importación soportado por el programa contable local.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+</div>
+
+<script>
+const procesosData = {
+  marketing: {
+    lanes: ['Cliente Potencial', 'Recepción', 'Comercial'],
+    steps: [
+      { lane: 0, x: 80, label: 'Envía web / Llama' },
+      { lane: 1, x: 280, label: 'Anota en Excel' },
+      { lane: 1, x: 480, label: 'Avisa por WhatsApp' },
+      { lane: 2, x: 680, label: 'Contacta lead' }
+    ],
+    sop: [
+      '<strong>Objetivo:</strong> Registrar y asignar solicitudes entrantes (45 leads/mes declarados).',
+      '<strong>Herramientas actuales:</strong> Web WordPress, WhatsApp Business, Excel.',
+      '<strong>Tiempo declarado:</strong> 15 min por lead (Dirección). <span class="tbd">Por confirmar por Operaciones</span>.',
+      '<strong>Fricción detectada:</strong> Falta de trazabilidad sobre contactos no llamados a tiempo.'
+    ]
+  },
+  ventas: {
+    lanes: ['Comercial', 'Jefe de Obra', 'Dirección'],
+    steps: [
+      { lane: 0, x: 80, label: 'Visita y mide papel' },
+      { lane: 1, x: 280, label: 'Consulta partidas WA' },
+      { lane: 0, x: 480, label: 'Redacta Excel/Word' },
+      { lane: 2, x: 680, label: 'Revisa márgenes' }
+    ],
+    sop: [
+      '<strong>Objetivo:</strong> Elaborar y enviar presupuestos de reforma (30 presupuestos/mes).',
+      '<strong>Herramientas actuales:</strong> Libreta física, WhatsApp, Excel, Word, Correo.',
+      '<strong>Tiempo declarado:</strong> <span class="tbd">Por confirmar (divergencia):</span> Dirección indica 120 min/presupuesto; Jefe de Obra indica 180 min/presupuesto.',
+      '<strong>Fricción detectada:</strong> Demora de hasta 5 días en entrega y segundas visitas por mediciones incompletas.'
+    ]
+  },
+  delivery: {
+    lanes: ['Dirección', 'Jefe de Obra', 'Operarios / Almacén'],
+    steps: [
+      { lane: 0, x: 80, label: 'Asigna obra' },
+      { lane: 1, x: 280, label: 'Crea grupo WhatsApp' },
+      { lane: 2, x: 480, label: 'Pide material / Foto' },
+      { lane: 1, x: 680, label: 'Recopila viernes' }
+    ],
+    sop: [
+      '<strong>Objetivo:</strong> Coordinar cuadrillas y materiales en obras activas (10 obras/mes).',
+      '<strong>Herramientas actuales:</strong> Grupos de WhatsApp, llamadas telefónicas, albaranes en papel.',
+      '<strong>Tiempo declarado:</strong> <span class="tbd">Por confirmar:</span> Jefe de Obra declara 300 min/semana; Dirección no especificó tiempo.',
+      '<strong>Fricción detectada:</strong> Pérdida de tiempo buscando fotos de albaranes en chats y desviaciones de material.'
+    ]
+  },
+  administracion: {
+    lanes: ['Jefe de Obra / Prov.', 'Administración'],
+    steps: [
+      { lane: 0, x: 100, label: 'Entrega papel / Email' },
+      { lane: 1, x: 320, label: 'Coteja albaranes' },
+      { lane: 1, x: 540, label: 'Pica en contabilidad' },
+      { lane: 1, x: 740, label: 'Concilia bancos' }
+    ],
+    sop: [
+      '<strong>Objetivo:</strong> Registrar compras y conciliar facturación (140 documentos/mes declarados).',
+      '<strong>Herramientas actuales:</strong> Programa contable local, Excel, archivadores físicos.',
+      '<strong>Tiempo declarado:</strong> 10 min por documento (Dirección). <span class="tbd">Por confirmar por Operaciones</span>.',
+      '<strong>Fricción detectada:</strong> Albaranes extraviados o deteriorados en obra impiden validar facturas.'
+    ]
+  }
+};
+
+const oppsData = [
+  {
+    id: 'OPP-01', area: 'marketing', areaLabel: 'Marketing', x: 25, y: 85,
+    titulo: 'Centralización de entrada de leads y registro único',
+    paso: 'Captación web/teléfono → Registro en hoja de cálculo',
+    tipo: 'Optimización de herramienta actual',
+    ahorro: '45 leads/mes × 15 min = 675 min/mes (11,25 h/mes) declarados por Dirección.',
+    dificultad: 'Baja', impacto: 'Alto', tbd: false
+  },
+  {
+    id: 'OPP-02', area: 'ventas', areaLabel: 'Ventas', x: 45, y: 90,
+    titulo: 'Plantilla estructurada de toma de medidas en campo',
+    paso: 'Visita vivienda → Toma de medidas → Redacción presupuesto',
+    tipo: 'Optimización previa a automatización',
+    ahorro: 'Por confirmar: 60 h/mes (según Dirección: 30 × 120 min) frente a 90 h/mes (según Jefe de Obra: 30 × 180 min).',
+    dificultad: 'Media', impacto: 'Alto', tbd: true
+  },
+  {
+    id: 'OPP-03', area: 'delivery', areaLabel: 'Delivery', x: 30, y: 88,
+    titulo: 'Canal único estructurado de albaranes digitales por obra',
+    paso: 'Recepción material → Foto WhatsApp → Entrega física viernes',
+    tipo: 'Automatización básica',
+    ahorro: 'Por confirmar: ~20 h/mes (300 min/semana declarados por Jefe de Obra; sin dato de Dirección).',
+    dificultad: 'Baja', impacto: 'Alto', tbd: true
+  },
+  {
+    id: 'OPP-04', area: 'administracion', areaLabel: 'Administración', x: 60, y: 68,
+    titulo: 'Lectura asistida (OCR/IA) de facturas y albaranes',
+    paso: 'Recepción documentos → Picado manual en programa contable',
+    tipo: 'Automatización / IA con sentido',
+    ahorro: '140 documentos/mes × 10 min = 1.400 min/mes (23,3 h/mes) declarados por Dirección.',
+    dificultad: 'Media', impacto: 'Medio', tbd: false
+  }
+];
+
+const verdictsData = [
+  { id: 'OPP-01', titulo: 'Centralización de entrada de leads', estado: 'Apta con condiciones', cls: 'amber', motivo: 'Requiere activar 2FA y eliminar contraseñas compartidas antes de centralizar datos de contactos.' },
+  { id: 'OPP-02', titulo: 'Plantilla estructurada de toma de medidas', estado: 'Apta', cls: 'green', motivo: 'Estandarización documental interna sin exposición externa ni nuevos riesgos técnicos.' },
+  { id: 'OPP-03', titulo: 'Canal único de albaranes digitales por obra', estado: 'Apta con condiciones', cls: 'amber', motivo: 'Condicionada a configurar permisos por rol en carpetas y verificar copias de seguridad automáticas.' },
+  { id: 'OPP-04', titulo: 'Lectura asistida (OCR/IA) de facturas', estado: 'No se propone', cls: 'red', motivo: 'Descartada en fase inicial por falta de copias de seguridad verificadas, ausencia de protocolo de bajas y falta de digitalización en origen.' }
+];
+
+// Render BPMN
+function renderBpmn(areaKey, btn) {
+  if (btn) {
+    document.querySelectorAll('.bpmn-controls button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const data = procesosData[areaKey];
+  const svg = document.getElementById('bpmnSvg');
+  const laneH = 300 / data.lanes.length;
+  let html = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>`;
+
+  data.lanes.forEach((lane, i) => {
+    const y = i * laneH;
+    html += `<rect x="0" y="${y}" width="900" height="${laneH}" fill="${i % 2 === 0 ? '#ffffff' : '#f8fafc'}" stroke="#cbd5e1"/>`;
+    html += `<rect x="0" y="${y}" width="130" height="${laneH}" fill="#e2e8f0" stroke="#cbd5e1"/>`;
+    html += `<text x="65" y="${y + laneH/2}" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">${lane}</text>`;
+  });
+
+  data.steps.forEach((st, idx) => {
+    const cx = st.x + 110;
+    const cy = st.lane * laneH + laneH / 2;
+    if (idx > 0) {
+      const prev = data.steps[idx - 1];
+      const px = prev.x + 110 + 65;
+      const py = prev.lane * laneH + laneH / 2;
+      html += `<line x1="${px}" y1="${py}" x2="${cx - 68}" y2="${cy}" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>`;
+    }
+    html += `<rect x="${cx - 65}" y="${cy - 22}" width="130" height="44" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>`;
+    html += `<text x="${cx}" y="${cy}" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">${st.label}</text>`;
+  });
+
+  svg.innerHTML = html;
+
+  document.getElementById('sopContainer').innerHTML = `
+    <details class="sop" open>
+      <summary>Ver Procedimiento Operativo Estándar (SOP) — ${areaKey.toUpperCase()}</summary>
+      <ul style="margin-bottom:0; font-size:0.92rem;">${data.sop.map(s => `<li>${s}</li>`).join('')}</ul>
+    </details>
+  `;
+}
+
+// Zoom y Arrastre en SVG
+let scale = 1, panX = 0, panY = 0, isDragging = false, startX, startY;
+const vp = document.getElementById('bpmnViewport');
+const svgEl = document.getElementById('bpmnSvg');
+vp.addEventListener('wheel', e => {
+  e.preventDefault();
+  scale = Math.min(Math.max(0.7, scale + (e.deltaY < 0 ? 0.1 : -0.1)), 2);
+  svgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+});
+vp.addEventListener('mousedown', e => { isDragging = true; startX = e.clientX - panX; startY = e.clientY - panY; });
+window.addEventListener('mouseup', () => isDragging = false);
+vp.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  panX = e.clientX - startX; panY = e.clientY - startY;
+  svgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+});
+
+// Render Matriz Fase 2
+function renderMatrix(filter = 'all') {
+  const grid = document.getElementById('matrixGrid');
+  grid.innerHTML = '';
+  oppsData.filter(o => filter === 'all' || o.area === filter).forEach(o => {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.style.left = o.x + '%';
+    dot.style.bottom = o.y + '%';
+    dot.textContent = o.id.replace('OPP-', '');
+    dot.title = o.titulo;
+    dot.onclick = () => selectOpp(o, dot);
+    grid.appendChild(dot);
+  });
+}
+
+function selectOpp(o, dotEl) {
+  document.querySelectorAll('.dot').forEach(d => d.classList.remove('selected'));
+  if (dotEl) dotEl.classList.add('selected');
+  document.getElementById('oppDetail').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+      <span class="badge green">${o.id} · ${o.areaLabel}</span>
+      <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">Impacto: ${o.impacto} | Dificultad: ${o.dificultad}</span>
+    </div>
+    <h3 style="margin:0.4rem 0; font-size:1.1rem; color:var(--primary);">${o.titulo}</h3>
+    <p style="font-size:0.9rem; margin:0.4rem 0;"><strong>Paso afectado:</strong> ${o.paso}</p>
+    <p style="font-size:0.9rem; margin:0.4rem 0;"><strong>Enfoque:</strong> ${o.tipo}</p>
+    <div class="${o.tbd ? 'tbd-box' : ''}" style="${!o.tbd ? 'background:#f1f5f9; padding:0.75rem; border-radius:6px; font-size:0.9rem; margin-top:0.6rem;' : ''}">
+      <strong>Ahorro estimado (cuenta explícita):</strong> ${o.ahorro}
+    </div>
+  `;
+}
+
+function filterOpps(area, btn) {
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMatrix(area);
+}
+
+// Render Veredictos Fase 3
+document.getElementById('secVerdicts').innerHTML = verdictsData.map(v => `
+  <div style="border-bottom:1px solid var(--border); padding:0.85rem 0; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+    <div style="flex:1; min-width:240px;">
+      <strong>${v.id} · ${v.titulo}</strong>
+      <p style="margin:0.25rem 0 0 0; font-size:0.9rem; color:var(--primary-light);">${v.motivo}</p>
+    </div>
+    <span class="badge ${v.cls}">${v.estado}</span>
+  </div>
+`).join('');
+
+// Inicializar
+renderBpmn('marketing');
+renderMatrix('all');
+selectOpp(oppsData[0]);
+</script>
+</body>
+</html>

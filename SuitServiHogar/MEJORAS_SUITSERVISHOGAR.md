@@ -17,7 +17,7 @@
 
 ## Resumen ejecutivo
 
-Arquitectura sólida y correctamente aislada (ADR-029): React 19 + Vite → Express (3010) → Supabase (RLS) + Stripe Connect. Está bien registrada en la gobernanza del monorepo (`AGENTS.md` raíz y `projects.yaml`) y cuenta con tests + CI. Pendientes principales: consolidar el SQL (drift entre carpetas), refrescar índice/docs y definir el despliegue del backend. **Nota de arquitectura: 7/10** (técnico previo del Panel: 6/10; global del Panel Juzgador: 6.93/10).
+Arquitectura sólida y correctamente aislada (ADR-029): React 19 + Vite → Express (3023) → Supabase (RLS) + Stripe Connect. Está bien registrada en la gobernanza del monorepo (`AGENTS.md` raíz y `projects.yaml`) y cuenta con tests + CI. Pendientes principales: consolidar el SQL (drift entre carpetas), refrescar índice/docs y definir el despliegue del backend. **Nota de arquitectura: 7/10** (técnico previo del Panel: 6/10; global del Panel Juzgador: 6.93/10).
 
 ## Hallazgos
 
@@ -33,8 +33,8 @@ Arquitectura sólida y correctamente aislada (ADR-029): React 19 + Vite → Expr
 
 | Documento | Estado |
 |-----------|--------|
-| `AGENTS.md` (raíz) | OK — registra el módulo, puerto 3010 y la excepción ADR-029 |
-| `.suit/registry/projects.yaml` | OK — entrada `suit-servihogar` (path, PORT 3010, servicio `servihogar-api`) |
+| `AGENTS.md` (raíz) | OK — registra el módulo, puerto 3023 y la excepción ADR-029 |
+| `.suit/registry/projects.yaml` | OK — entrada `suit-servihogar` (path, PORT 3023, servicio `servihogar-api`) |
 | `ARCHITECTURE.md` (raíz) | Nota — sin menciones al módulo (la excepción vive en ADR-029 + AGENTS.md; omisión menor) |
 | `.suit/registry/routing.yaml` | Sin menciones (no requerido) |
 

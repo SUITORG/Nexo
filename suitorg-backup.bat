@@ -6,14 +6,20 @@ REM Fecha YYMMDD (ej: 260810)
 for /f %%i in ('powershell -NoProfile -Command "(Get-Date).ToString('yyMMdd')"') do set TS=%%i
 
 set OUT=%cd%\..\SuitOrg%TS%.zip
+for %%I in ("%cd%\..") do set "OUTDIR=%%~fI"
+echo ============================================================
+echo   Backup de SuitOrg
+echo   Carpeta destino: %OUTDIR%
+echo   Archivo:         SuitOrg%TS%.zip
+echo ============================================================
 if exist "%OUT%" (
   echo [!] Ya existe: %OUT%
   goto :end
 )
 
-echo [*] Creando backup %OUT% (esto puede tardar varios minutos) ...
+echo [*] Comprimiendo (esto puede tardar varios minutos) ...
 REM tar.exe se cae (0xC0000005) con nombres CJK/emoji: se excluyen abajo (MCP_??_??.md y el .html con emoji). Otro asi = renombrar o excluir.
-tar -a -c -f "%OUT%" ^
+tar -a -c -v -f "%OUT%" ^
   --exclude=node_modules ^
   --exclude=.git ^
   --exclude=.venv* ^
@@ -50,10 +56,10 @@ if errorlevel 1 (
 )
 
 set "MBSIZE=0"
-for /f "tokens=3" %%s in ('dir /-c "%OUT%" ^| findstr /i ".zip"') do set MBSIZE=%%s
+for /f %%s in ('powershell -NoProfile -Command "(Get-Item '%OUT%').Length"') do set MBSIZE=%%s
 echo [OK] Backup creado: %OUT%
 echo      Tamano: %MBSIZE% bytes
 
 :end
 endlocal
-pause
+pause

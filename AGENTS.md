@@ -174,7 +174,7 @@ No ejecutar modificaciones hasta no estar al **95% segura**.
 ## Architecture (non-obvious)
 - 4 independent servers: `server.js` (Express, 3001), `SuitCampanas/local-server-node.js` (http, 8000), `citas/index.js` (Express, 3002), `SuitVidGenRemotion/` (Remotion Studio, 3004)
 - **ViRe** (`SuitVidGenRemotion/`): Módulo de video con Remotion. Puerto 3004.
-- **SuitServiHogar** (`SuitServiHogar/`): Micro-frontend aislado (React 19, ADR-029). Puerto 3010. No integra al SPA principal.
+- **SuitServiHogar** (`SuitServiHogar/`): Micro-frontend aislado (React 19, ADR-029). Puerto 3023. No integra al SPA principal.
 - Dual backend: GAS (`backend/`) CRUD on Google Sheets; Node.js proxies to Supabase, Gemini, Stripe
 - Hybrid DB: 5 MASTER tables always in Sheets (`Config_Empresas`, `Usuarios`, `Config_Roles`, `Config_SEO`, `Prompts_IA`); PRIVATE tables migrate to Supabase per-tenant via `db_engine`
 - Two Supabase projects: backend `egyxgnlnzanxpqyuvmsg`, vision-audit `hmrpotibipxhsnowgjvq`
@@ -286,7 +286,7 @@ Al crear un nuevo módulo independiente, seguir este procedimiento:
     | 3008 | SuitInventarios |
     | 3009 | SuitBodega |
     | 3010 | SuitAI |
-    | 3010 | SuitServiHogar (micro-frontend aislado, ADR-029) |
+    | 3023 | SuitServiHogar (micro-frontend aislado, ADR-029) |
     | 3011 | SuitChatTG |
  | 3013 | SuitDiccionario |
  | 3014 | SuitPoke (juego cartas PvP, stdlib, sin DB — ADR-036) |
@@ -297,6 +297,7 @@ Al crear un nuevo módulo independiente, seguir este procedimiento:
  | 3019 | SuitWhatsAppPub (publicador WhatsApp personal, panel local — ADR-055) |
  | 3020 | SuitMarket (sidecar cotizaciones USD/MXN + bolsa, híbrido gratis) |
  | 3021 | SuitGmail (lector de correos banco/servicios, OAuth usuario, UI en SuitMisCtas) |
+ | 3022 | SuitDiagNegocio (diagnóstico operativo PyME: cuestionario por rol, informe, solicitudes — ADR-064/065) |
  | n/a | SuitCVLOGCPy (mismo pipeline en Google Colab con VLM en GPU, sin servidor — ADR-040) |
  | 8000 | CampanasAi |
  | 8099 | SuitIdeasSaaS (pipeline + panel de ideas SaaS, panel.html) |

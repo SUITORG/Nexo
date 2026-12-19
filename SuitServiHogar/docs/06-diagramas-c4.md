@@ -31,7 +31,7 @@ flowchart TB
         SPA[React 19 SPA<br/>src/ modules, components, services]
     end
 
-    subgraph Backend["Backend — Express :3010"]
+    subgraph Backend["Backend — Express :3023"]
         API[server.js — API REST<br/>helmet · cors · rate-limit · service_role]
         CFDI[server/cfdiGenerator.js<br/>CFDI]
     end
@@ -53,8 +53,8 @@ flowchart TB
 
 | Contenedor | Responsabilidad | Comunicación |
 |---|---|---|
-| React SPA (3000) | UI cliente/técnico/admin, formularios, paneles | HTTP JSON → API 3010 |
-| Express API (3010) | Reglas de negocio, escrow, auth, validación | HTTPS, webhooks Stripe |
+| React SPA (3000) | UI cliente/técnico/admin, formularios, paneles | HTTP JSON → API 3023 |
+| Express API (3023) | Reglas de negocio, escrow, auth, validación | HTTPS, webhooks Stripe |
 | Supabase | Persistencia + RLS + realtime (chat) | SDK supabase-js |
 | CI `ci.yml` | lint → typecheck → unit → e2e → deploy | GitHub Actions |
 

@@ -60,8 +60,8 @@ QUÉ DOCUMENTAR CUANDO HAY CAMBIOS
 
 ## Hechos del proyecto (resumen fuera del bloque)
 
-- **Stack:** React 19 + Vite + TypeScript + Tailwind v4 (frontend) · Express `server.js` puerto 3010 (Stripe Connect onboarding, PaymentIntent, webhook, CFDI) · Supabase con RLS.
-- **Puertos:** 3000 Vite · 3010 API.
+- **Stack:** React 19 + Vite + TypeScript + Tailwind v4 (frontend) · Express `server.js` puerto 3023 (Stripe Connect onboarding, PaymentIntent, webhook, CFDI) · Supabase con RLS.
+- **Puertos:** 3000 Vite · 3023 API.
 - **Test card:** `4242 4242 4242 4242` · fecha futura · CVC 123 · ZIP 88720.
 - **Comisión:** `platform_fee_pct` 15 (configurable en `sh_config`); volume discount, cupones, referidos y donaciones también parametrizables desde AdminScreen.
 - **Excepción arquitectónica:** ADR-029 — micro-frontend aislado, React permitido, sin integración al SPA SuitOrg.

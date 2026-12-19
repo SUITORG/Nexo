@@ -1,0 +1,4 @@
+Deja aquí tus fotos y videos (jpg, jpeg, png, webp, mp4).
+
+- Se publican en orden: primero el más antiguo pendiente.
+- Los archivos ya publicados se mueven solos a la subcarpeta "enviados".

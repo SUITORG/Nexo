@@ -1,0 +1,51 @@
+# GuiaTotal/registro/suitcarisma.yaml
+proyecto: "SuitCarisma"
+ruta: "SuitCarisma/"
+etapa: "construccion"
+creado: "2026-12-15"
+actualizado: "2026-12-15"
+
+validacion:
+  problema: "Entrenar comunicación, liderazgo y carisma en 28 días con 9 minutos al día, sin cuenta ni servidor."
+  hipotesis: "Una práctica diaria de 3 fases (concepto, voz y reto en frío) con progreso visible sostiene el hábito y mejora la respuesta real."
+  metrica_exito: "28 días completados con racha, progreso, notas y herramientas de bolsillo; funciona offline como PWA."
+  evidencia: "PWA con 28 días, timer de 9 min, teleprompter con pausas, grabadora, reto aleatorio, botiquín y service worker; probada en escritorio y móvil."
+  decision: "continuar"
+  motivo: "MVP funcional; falta uso real y ajuste de contenido con el usuario."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "Probar 7 días seguidos y ajustar frases/retos según lo que más cueste."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: "localStorage (progreso y notas) + service worker (offline)"
+  brief_en_logo_url: false
+  seccion: "SuitEntretenimiento"
+  servidor: "MASTER 8137 (estático)"
+
+producto:
+  formato: "pwa-entrenamiento"
+  monetizacion: null
+  ruta_cobro: null
+  gate_cobro: "NO APLICA"
+
+taxonomia:
+  industria: "desarrollo personal"
+  nicho: "comunicación y carisma"
+  especializacion: "práctica diaria de 9 minutos en 28 días"
+
+documentos:
+  analista_proy: false
+  taxonomia: false
+  contrato: false
+  identidad: false
+  manuales: false
+  manual_tecnico: false
+  prompt_origen: true
+  checklist_lanzamiento: false
+  arquitectura_docs: true
+
+proximo_paso: "Usar la app 7 días, revisar qué días se completan y ajustar el contenido o la grabación de voz."

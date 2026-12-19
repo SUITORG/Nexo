@@ -1,0 +1,13 @@
+{
+  "type": "video",
+  "model": "Omni Flash",
+  "ratio": "16:9",
+  "duration": 8,
+  "quantity": 1,
+  "prompt": "El casco de construcción amarillo en el suelo de concreto, luz dramática, cámara lenta",
+  "ingredients_requested": [],
+  "ingredients_inserted": [],
+  "ingredients_failed": [],
+  "status": "ready_for_confirmation",
+  "note": "Video generation is a paid feature. Manual confirmation required to proceed."
+}

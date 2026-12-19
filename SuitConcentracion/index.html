@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0EA5E9">
+<meta name="description" content="SuitConcentracion: respiración guiada y sonidos binaurales generados en tiempo real.">
+<title>SuitConcentracion — Concentración</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-copy"><b>Concentración</b><small>SuitConcentracion</small></span>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn back-btn" id="backHubBtn" href="../SuitEntretenimiento/index.html" title="Volver a Entretenimiento" aria-label="Volver a Entretenimiento">←</a>
+      <div class="streak-chip" title="Racha de días"><span aria-hidden="true">🔥</span><b id="topStreak">0</b></div>
+      <button type="button" class="ghost-btn small" id="expertBtn"><span class="expert-long">Qué dicen los expertos</span><span class="expert-short">Expertos</span></button>
+      <button type="button" class="icon-btn" id="settingsBtn" title="Ajustes" aria-label="Abrir ajustes">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">RESPIRA · ENFOCA · ESCUCHA</span>
+        <h1>Concentración</h1>
+        <p class="hero-lede">Respiración guiada y sonidos binaurales generados en tiempo real. Sin música externa, sin cuenta y sin servidor.</p>
+        <div class="hero-stats">
+          <div><b id="statSessions">0</b><span>sesiones</span></div>
+          <div><b id="statMinutes">0</b><span>minutos</span></div>
+          <div><b id="topStreak2">0</b><span>días seguidos</span></div>
+        </div>
+        <button type="button" class="primary-btn" id="heroStartBtn">Iniciar sesión</button>
+      </div>
+      <div class="hero-visual">
+        <img id="goalImage" src="img/concentracion.png" alt="Imagen del objetivo Concentración">
+        <div class="hero-visual-label"><span id="goalName">Concentración</span><small id="goalDesc">Enfoque, estudio y claridad mental.</small></div>
+      </div>
+    </section>
+
+    <section class="player" id="playerSection">
+      <div class="player-grid">
+        <div class="breath-stage">
+          <div class="orb-wrap">
+            <div class="orb-glow" aria-hidden="true"></div>
+            <div class="breath-orb" id="breathOrb" aria-hidden="true"></div>
+          </div>
+          <div class="phase-label" id="phaseLabel" aria-live="polite">Listo para empezar</div>
+          <div class="phase-count" id="phaseCountdown">—</div>
+          <div class="cycle-label" id="cycleLabel">Ciclo 0/0</div>
+          <div class="session-timer" id="sessionTimer">00:00</div>
+        </div>
+
+        <div class="player-panel">
+          <span class="eyebrow" id="playerCategory">Protocolo</span>
+          <h2 id="playerProtocol">Respiración cuadrada</h2>
+          <p class="player-expert" id="playerExpert">Mark Divine / Navy SEALs</p>
+          <p class="player-purpose" id="playerPurpose">Enfoque extremo, control bajo presión y claridad mental.</p>
+          <div class="session-progress" aria-hidden="true"><i id="sessionProgress"></i></div>
+          <div class="player-actions">
+            <button type="button" class="primary-btn" id="startBtn">Iniciar sesión</button>
+            <button type="button" class="ghost-btn" id="stopBtn" hidden>Detener</button>
+          </div>
+          <p class="warning" id="protocolWarning" hidden></p>
+
+          <div class="audio-box">
+            <div class="audio-head"><b>Audio binaural</b><span id="audioPresetName">Beta baja 14 Hz</span></div>
+            <p class="muted small">Usa audífonos para el efecto binaural. Los tonos se generan en tu navegador.</p>
+            <div class="range-row"><label for="binauralRange">Binaural</label><input type="range" id="binauralRange" min="0" max="100" value="35"><span id="binauralVal">35</span></div>
+            <div class="range-row"><label for="cueRange">Campana</label><input type="range" id="cueRange" min="0" max="100" value="60"><span id="cueVal">60</span></div>
+            <div class="range-row"><label for="noiseRange">Ruido rosa</label><input type="range" id="noiseRange" min="0" max="100" value="15"><span id="noiseVal">15</span></div>
+            <label class="check-row"><input type="checkbox" id="cueToggle" checked> Sonidos de cambio de fase</label>
+            <button type="button" class="ghost-btn small" id="testAudioBtn">Probar audio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup">
+      <div class="section-head">
+        <div><span class="eyebrow">CONFIGURA RÁPIDO</span><h2>Objetivo → nivel → frecuencia</h2></div>
+      </div>
+      <div class="goal-grid" id="goalCards"></div>
+      <div class="setup-row">
+        <label>Protocolo<select id="protocolSelect"></select></label>
+        <label>Nivel<select id="levelSelect"></select></label>
+        <label>Frecuencia<select id="audioSelect"></select></label>
+      </div>
+      <div id="customPanel" class="custom-panel" hidden>
+        <div class="custom-grid">
+          <label>Inhalar<input type="number" id="customInhale" min="1" max="20" value="4"></label>
+          <label>Sostener 1<input type="number" id="customHold1" min="0" max="30" value="4"></label>
+          <label>Exhalar<input type="number" id="customExhale" min="1" max="30" value="4"></label>
+          <label>Sostener 2<input type="number" id="customHold2" min="0" max="30" value="4"></label>
+          <label>Ciclos<input type="number" id="customCycles" min="1" max="20" value="4"></label>
+        </div>
+      </div>
+      <div class="setup-actions"><button type="button" class="primary-btn" id="setupStartBtn">Iniciar sesión</button></div>
+    </section>
+
+    <section class="library">
+      <div class="section-head">
+        <div><span class="eyebrow">BIBLIOTECA</span><h2>Protocolos basados en expertos</h2></div>
+      </div>
+      <div class="protocol-grid" id="protocolGrid"></div>
+    </section>
+
+    <p class="footer-note">Herramienta de bienestar. No sustituye consejo médico profesional. Si te marea o te falta el aire, detente.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- Modal expertos -->
+<div class="modal" id="expertModal" hidden role="dialog" aria-modal="true" aria-labelledby="expertTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeExpert" aria-label="Cerrar">✕</button>
+    <span class="eyebrow">EDUCACIÓN</span>
+    <h2 id="expertTitle">Qué dicen los expertos</h2>
+    <div id="educationList" class="education-list"></div>
+  </div>
+</div>
+
+<!-- Modal ajustes -->
+<div class="modal" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="closeSettings" aria-label="Cerrar">✕</button>
+    <span class="eyebrow">PERSONALIZA</span>
+    <h2 id="settingsTitle">Ajustes</h2>
+    <div class="setting-block">
+      <h3>Apariencia</h3>
+      <div class="segmented" id="themeToggle">
+        <button type="button" class="seg-btn" data-theme="dark">Oscuro</button>
+        <button type="button" class="seg-btn" data-theme="light">Claro</button>
+      </div>
+    </div>
+    <div class="setting-block">
+      <h3>Progreso</h3>
+      <p class="muted">Sesiones, racha y minutos se guardan en este navegador.</p>
+      <button type="button" class="ghost-btn danger-btn" id="resetBtn">Borrar progreso</button>
+      <div class="inline-confirm" id="resetConfirm" hidden>
+        <span>¿Seguro?</span>
+        <button type="button" class="danger-btn small" id="resetYes">Sí, borrar</button>
+        <button type="button" class="ghost-btn small" id="resetNo">No</button>
+      </div>
+    </div>
+    <p class="muted small">SuitConcentracion · datos locales · audio en tiempo real.</p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

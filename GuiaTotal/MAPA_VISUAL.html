@@ -572,7 +572,7 @@
 </div>
 
 <footer>
-  Vista derivada de <b>GuiaTotal/MAPA.md</b> (el textual manda) · cada burbuja lleva chip §X = su sección del mapa ·
+  Proyecto <b>SuitOS · GuiaTotal</b> · Vista derivada de <b>GuiaTotal/MAPA.md</b> (el textual manda) · cada burbuja lleva chip §X = su sección del mapa ·
   cambiar §X en MAPA → editar su burbuja aquí → <b>node scripts/check-map-visual.js</b> debe dar OK
 </footer>
 
@@ -1024,6 +1024,7 @@
         "⚡ viabilidad-operativa + ⚡ calidad-minima + ⚡ durabilidad + ⚡ micro-app-saas   [4 gates de pre-diseño, solo si es diseño nuevo → veredictos → requisitos al CONTRATO]",
         "⚡ ciclo (F0) → ✍️ CONTRATO.md   [si falta; usa Analista_Proy.md como insumo]",
         "⚡ ciclo (F1→F7) — serial: code → validación → commit por fase",
+        "⚡ suit-calidad → sello de seguridad/calidad (verificación rápida si está vigente)",
         "🔄 node scripts/generate-index.js → 🔄 INDEX_FUNCIONES.md  [si cambian funciones]",
         "∥ paralelo (independientes, si faltan):",
         "✍️ <Proyecto>/docs/CHECKLIST-LANZAMIENTO.md",
@@ -1038,6 +1039,7 @@
         "durabilidad",
         "micro-app-saas",
         "ciclo",
+        "suit-calidad",
         "auditoria"
       ],
       "files": [
@@ -1087,6 +1089,7 @@
       "t": "Mantenimiento",
       "steps": [
         "⚡ ciclo (F1-F7)",
+        "⚡ suit-calidad → sello (verificación rápida si está vigente)",
         "🔄 CONTRATO.md / VALIDACION.md / CORRECCIONES.md",
         "📋 ⚡ pantalla-limpia  [si hay pantallas nuevas o \"no se entiende/amontonado\" → auditoría solo lectura (inventario → fichas → QUITAR/MOVER/RENOMBRAR → Pareto A/M/R) → ✍️ Veredicto-Pantallas-<Proyecto>.md + Pendientes.md → hallazgos → GuiaTotal/PENDIENTES.md o fixes directos en F1-F7]",
         "📄 si existe <Proyecto>/MEJORAS_<PROYECTO>.md (salida de §9 auditoria) → es el backlog de la pasada: lee los puntos pendientes, ejecútalos por fase → táchalos en GuiaTotal/PENDIENTES.md → actualiza registro/<proyecto>.yaml (proximo_paso)",
@@ -1097,6 +1100,7 @@
       ],
       "skills": [
         "ciclo",
+        "suit-calidad",
         "pantalla-limpia",
         "modo-prueba",
         "guia-total"

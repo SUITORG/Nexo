@@ -8,7 +8,7 @@ Plataforma digital que conecta a **clientes** que necesitan servicios para el ho
 
 ## Alcance
 - **MVP actual**: Marketplace funcional con 13 categorías de servicios, 115+ técnicos precargados, chat restringido a fotos de evidencia, escrow Stripe Connect (15% plataforma / 85% técnico), reseñas bidireccionales, programa de referidos ($150 MXN técnico / $100 MXN cliente), PWA instalable, modo desarrollador, panel admin.
-- **Stack**: React 19 + Vite + TypeScript + Tailwind v4 (frontend vanilla JS), Supabase (PostgreSQL + Auth + Realtime + Storage), Express.js (puerto 3010) para Stripe Connect webhooks, GAS (Google Apps Script) para CRUD en Google Sheets.
+- **Stack**: React 19 + Vite + TypeScript + Tailwind v4 (frontend vanilla JS), Supabase (PostgreSQL + Auth + Realtime + Storage), Express.js (puerto 3023) para Stripe Connect webhooks, GAS (Google Apps Script) para CRUD en Google Sheets.
 - **Infra**: PWA (manifest + SW + splash), Google OAuth, Stripe Connect (15% plataforma / 85% técnico), Google Maps API para GPS, tipo de cambio real (Fixer.io).
 - **Arquitectura multi-tenant**: Single-tenant por empresa (Reynosa), aislamiento por `id_empresa` en todas las queries, RLS en todas las tablas.
 - **Base de datos**: Supabase (PostgreSQL) con RLS en 15+ tablas (`sh_service_categories`, `sh_technicians`, `sh_orders`, `sh_messages`, `sh_reviews`, `sh_referrals`, `sh_coupons`, `sh_feedback`, `sh_price_negotiations`, etc.), bucket `sh-evidence` para fotos.
@@ -21,7 +21,7 @@ Plataforma digital que conecta a **clientes** que necesitan servicios para el ho
 
 ## Stack Propuesto
 - Frontend: React 19 + Vite + TypeScript + Tailwind v4 (vanilla, no frameworks)
-- Backend: Express.js (puerto 3010) + Supabase Functions
+- Backend: Express.js (puerto 3023) + Supabase Functions
 - DB: Supabase (PostgreSQL 15+) + RLS + Realtime + Storage
 - Auth: Google OAuth via Supabase
 - Pagos: Stripe Connect (Express accounts)
@@ -30,7 +30,7 @@ Plataforma digital que conecta a **clientes** que necesitan servicios para el ho
 
 ## Puertos
 - 3000: Vite dev server (frontend)
-- 3010: Express Stripe server
+- 3023: Express Stripe server
 - 8000: SuitCampanas (CMS)
 - 3002: SuitReservaciones
 - 3003: SuitCotizador

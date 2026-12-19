@@ -8,10 +8,10 @@
 
 | Entorno | Qué corre | Puerto | Estado |
 |---|---|---|---|
-| Local dev | Vite + Express dev | 3000 / 3010 | `VERIFICADO` |
+| Local dev | Vite + Express dev | 3000 / 3023 | `VERIFICADO` |
 | CI (GitHub Actions) | lint + tsc + vitest + Playwright | — | `VERIFICADO` |
 | Producción (frontend) | GitHub Pages desde `dist/` | 443 | `PROBABLE` — pipeline existe; **pasos extra no son necesarios**… ver nota |
-| Producción (backend) | `server.js` (Express, Stripe, Supabase) | 3010 | `DESCONOCIDO` — sin runbook de host |
+| Producción (backend) | `server.js` (Express, Stripe, Supabase) | 3023 | `DESCONOCIDO` — sin runbook de host |
 
 > ⚠️ **Gap de pipeline**: `ci.yml` solo despliega el **frontend** estático a GitHub Pages. **No hay paso que despliegue `server.js`** (backend). Estado: `DESCONOCIDO` — el backend no se despliega vía este workflow. Candidato a runbook.
 
@@ -38,7 +38,7 @@ Dispara en `push` a `main`/`develop` y `pull_request` a `main`. Node 20.x. 5 job
 |---|---|---|
 | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | frontend | públicas (anon) |
 | `VITE_STRIPE_PUBLISHABLEABLE_KEY` / `STRIPE_SECRET_KEY` | frontend/backend | test: `pk_test` / `sk_test` |
-| `STRIPE_PORT` | backend | default 3010 |
+| `STRIPE_PORT` | backend | default 3023 |
 | `SUPABASE_SERVICE_ROLE_KEY` | backend | **bypasa RLS** — solo server-side, nunca en cliente |
 | `OPENROUTER_API_KEY` | backend | IA de descripción |
 | `FIXER_KEY` | backend | **falta en `.env.example`** → `DESCONOCIDO` |

@@ -140,3 +140,6 @@ Los números de línea de arriba corresponden al 2026-10-18; tras añadir seccio
 - **Secciones nuevas (Part III):** `verbpatterns` (chip 10, datos `D.vp*`, bloque `/* 28b · VERB PATTERNS */` en `build()`) y `relative` (chip 12, datos `D.rel*`, bloque `/* 35c · ORACIONES DE RELATIVO */`). Ambas con caso propio en `exSrc()`, nivel en `D.exLvl` y entradas en `buildSearchIndex()`.
 - **Helpers en `build()`:** `igHl(s)` / `igPlain(s)` — en los datos `D.vp*`, `*texto*` marca la forma resaltada.
 - **CSS:** clases `.ig-*` (tarjetas infográficas pastel: `inf, ger, both, warn, info, tip`) y bloque «Tarjetas pastel en TODAS las secciones» (selector `section.topic`).
+
+## Actualización 2026-12-17
+- **Sección nueva (Part III):** `vepvp` («Verbos VEP / VP», chip 4 después de `multiuse`), datos `D.vepvp`/`D.vepvpNote`/`D.vepvpRule`, bloque `/* VERBOS VEP / VP — tabla de consulta */` en `build()`, sin `showX` propio; entradas añadidas en `buildSearchIndex()` (sección `vepvp`). Total: 55 secciones.

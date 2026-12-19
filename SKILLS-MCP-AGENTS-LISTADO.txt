@@ -1,6 +1,6 @@
 ========================================================================
   LISTADO COMPLETO - SKILLS, MCP SERVERS Y AGENTES
-  Generado: 2026-11-02
+  Generado: 2026-12-17
   Auto-generado por: .suit/skills/process/listado-capacidades/
 ========================================================================
 
@@ -53,6 +53,7 @@
   ideas-saas                .suit/skills/process/ideas-saas.yaml
   iteration-loop            .suit/skills/process/iteration-loop.yaml
   micro-app-saas            .suit/skills/process/micro-app-saas.yaml
+  mojibake                  .suit/skills/process/mojibake.yaml
   panel-juzgador            .suit/skills/process/panel-juzgador.yaml
   pantalla-limpia           .suit/skills/process/pantalla-limpia.yaml
   pdf-generation            .suit/skills/process/pdf-generation.yaml
@@ -83,7 +84,7 @@
   web-research              .suit/skills/tool/web-research.yaml
   web-search                .suit/skills/tool/web-search.yaml
 
-  TOTAL SUITOS: 50 skills
+  TOTAL SUITOS: 51 skills
 
 
 ========================================================================
@@ -246,6 +247,9 @@
   slideshow                 .claude/skills/slideshow
                             -> .agents\skills\slideshow
                             Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation
+  suitmidbdic-contenido     .claude/skills/suitmidbdic-contenido
+                            -> .agents\skills\suitmidbdic-contenido
+                            Modelo y flujo para ampliar o crear contenido en SuitMiDBdic (SuitDiccionario, dictionary.html, :3013): tarjetas por grupo con icono + gancho mental p
   talking-head-recut        .claude/skills/talking-head-recut
                             -> .agents\skills\talking-head-recut
                             Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts,
@@ -262,7 +266,7 @@
                             -> .agents\skills\wan2gp
                             Drive Wan2GP (WanGP) — generador local de video/imagen/audio de GPU-poor (Wan 2.1/2.2, LTX-2, Hunyuan, Flux, Qwen) — desde opencode. Úsala cuando el u
 
-  TOTAL CLAUDE: 58 (4 locales + 54 symlinks)
+  TOTAL CLAUDE: 59 (4 locales + 55 symlinks)
 
 
 ========================================================================
@@ -322,13 +326,14 @@
   sintesis-proyecto         .opencode/skills/sintesis-proyecto
   skill-creator             .opencode/skills/skill-creator
   slideshow                 .opencode/skills/slideshow
+  suitmidbdic-contenido     .opencode/skills/suitmidbdic-contenido
   talking-head-recut        .opencode/skills/talking-head-recut
   temas-conversacion        .opencode/skills/temas-conversacion
   viabilidad-operativa      .opencode/skills/viabilidad-operativa
   video-shotcraft           .opencode/skills/video-shotcraft
   wan2gp                    .opencode/skills/wan2gp
 
-  TOTAL OPENCODE: 58
+  TOTAL OPENCODE: 59
 
 
 ========================================================================
@@ -382,12 +387,13 @@
   clusters-seo                        Genera hasta 9 clústeres SEO diferenciados por empresa en Config_SEO (
   paginas-seo                         Generador de Config_Paginas (páginas de servicio SEO/GEO/AEO) a partir
   empresa-mascara                     Formulario de SOLO campos obligatorios de Config_Empresas (identidad, 
+  mojibake                            
   context-loader                      Loads minimal context based on workflow requirements and load strategy
   index-navigator                     Uses INDEX_FUNCIONES.md to locate exact function locations before read
   registry-query                      Consulta el registry declarativo (.suit/registry/*.yaml: agents, skill
   parametros                          Cambia comportamiento global o puntual del sistema SIN tocar código, e
 
-  TOTAL REGISTRY: 51 skills declaradas
+  TOTAL REGISTRY: 52 skills declaradas
 
 
 ========================================================================
@@ -470,14 +476,14 @@
 
   CAPACIDAD              TOTAL   SUITORG   PROYECTO
   =============================================
-  Skills SuitOS (.yaml)    50      50         0
-  Skills Claude Code       58        4        54
-  Skills OpenCode           58       58         0
-  Registry YAML           51      51         0
+  Skills SuitOS (.yaml)    51      51         0
+  Skills Claude Code       59        4        55
+  Skills OpenCode           59       59         0
+  Registry YAML           52      52         0
   MCP Servers              3       ?         ?
   Agentes                 14      14         0
   =============================================
-  TOTAL                   234
+  TOTAL                   238
 
   Para regenerar: node .suit/skills/process/listado-capacidades/scripts/generate-list.js
 ========================================================================

@@ -1,6 +1,6 @@
 ---
 name: guia-total
-description: "Guía total de proyecto: orquesta el ciclo de vida completo de un proyecto de software — validación de idea (analista-proy + panel-juzgador), taxonomía de mercado, identidad corporativa, construcción (ciclo), manuales del proyecto, prompt origen vivo y manual de operación de SuitOrg (Config_Empresas + regla taxonomía→brief). Úsala SIEMPRE que el usuario diga 'guia total', 'guia-total', 'proyecto nuevo', 'tengo una idea', '¿vale la pena este proyecto?', 'validar idea', 'crea los manuales', 'manual del cliente', 'manual del proveedor', 'manual técnico', 'manual de pruebas', 'manual de ventas', 'ventas.md', 'manual de operación', 'cómo configuro empresas', 'operar empresas', 'brief incompleto', 'taxonomía del brief', 'identidad corporativa', 'misión y visión', 'valores e impacto', 'políticas de la empresa', 'taxonomía', 'industrias y nichos', 'prompt origen', o pida llevar un proyecto por su etapa (idea → construcción → mantenimiento)."
+description: "Guía total de proyecto: orquesta el ciclo de vida completo de un proyecto de software — validación de idea (analista-proy + panel-juzgador), taxonomía de mercado, identidad corporativa, construcción (ciclo), manuales del proyecto, prompt origen vivo y manual de operación de SuitOrg (Config_Empresas + regla taxonomía→brief). Úsala SIEMPRE que el usuario diga 'guia total', 'guia-total', 'proyecto nuevo', 'tengo una idea', '¿vale la pena este proyecto?', 'validar idea', 'crea los manuales', 'manual del cliente', 'manual del proveedor', 'manual técnico', 'manual de pruebas', 'manual de ventas', 'ventas.md', 'manual de operación', 'cómo configuro empresas', 'operar empresas', 'brief incompleto', 'taxonomía del brief', 'identidad corporativa', 'misión y visión', 'valores e impacto', 'políticas de la empresa', 'taxonomía', 'industrias y nichos', 'prompt origen', 'proyecto', 'proyectos', 'hablar de proyectos', 'documentar proyecto', 'documentación del proyecto', 'proyecto existente', 'tengo un proyecto', o pida llevar un proyecto por su etapa (idea → construcción → mantenimiento)."
 license: MIT
 compatibility: "Claude Code y opencode. Requiere git. Opcional: MCP de Supabase (taxonomía/brief) y acceso a Google Sheets/GAS (Config_Empresas)."
 metadata:
@@ -47,6 +47,8 @@ Determina la etapa leyendo los artefactos del alcance (no la adivines):
 
 **4 gates de pre-diseño (antes de DISEÑAR cualquier proyecto/feature nueva):** `⚡ viabilidad-operativa` (¿es ágil?, ¿el tiempo vale la pena?, ¿cuánto consume?, ¿riesgo de ban?) + `⚡ calidad-minima` (¿merece existir?, piso de calidad anti-mediocre) + `⚡ durabilidad` (¿durará?, ¿se conecta después fácil?, ¿confiable/entendible?) + `⚡ micro-app-saas` (¿micro-app o micro-saas? ¿cómo se cobra? — gate duro: sin ruta de cobro → NO APTO, se para). Los 4 en ≤1 página c/u, veredictos APTO/PASA/DURA o sus versiones con condiciones; sus decisiones van como requisitos al CONTRATO.md. Se ejecutan juntas cuando hay que diseñar — no hace falta que el usuario las pida.
 
+**Seguridad/calidad (automático):** al cerrar la Construcción o el Mantenimiento, `guia-total` invoca la skill `suit-calidad`. Si el proyecto ya tiene `security.grade >= 8` y revisión reciente (≤90 días), solo verificación rápida; si no, auditoría completa. El resultado se registra en `VALIDACION.md` y en la tarjeta del proyecto.
+
 ### Flujo IDEA
 
 > **Si la empresa todavía no existe en `Config_Empresas` o hay que darla de alta/onboardear** → `⚡ empresa-registro` primero (estructura Drive `cte<id>`, fotoagente, copy, identidad, sync Supabase) y luego continúa este flujo.
@@ -69,6 +71,7 @@ Determina la etapa leyendo los artefactos del alcance (no la adivines):
 5. En paralelo (independientes entre sí): crea `<Proyecto>/docs/CHECKLIST-LANZAMIENTO.md`, los 5 `<Proyecto>/docs/MANUAL_*.md` (+ `DEMO.md` e `INSTALACION.md` si el proyecto vende a clientes) y `<Proyecto>/docs/PROMPT_ORIGEN.md` si faltan.
 6. Si el usuario pide documentación de arquitectura, o la guía requiere generar docs al nacer el proyecto: `⚡ auditoria` — esa skill decide qué crear según sus umbrales (≥25% → faltantes marcados `PROBABLE`; ≥84% → completar/actualizar). Nunca obligatorio.
 7. `🔄 actualiza GuiaTotal/registro/<proyecto>.yaml` (etapa → construcción).
+8. **Calidad:** al cerrar la construcción, ejecuta `suit-calidad` (o solo su verificación rápida si el sello está vigente) y registra el resultado en `VALIDACION.md` y en la tarjeta.
 
 ### Flujo MANTENIMIENTO
 
@@ -76,6 +79,7 @@ Determina la etapa leyendo los artefactos del alcance (no la adivines):
 2. Si el alcance tiene `MANUAL_*.md` (en `docs/`) y los cambios tocaron UI/backend: verifica fechas (manual vs último commit relevante) → si desactualizados, ejecuta el modo `manuales` o sugiere `/guia-total manuales`.
 3. **⚖️ Brief × taxonomía**: si alguna empresa tiene el brief con `industria`/`nicho` vacíos o `[PENDIENTE]` → rellénalos desde la taxonomía (Analista/docs-TAXONOMIA → fallback `tipo_negocio.split(',')[0]` con match exacto al catálogo); **con valor real jamás se sobreescriben** (be-010, `MANUAL_OPERACION.md` §5).
 4. Si cambió configuración de empresas/flags/campos → refresca `GuiaTotal/MANUAL_OPERACION.md` (MAPA §1.9).
+5. **Calidad:** al cerrar, ejecuta `suit-calidad` (verificación rápida o completa según su gate) y actualiza `VALIDACION.md` y la tarjeta.
 
 ## Modos
 
@@ -162,4 +166,5 @@ Si el usuario pide instalar/enlazar una skill no propia, añade su nodo a `MAPA.
 - Escrituras a Supabase del catálogo de taxonomía: solo INSERT de faltantes, nunca UPDATE/DELETE.
 - El veredicto de `panel-juzgador` recomienda, no decide: el usuario aprueba continuar.
 - Si un paso requiere otra skill que no está instalada, dilo y sugiere cómo instalarla; no improvises su contenido.
+- **Sincronizar derivados** (siempre que se cree/borre/renombrre un proyecto o skill): ① `node SuitDashboard/scan.js` (refresca `SuitDashboard/data.js` — contadores del dashboard: proyectos, skills, pendientes), ② fila nueva o de baja en `.suit/INDEX.md` §Projects (tabla manual: ID · Path · DB Engine · Puerto), ③ fila en `AGENTS.md` §puertos **solo si el módulo tiene puerto propio** (los estáticos no). Sin estos 3 pasos los contadores y el índice quedan desactualizados aunque el proyecto esté bien registrado.
 - Al cierre de cada pasada: **estado explícito** (`✅ Cumplido` con evidencia · `❓ Te necesito` (falta UNA decisión) · `⛔ Detenido` (límite — no rodear)) + ≤3 líneas (qué se hizo, dónde quedó, próximo paso) **y anota en `GuiaTotal/PENDIENTES.md` todo lo que quedó abierto** (nunca borrar filas; tachar con fecha al cerrar). **Sin evidencia (comando OK, archivo leído, captura, bloqueo con causa) no se dice "listo".** Mismo bloqueo 3 turnos → ⛔ Detenido + PENDIENTES.

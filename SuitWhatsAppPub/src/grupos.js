@@ -5,11 +5,14 @@ async function listarGrupos() {
   if (!isConectado()) throw new Error('No conectado — escanea el QR primero');
   const sock = getSock();
   const groups = await sock.groupFetchAllParticipating();
-  return Object.values(groups).map(g => ({
+  const lista = Object.values(groups).map(g => ({
     id: g.id,
     nombre: g.subject,
     participantes: g.participants?.length || 0
   }));
+  // Orden alfabético (para el panel y las sugerencias)
+  lista.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '', 'es', { sensitivity: 'base', numeric: true }));
+  return lista;
 }
 
 async function buscarGrupo(nombre) {

@@ -1,0 +1,13 @@
+/tu-proyecto-raiz/
+├── entrada/
+│   └── practica-reformas-aranda/      # Cuestionarios .json de prueba
+├── herramientas/                      # Scripts de procesamiento base (Node.js)
+├── marca/                             # Logotipos, estilos y paleta de colores
+├── workspace/
+│   └── <cliente>/                     # Directorio de salida por cliente
+│       ├── fase1.json
+│       ├── fase2.json
+│       ├── fase3.json
+│       ├── fase4.json
+│       └── diagnostico-completo.html  # Entregable final autónomo
+└── CLAUDE.md

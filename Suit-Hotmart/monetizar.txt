@@ -1,13 +1,19 @@
-Hotmart
-buscar product Nicho + SubNicho
+Hotmart | YTB
+1) Hotmart buscar product Nicho + SubNicho | YTBNo copiar, Remodelar  abrir canal incognico, Buscar Nicho [] el que mas $ tiene % diario o 5 veces por semana, 4 llevas los canales a pesta;a normal
+
+
+2) Hotmart Ecosistema de clientes
 Tipo de Producto
-<  usd
+<  50 usd
 50% ganancia
-blueprint > 80%
+blueprint > 80%  | YTB instalar VidIQ 
+4,2 K VPM = Temperatura del tema y Modelado del tema en escencia perspectiva, tu punto de vista, aportacion... xyz sect#3 80% de un video es hook, desarrollo, retencion + Cta llamada a la accion + miniatura = Retener entre cada segmento intigra, suspenso, curiosidad e intriga
+
+
 
 AFILIARTE + codigo limpio
 
-
+3) CONTENIDO
 copier 
 tool ecogpt
 prompt pantalla
@@ -18,7 +24,7 @@ add prompt 2
 
 10 segundos
 
-sibir video 
+subir video 
 titulo:si xyz hace {} tu Tambien lo puedes hacer 
 dara info de curso online da clic aca
 enlace: landing page o pagina web www.  No enlace de hotmart
@@ -30,6 +36,6 @@ Desarrollar sitio
 + Publicar ✅
 
 
-
+VENTAS
 
 

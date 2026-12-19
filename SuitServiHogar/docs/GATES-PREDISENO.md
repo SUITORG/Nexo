@@ -55,7 +55,7 @@
 **Decisiones de diseño que garantizan el futuro:**
 - Tasa de cambio USD/MXN moverla a config/DB (hoy en `constants.ts`), para no redeploy por tipo de cambio.
 - Copy de UI ("pago protegido") en config, no en JSX — ya casi está con `constants.ts`.
-- Mantener ADR-029: al crecer, registrar en `projects.yaml` con sus puertos (3000/3010) y frontend gates.
+- Mantener ADR-029: al crecer, registrar en `projects.yaml` con sus puertos (3000/3023) y frontend gates.
 - Backup diario de Supabase (repetido del gate 1, es la misma condición).
 
 **Test de conexión futura:** agregar "suscripciones recurrentes" o "chat extendido" = 1 endpoint nuevo en `server.js` + 1 tabla `sh_*` → **agregar 2 cosas, no rehacer**. Pasa.

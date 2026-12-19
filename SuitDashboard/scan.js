@@ -729,7 +729,21 @@ function buildPendientes(allDirs) {
   return { pend, ordered };
 }
 
+
+function projectCreated(dir) {
+  try {
+    const st = fs.statSync(dir);
+    const raw = (st.birthtime && st.birthtime.getTime && st.birthtime.getTime() > 0) ? st.birthtime : st.ctime;
+    const date = raw.getFullYear() > 2000 ? raw : st.ctime;
+    const yy = String(date.getFullYear()).slice(-2);
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return { aammdd: yy + mm + dd, date: date.getFullYear() + '-' + mm + '-' + dd };
+  } catch (e) { return null; }
+}
+
 function scanProject(name, dir, isRoot, reg, optimal, ctx, tarj) {
+  const created = projectCreated(dir);
   const pkg = readJson(path.join(dir, 'package.json'));
   const oc = readJson(path.join(dir, 'opencode.json'));
   const mcpJson = readJson(path.join(dir, '.mcp.json'));
@@ -811,6 +825,8 @@ function scanProject(name, dir, isRoot, reg, optimal, ctx, tarj) {
   return {
     name,
     kind,
+    created: created ? created.aammdd : null,
+    createdAt: created ? created.date : null,
     dir: isRoot ? '.' : name,
     pkg: pkg ? { name: pkg.name || name, scripts: Object.keys(pkg.scripts || {}), deps: Object.keys(pkg.dependencies || {}).length } : null,
     entry,

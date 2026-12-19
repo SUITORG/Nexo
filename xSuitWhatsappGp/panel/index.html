@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuitWhatsappGp — Panel de control</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --borde: #262b36; --texto: #e8eaed;
+    --sub: #9aa3b2; --acento: #4f8cff; --ok: #34c98e; --err: #ff5f6d; --warn: #ffb020;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto); font-family: "Segoe UI", system-ui, sans-serif; font-size: 15px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--borde); position: sticky; top: 0; background: rgba(15,17,21,.95); backdrop-filter: blur(6px); z-index: 10; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  .pill { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .pill.on { background: rgba(52,201,142,.15); color: var(--ok); }
+  .pill.off { background: rgba(255,95,109,.15); color: var(--err); }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; padding: 12px; } }
+  .card { background: var(--card); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; overflow-wrap: anywhere; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .card.full { grid-column: 1 / -1; }
+  input, select, textarea, button { font: inherit; color: var(--texto); background: #10131a; border: 1px solid var(--borde); border-radius: 8px; padding: 9px 10px; }
+  input, select, textarea { width: 100%; }
+  textarea { min-height: 90px; resize: vertical; }
+  button { cursor: pointer; background: #1d2330; border-color: #2c3442; }
+  button:hover { border-color: var(--acento); }
+  button:disabled { opacity: .5; cursor: wait; }
+  button.big { width: 100%; padding: 14px; font-weight: 700; font-size: 16px; background: #17325c; border-color: var(--acento); }
+  button.mini { padding: 3px 10px; font-size: 13px; }
+  button.danger:hover { border-color: var(--err); color: var(--err); }
+  .row { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+  .row > * { flex: 1 1 160px; }
+  .row button { flex: 0 0 auto; }
+  label.chk { display: flex; align-items: center; gap: 8px; margin: 10px 0; color: var(--texto); }
+  label.chk input { width: auto; }
+  .hint { color: var(--sub); font-size: 13px; margin: 6px 0; }
+  .err { color: var(--err); font-size: 13px; }
+  .ok { color: var(--ok); font-size: 13px; }
+  #qrWrap { text-align: center; margin-top: 10px; }
+  #qrImg { background: #fff; padding: 10px; border-radius: 10px; max-width: 240px; width: 100%; }
+  ul#listaEntradas { list-style: none; padding: 0; margin: 8px 0; }
+  ul#listaEntradas li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 10px; background: #10131a; border: 1px solid var(--borde); border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+  ul#listaEntradas li.muted { color: var(--sub); justify-content: flex-start; }
+  .dias { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+  .dias label { display: flex; align-items: center; gap: 4px; color: var(--sub); font-size: 14px; }
+  .dias input { width: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; }
+  .chip { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .chip.ok { background: rgba(52,201,142,.15); color: var(--ok); }
+  .chip.parcial { background: rgba(255,176,32,.15); color: var(--warn); }
+  .chip.error { background: rgba(255,95,109,.15); color: var(--err); }
+  ul#eventos { list-style: none; padding: 0; margin: 6px 0; font-size: 13px; color: var(--sub); max-height: 180px; overflow: auto; }
+  ul#eventos li { padding: 3px 0; border-bottom: 1px dashed #23283333; }
+  .guardado { font-size: 13px; margin-left: 8px; }
+  .pbar { height: 14px; background: #10131a; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  #progFill { height: 100%; width: 0%; background: linear-gradient(90deg, #2f6f4f, #34c98e); transition: width .5s; }
+  article.nota { color: var(--sub); font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📲 SuitWhatsappGp <span class="hint">— publica en grupo + Historias</span></h1>
+  <span id="pillProg" class="pill" style="display:none; background:rgba(79,140,255,.15); color:var(--acento);">—</span>
+  <span id="pillConexion" class="pill off">Desconectado</span>
+</header>
+
+<main>
+  <section class="card full" id="cardConexion">
+    <h2>1. Conexión de WhatsApp (personal)</h2>
+    <p class="hint" id="estadoTexto">Comprobando…</p>
+    <p class="err" id="errorConexion" hidden></p>
+    <div id="qrWrap" hidden>
+      <img id="qrImg" alt="Código QR para vincular WhatsApp">
+      <p class="hint">Abre tu WhatsApp <b>personal</b> → Ajustes → Dispositivos vinculados → Vincular un dispositivo → escanea este código.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. ¿A dónde publicar?</h2>
+    <div class="row">
+      <select id="selDestino">
+        <option value="grupo">Mi grupo (normal)</option>
+        <option value="difusion">Modo difusión (a mis destinatarios)</option>
+      </select>
+      <span class="guardado" id="stDestino"></span>
+    </div>
+    <div id="bloqueGrupo">
+      <div class="row">
+        <select id="selGrupo"><option value="">— Pulsa "Cargar grupos" —</option></select>
+        <button id="btnCargarGrupos">Cargar grupos</button>
+      </div>
+      <div class="row">
+        <input id="inpGrupo" placeholder="Nombre exacto del grupo (alternativa manual)">
+      </div>
+      <div class="row">
+        <input id="inpGrupoId" placeholder="ID del grupo (opcional, si hay nombres repetidos)">
+        <button id="btnGuardarGrupo">Guardar</button>
+      </div>
+      <span class="guardado" id="stGrupo"></span>
+    </div>
+    <div id="bloqueDifusion" hidden>
+      <p class="hint">Escribe a tus destinatarios <b>por nombre</b> (de tus contactos de WhatsApp), uno por línea. También sirve "Nombre: número" o solo el número.</p>
+      <textarea id="inpDestinatarios" rows="5" placeholder="María López&#10;Juan Pérez&#10;5218187654321"></textarea>
+      <div class="row">
+        <button id="btnGuardarDestinatarios">Guardar destinatarios</button>
+        <span class="guardado" id="stDestinos"></span>
+      </div>
+      <p class="hint">Contactos de tu WhatsApp: <b id="contactosInfo">—</b> <button type="button" id="btnSyncContactos" class="mini">Sincronizar</button> <a href="/contactos" target="_blank" class="mini" style="display:inline-block; padding:3px 10px; border:1px solid var(--borde); border-radius:8px; text-decoration:none; color:var(--texto); background:#1d2330;">👥 Elegir contactos</a></p>
+      <p class="hint">Envíos <b>con pausas automáticas</b> (60–120 s por persona, con descansos) para cuidar tu cuenta. Los números se validan antes de enviar.</p>
+    </div>
+    <label class="chk"><input type="checkbox" id="chkEstado"> Publicar también en mis Historias (Estados)</label>
+    <div class="row">
+      <input id="inpCaption" placeholder="Texto del pie de foto (opcional)">
+      <button id="btnGuardarCaption">Guardar texto</button>
+    </div>
+    <span class="guardado" id="stCaption"></span>
+  </section>
+
+  <section class="card">
+    <h2>3. Carpeta de fotos y videos</h2>
+    <div class="row">
+      <input id="inpCarpeta" placeholder="Carpeta (por defecto ./media)">
+      <button id="btnGuardarCarpeta">Guardar</button>
+    </div>
+    <span class="guardado" id="stCarpeta"></span>
+    <p class="hint">Pendientes ahora mismo: <b id="pendientes">0</b>. Se envían del más antiguo al más nuevo y, al publicarse, se mueven a la subcarpeta <code>enviados</code>. Si una foto pesa más de 16 MB, se reduce sola antes de enviarla.</p>
+  </section>
+
+  <section class="card full">
+    <h2>4. Calendario y recurrencia</h2>
+    <label class="chk"><input type="checkbox" id="chkAuto"> Publicar automáticamente según el calendario</label>
+    <p class="hint">Próxima publicación: <b id="proxima">—</b> · Hora según tu PC</p>
+    <p class="hint">Recurrencia: <b>cada semana</b> (días de la semana) · <b>cada X horas/minutos</b> (intervalo) · <b>una sola vez</b> (fecha exacta).</p>
+    <ul id="listaEntradas"></ul>
+    <div class="row">
+      <select id="selTipo">
+        <option value="dias">Días de la semana (cada semana)</option>
+        <option value="intervalo">Recurrente (cada X horas/minutos)</option>
+        <option value="fechas">Fecha exacta (una vez)</option>
+      </select>
+      <input type="time" id="inpHora" style="flex:0 0 130px">
+      <button id="btnAgregar">Agregar al calendario</button>
+    </div>
+    <div id="boxDias" class="dias">
+      <label><input type="checkbox" value="lunes"> Lun</label>
+      <label><input type="checkbox" value="martes"> Mar</label>
+      <label><input type="checkbox" value="miércoles"> Mié</label>
+      <label><input type="checkbox" value="jueves"> Jue</label>
+      <label><input type="checkbox" value="viernes"> Vie</label>
+      <label><input type="checkbox" value="sábado"> Sáb</label>
+      <label><input type="checkbox" value="domingo"> Dom</label>
+      <button type="button" id="btnDiasTodos" class="mini">Todos</button>
+      <button type="button" id="btnDiasNinguno" class="mini">Ninguno</button>
+    </div>
+    <div id="boxIntervalo" class="row" hidden>
+      <input type="number" id="inpN" min="1" max="1440" placeholder="N (ej. 4)" style="flex:0 0 120px">
+      <select id="selUnidad" style="flex:0 0 120px">
+        <option value="horas">horas</option>
+        <option value="minutos">minutos</option>
+      </select>
+      <span class="hint" style="align-self:center">empezando a las</span>
+      <input type="time" id="inpInicio" value="08:00" style="flex:0 0 130px">
+    </div>
+    <div id="boxFechas" class="row" hidden>
+      <input type="date" id="inpFecha">
+    </div>
+    <span class="guardado" id="stCal"></span>
+  </section>
+
+  <section class="card">
+    <h2>5. Publicar ahora</h2>
+    <button id="btnPublicarYa" class="big">🚀 Publicar ahora</button>
+    <p class="hint" id="destinoInfo"></p>
+    <p class="hint" id="resultadoPublicar"></p>
+    <div id="progWrap" hidden>
+      <div class="pbar"><div id="progFill"></div></div>
+      <p class="hint" id="progTexto"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6. Historial de envíos</h2>
+    <table>
+      <thead><tr><th>Fecha</th><th>Archivo</th><th>Origen</th><th>Resultado</th></tr></thead>
+      <tbody id="tablaHistorial"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Actividad reciente</h2>
+    <ul id="eventos"></ul>
+    <article class="nota">
+      <b>Cómo funciona:</b> coloca tus fotos/videos en la carpeta <code>media</code>. Cuando toque (calendario) o pulses
+      "Publicar ahora", el programa envía el archivo más antiguo pendiente al grupo y a tus Historias, y lo mueve a
+      <code>media/enviados</code>. Si algo falla, verás el error aquí, en la terminal y en <code>logs/errors.log</code>.
+    </article>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const datos = { config: null };
+
+async function api(ruta, opciones) {
+  try {
+    const r = await fetch(ruta, opciones);
+    return await r.json();
+  } catch {
+    return { ok: false, error: 'No se pudo conectar con el servidor local.' };
+  }
+}
+
+function guardado(id, texto) {
+  const el = $(id);
+  el.textContent = texto;
+  el.className = 'guardado ok';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.textContent = ''; }, 4000);
+}
+function fallo(id, texto) {
+  const el = $(id);
+  el.textContent = texto;
+  el.className = 'guardado err';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.textContent = ''; }, 8000);
+}
+
+async function guardarCambios(cambios, idEstado) {
+  const r = await api('/api/config', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cambios)
+  });
+  if (!r.ok) { fallo(idEstado, '❌ ' + (r.error || 'No se pudo guardar')); return false; }
+  datos.config = r.config;
+  guardado(idEstado, '✅ Guardado');
+  cargarEstado();
+  return true;
+}
+
+function descripcionEntrada(e) {
+  if (e.intervaloMinutos) {
+    const n = e.intervaloMinutos;
+    const freq = (n % 60 === 0) ? ('Cada ' + (n / 60) + (n / 60 === 1 ? ' hora' : ' horas')) : ('Cada ' + n + ' minutos');
+    const ini = e.inicio ? (' desde las ' + e.inicio) : '';
+    const dias = (e.dias && e.dias.length) ? (' · solo ' + e.dias.join(', ')) : '';
+    return freq + ini + dias;
+  }
+  const horas = ((e.horas || (e.hora ? [e.hora] : [])) || []).join(', ') || '(sin hora)';
+  if (e.fechas && e.fechas.length) return e.fechas.join(', ') + ' — ' + horas + ' (una vez)';
+  if (e.dias && e.dias.length) return e.dias.join(', ') + ' — ' + horas + ' (cada semana)';
+  return '(entrada incompleta) — ' + horas;
+}
+
+function asignarSiNoEnfocado(id, valor) {
+  const el = $(id);
+  if (document.activeElement !== el) el.value = valor || '';
+}
+
+function renderEntradas(entradas) {
+  const ul = $('listaEntradas');
+  ul.innerHTML = '';
+  if (!entradas.length) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = 'Sin entradas todavía. Agrega días, un intervalo o una fecha aquí abajo.';
+    ul.appendChild(li);
+    return;
+  }
+  entradas.forEach((e, i) => {
+    const li = document.createElement('li');
+    const sp = document.createElement('span');
+    const icono = e.intervaloMinutos ? '🔁' : '📅';
+    sp.textContent = icono + ' ' + descripcionEntrada(e);
+    const bt = document.createElement('button');
+    bt.textContent = 'Eliminar';
+    bt.className = 'mini danger';
+    bt.dataset.idx = i;
+    li.appendChild(sp);
+    li.appendChild(bt);
+    ul.appendChild(li);
+  });
+}
+
+function renderHistorial(lista) {
+  const tb = $('tablaHistorial');
+  tb.innerHTML = '';
+  if (!lista.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 4;
+    td.textContent = 'Todavía no hay envíos.';
+    td.className = 'hint';
+    tr.appendChild(td);
+    tb.appendChild(tr);
+    return;
+  }
+  for (const h of lista) {
+    const tr = document.createElement('tr');
+    const f = document.createElement('td');
+    try { f.textContent = new Date(h.fecha).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }); }
+    catch { f.textContent = h.fecha || ''; }
+    const a = document.createElement('td');
+    a.textContent = h.archivo || '—';
+    a.title = h.mensaje || '';
+    const o = document.createElement('td');
+    o.textContent = h.origen || '—';
+    const r = document.createElement('td');
+    const chip = document.createElement('span');
+    const est = h.resultado || 'error';
+    chip.className = 'chip ' + (est === 'ok' ? 'ok' : est === 'parcial' ? 'parcial' : 'error');
+    chip.textContent = est === 'ok' ? 'OK' : est === 'parcial' ? 'Parcial' : 'Error';
+    r.appendChild(chip);
+    tr.appendChild(f); tr.appendChild(a); tr.appendChild(o); tr.appendChild(r);
+    tb.appendChild(tr);
+  }
+}
+
+function renderEventos(eventos) {
+  const ul = $('eventos');
+  ul.innerHTML = '';
+  for (const ev of eventos || []) {
+    const li = document.createElement('li');
+    let hh = '';
+    try { hh = new Date(ev.fecha).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }); } catch {}
+    li.textContent = `${hh} — ${ev.texto}`;
+    ul.appendChild(li);
+  }
+}
+
+function progresoDesdeEventos(eventos) {
+  const arr = eventos || [];
+  let enDescanso = false;
+  for (const ev of arr) {
+    const t = ev.texto || '';
+    const edad = Date.now() - new Date(ev.fecha).getTime();
+    if (!(edad < 45 * 60 * 1000)) break;
+    if (/Modo difusión: \d+\/\d+ enviados/.test(t) || /Publicado en Historias/.test(t)) return { activo: false };
+    const m = /(\d+)\s*\/\s*(\d+)\s+enviado/.exec(t);
+    if (m) return { activo: true, enDescanso, hechos: Number(m[1]), total: Number(m[2]) };
+    if (/Descanso tras/.test(t)) { enDescanso = true; continue; }
+    const m2 = /Modo difusión: enviando a (\d+) destinatarios/.exec(t);
+    if (m2) return { activo: true, enDescanso, hechos: 0, total: Number(m2[1]) };
+  }
+  return { activo: false };
+}
+
+function render(e) {
+  const pill = $('pillConexion');
+  pill.textContent = e.conectado ? 'Conectado' : 'Desconectado';
+  pill.className = 'pill ' + (e.conectado ? 'on' : 'off');
+  $('estadoTexto').textContent = e.conectado
+    ? ('Conectado como: ' + (e.usuario || 'tu WhatsApp'))
+    : 'Esperando conexión… Si el QR no aparece aquí, revisa la terminal.';
+
+  const qrWrap = $('qrWrap');
+  if (e.qr) { $('qrImg').src = e.qr; qrWrap.hidden = false; } else { qrWrap.hidden = true; }
+
+  const err = $('errorConexion');
+  if (e.ultimoErrorConexion && !e.conectado) { err.textContent = '⚠️ ' + e.ultimoErrorConexion; err.hidden = false; }
+  else { err.hidden = true; }
+
+  const c = e.config;
+  datos.config = c;
+  asignarSiNoEnfocado('inpGrupo', c.grupo);
+  asignarSiNoEnfocado('inpGrupoId', c.grupoId);
+  asignarSiNoEnfocado('inpCaption', c.caption);
+  asignarSiNoEnfocado('inpDestinatarios', (c.destinatarios || []).join('\n'));
+  asignarSiNoEnfocado('inpCarpeta', c.carpetaMedia);
+  $('chkEstado').checked = !!c.publicarEstado;
+  $('chkAuto').checked = !!c.modoAuto;
+  $('selDestino').value = c.destino === 'difusion' ? 'difusion' : 'grupo';
+  actualizarBloqueDestino();
+  $('destinoInfo').textContent = c.destino === 'difusion'
+    ? `Se enviará por modo difusión a ${(c.destinatarios || []).length} destinatario(s).`
+    : (c.grupo ? `Se publicará en el grupo: ${c.grupo}.` : 'Se publicará en el grupo que elijas.');
+  const con = e.contactos || {};
+  $('contactosInfo').textContent = con.total ? `${con.total} cargados ✅` : 'aún sin datos — pulsa "Sincronizar"';
+  $('pendientes').textContent = e.pendientes;
+  $('proxima').textContent = !c.modoAuto
+    ? '(modo automático apagado)'
+    : (e.proxima ? e.proxima.texto : '(calendario vacío)');
+
+  renderEntradas((c.calendario && c.calendario.entradas) || []);
+  renderHistorial(e.historial || []);
+  renderEventos(e.eventos || []);
+
+  const pr = progresoDesdeEventos(e.eventos);
+  const pw = $('progWrap');
+  const pp = $('pillProg');
+  if (pr.activo && pr.total) {
+    pw.hidden = false;
+    const pct = Math.min(100, Math.round((pr.hechos / pr.total) * 100));
+    $('progFill').style.width = pct + '%';
+    $('progTexto').textContent = (pr.enDescanso ? '☕ En descanso (6–10 min)… ' : '📤 Enviando ahora: ') + pr.hechos + ' de ' + pr.total + ' (' + pct + '%) — lleva pausas de seguridad.';
+    pp.textContent = (pr.enDescanso ? '☕ ' : '📤 ') + pr.hechos + '/' + pr.total + ' · ' + pct + '%';
+    pp.style.display = '';
+  } else {
+    pw.hidden = true;
+    pp.style.display = 'none';
+  }
+}
+
+async function cargarEstado() {
+  const e = await api('/api/estado');
+  if (!e || e.ok !== true) return;
+  render(e);
+}
+
+async function cargarGrupos() {
+  const st = $('stGrupo');
+  st.textContent = '⏳ Cargando grupos…'; st.className = 'guardado';
+  const r = await api('/api/grupos');
+  if (!r.ok) { fallo('stGrupo', '❌ ' + r.error); return; }
+  const sel = $('selGrupo');
+  sel.innerHTML = '';
+  const opt0 = document.createElement('option');
+  opt0.value = '';
+  opt0.textContent = `— ${r.grupos.length} grupos encontrados —`;
+  sel.appendChild(opt0);
+  for (const g of r.grupos) {
+    const o = document.createElement('option');
+    o.value = g.id;
+    o.textContent = g.nombre;
+    o.dataset.nombre = g.nombre;
+    sel.appendChild(o);
+  }
+  const cfg = datos.config || {};
+  if (cfg.grupoId) {
+    for (const o of sel.options) if (o.value === cfg.grupoId) sel.value = o.value;
+  }
+  guardado('stGrupo', '✅ Lista cargada');
+}
+
+$('btnCargarGrupos').addEventListener('click', cargarGrupos);
+
+$('selGrupo').addEventListener('change', async (ev) => {
+  const o = ev.target.selectedOptions[0];
+  if (!o || !o.value) return;
+  await guardarCambios({ grupo: o.dataset.nombre || '', grupoId: o.value }, 'stGrupo');
+});
+
+$('btnGuardarGrupo').addEventListener('click', async () => {
+  await guardarCambios({ grupo: $('inpGrupo').value, grupoId: $('inpGrupoId').value }, 'stGrupo');
+});
+
+$('btnGuardarCaption').addEventListener('click', async () => {
+  await guardarCambios({ caption: $('inpCaption').value }, 'stCaption');
+});
+
+$('btnGuardarCarpeta').addEventListener('click', async () => {
+  await guardarCambios({ carpetaMedia: $('inpCarpeta').value }, 'stCarpeta');
+});
+
+function actualizarBloqueDestino() {
+  const dif = $('selDestino').value === 'difusion';
+  $('bloqueGrupo').hidden = dif;
+  $('bloqueDifusion').hidden = !dif;
+}
+
+$('selDestino').addEventListener('change', async (ev) => {
+  await guardarCambios({ destino: ev.target.value }, 'stDestino');
+  actualizarBloqueDestino();
+});
+
+$('btnGuardarDestinatarios').addEventListener('click', async () => {
+  const nums = $('inpDestinatarios').value.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+  await guardarCambios({ destinatarios: nums }, 'stDestinos');
+});
+
+$('btnSyncContactos').addEventListener('click', async () => {
+  const out = $('contactosInfo');
+  out.textContent = 'sincronizando…';
+  const r = await api('/api/contactos/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  out.textContent = r.ok ? `${r.total} contactos cargados (pueden seguir llegando)` : `❌ ${r.error || 'error'}`;
+  cargarEstado();
+});
+
+$('chkEstado').addEventListener('change', async (ev) => {
+  await guardarCambios({ publicarEstado: ev.target.checked }, 'stCaption');
+});
+
+$('chkAuto').addEventListener('change', async (ev) => {
+  await guardarCambios({ modoAuto: ev.target.checked }, 'stCal');
+});
+
+$('selTipo').addEventListener('change', () => {
+  const tipo = $('selTipo').value;
+  $('boxDias').hidden = tipo !== 'dias';
+  $('boxIntervalo').hidden = tipo !== 'intervalo';
+  $('boxFechas').hidden = tipo !== 'fechas';
+  $('inpHora').disabled = tipo === 'intervalo';
+});
+
+$('btnAgregar').addEventListener('click', async () => {
+  const tipo = $('selTipo').value;
+  let nueva = null;
+  if (tipo === 'dias') {
+    const hora = $('inpHora').value;
+    if (!hora) { fallo('stCal', '❌ Falta la hora'); return; }
+    const dias = [...document.querySelectorAll('#boxDias input:checked')].map((c) => c.value);
+    if (!dias.length) { fallo('stCal', '❌ Marca al menos un día'); return; }
+    nueva = { dias, horas: [hora] };
+  } else if (tipo === 'intervalo') {
+    const n = Number($('inpN').value);
+    if (!Number.isFinite(n) || n < 1) { fallo('stCal', '❌ Escribe cada cuántas horas/minutos (ej. 4)'); return; }
+    const unidad = $('selUnidad').value;
+    const intervaloMinutos = unidad === 'horas' ? Math.round(n * 60) : Math.round(n);
+    if (intervaloMinutos > 1440) { fallo('stCal', '❌ Máximo 24 horas (1440 minutos)'); return; }
+    const inicio = $('inpInicio').value || '00:00';
+    nueva = { intervaloMinutos, inicio };
+  } else {
+    const hora = $('inpHora').value;
+    if (!hora) { fallo('stCal', '❌ Falta la hora'); return; }
+    const fecha = $('inpFecha').value;
+    if (!fecha) { fallo('stCal', '❌ Falta la fecha'); return; }
+    nueva = { fechas: [fecha], horas: [hora] };
+  }
+  const entradas = [...((datos.config && datos.config.calendario && datos.config.calendario.entradas) || []), nueva];
+  const ok = await guardarCambios({ calendario: { entradas } }, 'stCal');
+  if (ok) {
+    $('inpHora').value = '';
+    $('inpFecha').value = '';
+    $('inpN').value = '';
+    document.querySelectorAll('#boxDias input').forEach((c) => { c.checked = false; });
+  }
+});
+
+$('btnDiasTodos').addEventListener('click', () => {
+  document.querySelectorAll('#boxDias input').forEach((c) => { c.checked = true; });
+});
+$('btnDiasNinguno').addEventListener('click', () => {
+  document.querySelectorAll('#boxDias input').forEach((c) => { c.checked = false; });
+});
+
+$('listaEntradas').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button[data-idx]');
+  if (!b) return;
+  const idx = Number(b.dataset.idx);
+  const entradas = ((datos.config && datos.config.calendario && datos.config.calendario.entradas) || []).filter((_, i) => i !== idx);
+  await guardarCambios({ calendario: { entradas } }, 'stCal');
+});
+
+$('btnPublicarYa').addEventListener('click', async () => {
+  const btn = $('btnPublicarYa');
+  const out = $('resultadoPublicar');
+  btn.disabled = true;
+  btn.textContent = '⏳ Publicando…';
+  out.textContent = 'Enviando el archivo más antiguo pendiente…';
+  const r = await api('/api/publicar-ya', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  out.textContent = r.mensaje || (r.ok ? '✅ Listo.' : '❌ Error sin detalle (revisa la terminal).');
+  btn.disabled = false;
+  btn.textContent = '🚀 Publicar ahora';
+  cargarEstado();
+});
+
+cargarEstado();
+setInterval(cargarEstado, 5000);
+</script>
+</body>
+</html>

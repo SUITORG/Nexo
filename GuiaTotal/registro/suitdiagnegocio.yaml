@@ -1,0 +1,49 @@
+# GuiaTotal/registro/suitdiagnegocio.yaml
+proyecto: "SuitDiagNegocio"
+ruta: "SuitDiagNegocio/"
+etapa: "construccion"
+creado: "2026-11-17"
+actualizado: "2026-11-23"
+
+validacion:
+  problema: "Las PyMEs no tienen un diagnóstico operativo ordenado por rol; detectar procesos, oportunidades y prioridades requiere consultoría manual y dispersa."
+  hipotesis: "Si cada rol responde un cuestionario guiado y el sistema consolida contradicciones, la empresa obtiene un informe operativo priorizado más rápido y con menos sesgo."
+  metrica_exito: "Una empresa completa el cuestionario por rol y genera un informe con oportunidades y plan a 3 meses sin trabajo manual del operador."
+  evidencia: "README.md, MANUAL_OPERACION.md y código en SuitDiagNegocio/; sin Analista_Proy.md todavía."
+  decision: "continuar"
+  motivo: "Producto con flujo completo F0-F5 documentado; validar configuración y recorrido autenticado antes de considerarlo operativo."
+
+evaluacion:
+  panel_juzgador: "no evaluado"
+  veredicto_fecha: null
+  recomendaciones: "Pendiente: analista-proy, panel-juzgador y prueba de flujo autenticado."
+
+integraciones:
+  convive_sheets: false
+  id_empresa: null
+  db_engine: "SUPABASE"
+  brief_en_logo_url: false
+
+producto:
+  formato: "micro-saas"
+  monetizacion: null
+  ruta_cobro: null
+  gate_cobro: "POR CONFIRMAR"
+
+taxonomia:
+  industria: "POR CONFIRMAR"
+  nicho: "diagnóstico operativo para PyMEs"
+  especializacion: "cuestionario por rol + informe operativo"
+
+documentos:
+  analista_proy: false
+  taxonomia: false
+  contrato: true
+  identidad: false
+  manuales: false
+  manual_tecnico: false
+  prompt_origen: false
+  checklist_lanzamiento: false
+  arquitectura_docs: false
+
+proximo_paso: "Verificar login/registro y esquema Supabase; ejecutar smoke-auth y smoke-leads; confirmar SMTP/LEADS_OWNER_EMAIL; decidir producto y taxonomía antes de comercializar."

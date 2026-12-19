@@ -99,6 +99,13 @@ var app = {
         currentLeadId: null
     },
     utils: {
+        // Placeholder local (SVG embebido, sin red): el logo por defecto anterior vivia
+        // en Google Drive (lh3.googleusercontent.com/d/1ZJjHncVDFsXiyzoT9pPPt4ojpJfKPAMm) y
+        // quedo bloqueado (ERR_BLOCKED_BY_ORB) para todos los tenants sin imagen propia.
+        // Comillas del SVG codificadas como %27: este valor se reinserta tal cual dentro
+        // de atributos HTML inline (onerror="...src='${DEFAULT_IMG}'"); una comilla simple
+        // sin codificar cortaria esa cadena a la mitad.
+        DEFAULT_IMG: "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2712%27 fill=%27%23e0e0e0%27/%3E%3Ctext x=%2750%27 y=%2760%27 font-size=%2742%27 text-anchor=%27middle%27 fill=%27%23999%27%3E%3F%3C/text%3E%3C/svg%3E",
         hexColor: (colorTema) => {
             if (!colorTema || typeof colorTema !== 'string') return '#2563eb';
             const t = colorTema.trim();

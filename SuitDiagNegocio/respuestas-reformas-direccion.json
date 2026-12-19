@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "fecha_exportacion": "2026-11-18T08:00:00Z",
+    "empresa": "Reformas Integrales Aranda",
+    "rol_encuestado": "Dirección General",
+    "sector": "Construcción y Reformas",
+    "empleados": 14
+  },
+  "areas": {
+    "marketing": {
+      "flujo": "El cliente potencial entra por formulario web o llamada telefónica. Recepción anota el contacto en una hoja de cálculo compartida y avisa por WhatsApp al Comercial.",
+      "herramientas": "Web WordPress, WhatsApp Business, Excel",
+      "frecuencia_mes": 45,
+      "tiempo_min": 15,
+      "dolor": "No sabemos qué porcentaje de contactos web se quedan sin llamar a tiempo."
+    },
+    "ventas": {
+      "flujo": "Comercial visita la vivienda, toma medidas en libreta física, vuelve a oficina y redacta el presupuesto en Word/Excel. Dirección revisa márgenes y Comercial lo envía por email.",
+      "herramientas": "Excel, Word, Correo electrónico",
+      "frecuencia_mes": 30,
+      "tiempo_min": 120,
+      "dolor": "Tardamos hasta 5 días en entregar un presupuesto y perdemos obras rápidas."
+    },
+    "delivery": {
+      "flujo": "Dirección asigna Jefe de Obra. El Jefe de Obra crea un grupo de WhatsApp por reforma con operarios y subcontratas. Los pedidos de material se hacen por llamada al almacén.",
+      "herramientas": "WhatsApp, Carpetas locales en servidor, Llamadas",
+      "frecuencia_mes": 10,
+      "tiempo_min": null,
+      "dolor": "Desviaciones de material no registradas a tiempo."
+    },
+    "administracion": {
+      "flujo": "Administración recibe facturas de proveedores por correo y albaranes en papel los viernes. Pica todo manualmente en el programa contable y concilia bancos.",
+      "herramientas": "Programa contable local, Excel, Archivadores físicos",
+      "frecuencia_mes": 140,
+      "tiempo_min": 10,
+      "dolor": "Faltan albaranes firmados cuando llega la factura del proveedor."
+    }
+  },
+  "ciberseguridad": {
+    "passwords": "compartidas_sin_control",
+    "mfa_2fa": "parcial",
+    "backups": "manual_disco",
+    "protocolo_bajas": "no_existe"
+  }
+}

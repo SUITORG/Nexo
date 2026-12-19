@@ -1,0 +1,13 @@
+{
+  "type": "video",
+  "model": "Omni Flash",
+  "ratio": "9:16",
+  "duration": "4s",
+  "quantity": 1,
+  "prompt": "Animación 3D infantil cinematográfica estilo Pixar, vertical 9:16. Un pollito amarillo diminuto, esponjoso y adorable, de ojos grandes y expresivos, mira directo a cámara y grita con entusiasmo: \"¡Yo soy un dinosaurio!\". Intenta hacer un rugido feroz, pero solo sale un tierno \"¡pío, pío!\". De pronto, una enorme sombra de dinosaurio con forma de T-Rex aparece detrás de él. Cámara rápida (crash zoom) hacia la cara del pollito, sorprendida, con los ojos bien abiertos. Colores vivos, iluminación cinematográfica, texturas detalladas, música alegre con efectos de sonido sincronizados, voces infantiles simpáticas en español latinoamericano. Sin violencia, sin marcas de agua, sin logotipos.",
+  "ingredients_requested": [],
+  "ingredients_inserted": [],
+  "ingredients_failed": [],
+  "status": "ready_for_confirmation",
+  "note": "Video generation is a paid feature. Manual confirmation required to proceed."
+}

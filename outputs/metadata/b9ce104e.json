@@ -1,0 +1,13 @@
+{
+  "type": "video",
+  "model": "Veo 3.1 - Quality",
+  "ratio": "9:16",
+  "duration": "4s",
+  "quantity": 1,
+  "prompt": "Crea un video infantil viral vertical 9:16, animación 3D cinematográfica de alta calidad, personajes adorables originales, colores vivos, expresiones exageradas, iluminación cinematográfica, texturas detalladas, movimientos dinámicos, humor inocente, música alegre y efectos de sonido sincronizados. Diálogos en español latinoamericano con voces infantiles simpáticas. Sin violencia, sin sustos, sin marcas de agua, sin logotipos. Personajes idénticos en todas las escenas.\n\nESCENA 1: Un pollito amarillo diminuto mira a cámara y grita \"¡Yo soy un dinosaurio!\". Intenta rugir pero solo hace \"¡pío, pío!\". Una enorme sombra de dinosaurio aparece detrás de él. Cámara rápida hacia su cara sorprendida.\n\nESCENA 2: El pollito salta dentro de un huevo mágico gigante. El huevo tiembla, brilla con luces arcoíris y explota en una nube de confeti. Sale un mini dinosaurio verde con la misma carita tierna del pollito.\n\nESCENA 3: El pequeño dinosaurio intenta rugir como un T-Rex pero estornuda y lanza burbujas de colores. Tres dinosaurios bebés aparecen, se ríen y bailan al ritmo de una música pegadiza.\n\nESCENA 4: El dinosaurio mira a cámara y pregunta \"¿Quieres ver mi rugido de verdad?\". Abre la boca para rugir y aparece la misma sombra de la primera escena. Final en bucle para reiniciar naturalmente.",
+  "ingredients_requested": [],
+  "ingredients_inserted": [],
+  "ingredients_failed": [],
+  "status": "ready_for_confirmation",
+  "note": "Video generation is a paid feature. Manual confirmation required to proceed."
+}
